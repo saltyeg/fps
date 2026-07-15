@@ -12,6 +12,14 @@ export type PlacementBriefZone = Readonly<{
   id: string;
   centerMeters: readonly [number, number, number];
   sourceIds: readonly string[];
+  assignPatches: boolean;
+  eligiblePatchZoneIds: readonly string[];
+}>;
+
+export type PlacementExclusion = Readonly<{
+  id: string;
+  centerMeters: readonly [number, number, number];
+  radiusMeters: number;
 }>;
 
 export type PlacementIntent = Readonly<{
@@ -49,7 +57,13 @@ export type PlacementBriefs = Readonly<{
     siteReviewRingMeters: readonly [number, number];
     surfaceEdgeClearanceMeters: number;
   }>;
+  baselineRules: Readonly<{
+    routeBiasThresholdMeters: number;
+    quietZoneContrast: number;
+    standardContrast: number;
+  }>;
   zones: readonly PlacementBriefZone[];
+  exclusions: readonly PlacementExclusion[];
   intents: readonly PlacementIntent[];
   assetGaps: readonly DecorationAssetGap[];
 }>;
@@ -145,6 +159,22 @@ const placementZone = (value: unknown, index: number): PlacementBriefZone => {
     id: string(value.id, `${field}.id`),
     centerMeters: finiteTriple(value.centerMeters, `${field}.centerMeters`),
     sourceIds: strings(value.sourceIds, `${field}.sourceIds`),
+    assignPatches: value.assignPatches === undefined
+      ? true
+      : boolean(value.assignPatches, `${field}.assignPatches`),
+    eligiblePatchZoneIds: value.eligiblePatchZoneIds === undefined
+      ? []
+      : strings(value.eligiblePatchZoneIds, `${field}.eligiblePatchZoneIds`),
+  };
+};
+
+const placementExclusion = (value: unknown, index: number): PlacementExclusion => {
+  const field = `exclusions[${index}]`;
+  if (!isRecord(value)) throw new Error(`${field} must be an object`);
+  return {
+    id: string(value.id, `${field}.id`),
+    centerMeters: finiteTriple(value.centerMeters, `${field}.centerMeters`),
+    radiusMeters: positive(value.radiusMeters, `${field}.radiusMeters`),
   };
 };
 
@@ -179,7 +209,9 @@ export const parsePlacementBriefs = (value: unknown): PlacementBriefs => {
     throw new Error("Placement briefs stage must be placement-review");
   }
   if (!isRecord(value.densityRules)) throw new Error("densityRules must be an object");
+  if (!isRecord(value.baselineRules)) throw new Error("baselineRules must be an object");
   if (!Array.isArray(value.zones)) throw new Error("zones must be an array");
+  if (!Array.isArray(value.exclusions)) throw new Error("exclusions must be an array");
   if (!Array.isArray(value.intents)) throw new Error("intents must be an array");
   if (!Array.isArray(value.assetGaps)) throw new Error("assetGaps must be an array");
   const intents = value.intents.map(placementIntent);
@@ -193,6 +225,14 @@ export const parsePlacementBriefs = (value: unknown): PlacementBriefs => {
   for (const intent of intents) {
     if (intentIds.has(intent.id)) throw new Error(`Placement intent ids must be unique: ${intent.id}`);
     intentIds.add(intent.id);
+  }
+  const exclusions = value.exclusions.map(placementExclusion);
+  const exclusionIds = new Set<string>();
+  for (const exclusion of exclusions) {
+    if (exclusionIds.has(exclusion.id)) {
+      throw new Error(`Placement exclusion ids must be unique: ${exclusion.id}`);
+    }
+    exclusionIds.add(exclusion.id);
   }
   const assetGaps = value.assetGaps.map(assetGap);
   const gapIds = new Set<string>();
@@ -234,7 +274,22 @@ export const parsePlacementBriefs = (value: unknown): PlacementBriefs => {
         "densityRules.surfaceEdgeClearanceMeters",
       ),
     },
+    baselineRules: {
+      routeBiasThresholdMeters: positive(
+        value.baselineRules.routeBiasThresholdMeters,
+        "baselineRules.routeBiasThresholdMeters",
+      ),
+      quietZoneContrast: positive(
+        value.baselineRules.quietZoneContrast,
+        "baselineRules.quietZoneContrast",
+      ),
+      standardContrast: positive(
+        value.baselineRules.standardContrast,
+        "baselineRules.standardContrast",
+      ),
+    },
     zones,
+    exclusions,
     intents,
     assetGaps,
   };

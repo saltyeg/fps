@@ -75,8 +75,13 @@ The planner reads stable `collision.glb`, welds the disconnected STL triangle
 soup, preserves doorway/concavity occupancy, and rejects wall faces that do not
 border spawn-reachable `collision.bin` floor cells. Its candidate plan uses
 `nav.bin` routes for area context and enforces spawn quiet zones, semantic rope
-clearance, asset dimensions, the protected aim band, repeat distance, and
-decoration-cluster spacing. It writes review JSON/HTML only and never mutates
+clearance, asset dimensions, high-contrast detail clearance through the aiming
+band, repeat distance, and decoration-cluster spacing. Every gameplay-facing
+wall also receives a full-surface baseline finish: broad color, roughness, and
+soft wear continue through head height at low contrast rather than leaving a
+blank strip. This baseline is intentionally continuous; isolated, sharp decals
+are planned separately and kept away from likely enemy silhouettes. It writes
+review JSON/HTML plus a standalone SVG coverage map and never mutates
 render, collision, navmesh, or lightmap artifacts. Generated plans hash all four
 spatial inputs (`authoring.json`, `collision.glb`, `collision.bin`, and
 `nav.bin`) so stale reviews can be detected.

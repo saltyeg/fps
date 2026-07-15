@@ -11,15 +11,22 @@ import {
 const args = process.argv.slice(2);
 const mapIndex = args.indexOf("--map-dir");
 const mapValue = mapIndex >= 0 ? args[mapIndex + 1] : undefined;
+const authoringIndex = args.indexOf("--authoring-file");
+const authoringValue = authoringIndex >= 0 ? args[authoringIndex + 1] : undefined;
 if (!mapValue) {
-  throw new Error("Usage: pnpm plan:decoration -- --map-dir maps/<name>");
+  throw new Error(
+    "Usage: pnpm plan:decoration -- --map-dir maps/<name> [--authoring-file path]",
+  );
 }
 const mapDirectory = resolve(process.env.INIT_CWD ?? process.cwd(), mapValue);
 const decorationDirectory = join(mapDirectory, "decoration");
+const authoringPath = authoringValue
+  ? resolve(process.env.INIT_CWD ?? process.cwd(), authoringValue)
+  : join(mapDirectory, "authoring.json");
+const authoringContents = await readFile(authoringPath, "utf8");
 const [plan, authoring] = await Promise.all([
-  buildDecorationCandidatePlan(mapDirectory),
-  readFile(join(mapDirectory, "authoring.json"), "utf8")
-    .then((contents) => parseMapAuthoring(JSON.parse(contents))),
+  buildDecorationCandidatePlan(mapDirectory, { authoringContents }),
+  Promise.resolve(parseMapAuthoring(JSON.parse(authoringContents))),
 ]);
 const analysis = await analyzeDecorationPlacement(mapDirectory, {
   policy: {
@@ -28,6 +35,8 @@ const analysis = await analyzeDecorationPlacement(mapDirectory, {
     siteReviewRingMeters: plan.densityRules.siteReviewRingMeters,
   },
   zones: plan.zones.map((zone) => ({ ...zone, kind: "route" as const })),
+  exclusions: plan.exclusions,
+  authoringContents,
 });
 
 const escape = (value: string): string => value
@@ -108,14 +117,28 @@ const intentClass = (assetId: string): string => {
   return "selected weather";
 };
 
+const MAP_SVG_STYLES = `
+  .map-bg{fill:#09171a}.nav-route{fill:none;stroke:#386d67;stroke-width:2;opacity:.25;stroke-dasharray:5 5}
+  .wall{stroke-width:1.45;opacity:.62}.wall.quiet-concrete{stroke:#62706d;opacity:.45}.wall.neutral-transit{stroke:#718482}.wall.a-transit{stroke:#9b6a60}.wall.b-transit{stroke:#4f8b86}.wall.utility-concrete{stroke:#746f85}.wall.site-a-perimeter{stroke:#bd846c}.wall.site-b-perimeter{stroke:#5d9993}
+  .selected{stroke-width:6;opacity:1;stroke-linecap:round}.selected.coral{stroke:#d96b5f}.selected.teal{stroke:#4fa99d}.selected.bone{stroke:#d8d2bd}.selected.hazard{stroke:#e4bb61}.selected.weather{stroke:#8db8b3}.selected.planned{stroke:#bd8cff;stroke-dasharray:8 5}
+  .site{fill:#e4bb6124;stroke:#e4bb61;stroke-width:1.6}.site-label{fill:#ffe08a;font:900 18px Roboto,Arial,sans-serif;text-anchor:middle}.rope{fill:none;stroke:#9d82db;stroke-width:2}.rope-label,.zone-label{fill:#829794;font:9px Roboto,Arial,sans-serif}.zone-label{text-anchor:middle;opacity:.58}.spawn.attackers{fill:#ef7063}.spawn.defenders{fill:#62a8df}.placement-marker{fill:#071115;stroke:#f6fff9;stroke-width:1.4}.planned-marker{stroke:#d8b5ff}.placement-label{fill:#fff;font:900 10px Roboto,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+`;
+
 const renderMap = (
   placementAnalysis: DecorationPlacementAnalysis,
   candidatePlan: DecorationCandidatePlan,
 ): string => {
   const projection = projectionFor(placementAnalysis);
   const byId = new Map(placementAnalysis.patches.map((patch) => [patch.id, patch]));
+  const baselineById = new Map(
+    candidatePlan.baselineWallTreatments.map((treatment) => [treatment.wallPatchId, treatment]),
+  );
   const baseWalls = placementAnalysis.patches.map((patch) =>
-    patchLine(projection, patch, patch.quietSpawnZone ? "wall quiet" : "wall")).join("");
+    patchLine(
+      projection,
+      patch,
+      `wall ${baselineById.get(patch.id)?.finishId ?? "neutral-transit"}`,
+    )).join("");
   const navRoutes = placementAnalysis.navigation.routes.map((route) => {
     const points = route.points.map(([x, , z]) => {
       const point = project(projection, x, z);
@@ -173,6 +196,13 @@ const renderMap = (
   return `<svg viewBox="0 0 ${projection.width} ${projection.height}" role="img" aria-label="Top-down Split decoration placement analysis"><rect class="map-bg" width="100%" height="100%"/>${navRoutes}${baseWalls}${sites}${ropes}${spawns}${selected}${planned}${zones}</svg>`;
 };
 
+const renderMapSvg = (
+  placementAnalysis: DecorationPlacementAnalysis,
+  candidatePlan: DecorationCandidatePlan,
+): string => renderMap(placementAnalysis, candidatePlan)
+  .replace("<svg ", "<svg xmlns=\"http://www.w3.org/2000/svg\" ")
+  .replace(">", `><style>${MAP_SVG_STYLES}</style>`);
+
 const targetText = (intent: DecorationCandidatePlan["intents"][number]): string =>
   intent.target.kind === "zones"
     ? intent.target.zoneIds.join(" + ")
@@ -185,17 +215,17 @@ const renderHtml = (
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Split decoration placement review</title>
 <style>
   :root{color-scheme:dark;--bg:#071115;--panel:#0d1b1e;--line:#2c4143;--text:#edf2ee;--muted:#94a7a3;--coral:#d96b5f;--teal:#4fa99d;--bone:#d8d2bd;--gold:#e4bb61}
-  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif}main{max-width:1700px;margin:auto;padding:42px}.eyebrow,.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#56ddbc;font-weight:800}h1{font-size:48px;margin:8px 0 10px}h2{font-size:26px;margin:0}p{color:var(--muted);line-height:1.55}.gate{border:1px solid #b48a43;color:#f0c978;padding:9px 13px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:800}.header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px 0}.metric,.card,.map-panel,.notice{background:var(--panel);border:1px solid var(--line)}.metric{padding:18px}.metric strong{display:block;font-size:30px}.metric span{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(420px,1fr);gap:20px;align-items:start}.map-panel{padding:16px;position:sticky;top:16px}.map-panel svg{display:block;width:100%;height:auto}.map-bg{fill:#09171a}.nav-route{fill:none;stroke:#386d67;stroke-width:2;opacity:.25;stroke-dasharray:5 5}.wall{stroke:#4b6061;stroke-width:1;opacity:.42}.wall.quiet{stroke:#6b5e55;opacity:.35}.selected{stroke-width:6;opacity:1;stroke-linecap:round}.selected.coral{stroke:var(--coral)}.selected.teal{stroke:var(--teal)}.selected.bone{stroke:var(--bone)}.selected.hazard{stroke:var(--gold)}.selected.weather{stroke:#8db8b3}.selected.planned{stroke:#bd8cff;stroke-dasharray:8 5}.site{fill:#e4bb6124;stroke:#e4bb61;stroke-width:1.6}.site-label{fill:#ffe08a;font-size:18px;font-weight:900;text-anchor:middle}.rope{fill:none;stroke:#9d82db;stroke-width:2}.rope-label,.zone-label{fill:#829794;font-size:9px}.zone-label{text-anchor:middle;opacity:.58}.spawn.attackers{fill:#ef7063}.spawn.defenders{fill:#62a8df}.placement-marker{fill:#071115;stroke:#f6fff9;stroke-width:1.4}.planned-marker{stroke:#d8b5ff}.placement-label{fill:#fff;font-weight:900;font-size:10px;text-anchor:middle;dominant-baseline:central}.intent-list{display:grid;gap:10px}.intent{padding:16px;display:grid;grid-template-columns:34px 1fr;gap:12px}.number{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#173032;color:#fff;font-weight:900}.intent h3{margin:0 0 4px;font-size:16px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.tag{border:1px solid #345052;padding:4px 7px;font-size:10px;color:#afc1bd}.intent p{font-size:12px;margin:7px 0}.intent code{font-size:11px;color:#c9d8d4}.section-head{display:flex;align-items:end;justify-content:space-between;margin:48px 0 16px}.gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gap{padding:18px}.gap h3{margin:6px 0}.gap strong{color:#55dcbc}.gap ol{padding-left:20px;color:#b9c8c4;font-size:11px;line-height:1.55}.notice{margin-top:22px;padding:18px;border-left:4px solid var(--gold)}@media(max-width:1000px){main{padding:20px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.map-panel{position:static}.gaps{grid-template-columns:1fr}h1{font-size:36px}}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif}main{max-width:1700px;margin:auto;padding:42px}.eyebrow,.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#56ddbc;font-weight:800}h1{font-size:48px;margin:8px 0 10px}h2{font-size:26px;margin:0}p{color:var(--muted);line-height:1.55}.gate{border:1px solid #b48a43;color:#f0c978;padding:9px 13px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:800}.header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px 0}.metric,.card,.map-panel,.notice{background:var(--panel);border:1px solid var(--line)}.metric{padding:18px}.metric strong{display:block;font-size:30px}.metric span{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(420px,1fr);gap:20px;align-items:start}.map-panel{padding:16px;position:sticky;top:16px}.map-panel svg{display:block;width:100%;height:auto}.map-bg{fill:#09171a}.nav-route{fill:none;stroke:#386d67;stroke-width:2;opacity:.25;stroke-dasharray:5 5}.wall{stroke-width:1.45;opacity:.62}.wall.quiet-concrete{stroke:#62706d;opacity:.45}.wall.neutral-transit{stroke:#718482}.wall.a-transit{stroke:#9b6a60}.wall.b-transit{stroke:#4f8b86}.wall.utility-concrete{stroke:#746f85}.wall.site-a-perimeter{stroke:#bd846c}.wall.site-b-perimeter{stroke:#5d9993}.selected{stroke-width:6;opacity:1;stroke-linecap:round}.selected.coral{stroke:var(--coral)}.selected.teal{stroke:var(--teal)}.selected.bone{stroke:var(--bone)}.selected.hazard{stroke:var(--gold)}.selected.weather{stroke:#8db8b3}.selected.planned{stroke:#bd8cff;stroke-dasharray:8 5}.site{fill:#e4bb6124;stroke:#e4bb61;stroke-width:1.6}.site-label{fill:#ffe08a;font-size:18px;font-weight:900;text-anchor:middle}.rope{fill:none;stroke:#9d82db;stroke-width:2}.rope-label,.zone-label{fill:#829794;font-size:9px}.zone-label{text-anchor:middle;opacity:.58}.spawn.attackers{fill:#ef7063}.spawn.defenders{fill:#62a8df}.placement-marker{fill:#071115;stroke:#f6fff9;stroke-width:1.4}.planned-marker{stroke:#d8b5ff}.placement-label{fill:#fff;font-weight:900;font-size:10px;text-anchor:middle;dominant-baseline:central}.intent-list{display:grid;gap:10px}.intent{padding:16px;display:grid;grid-template-columns:34px 1fr;gap:12px}.number{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#173032;color:#fff;font-weight:900}.intent h3{margin:0 0 4px;font-size:16px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.tag{border:1px solid #345052;padding:4px 7px;font-size:10px;color:#afc1bd}.intent p{font-size:12px;margin:7px 0}.intent code{font-size:11px;color:#c9d8d4}.section-head{display:flex;align-items:end;justify-content:space-between;margin:48px 0 16px}.gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gap{padding:18px}.gap h3{margin:6px 0}.gap strong{color:#55dcbc}.gap ol{padding-left:20px;color:#b9c8c4;font-size:11px;line-height:1.55}.notice{margin-top:22px;padding:18px;border-left:4px solid var(--gold)}@media(max-width:1000px){main{padding:20px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.map-panel{position:static}.gaps{grid-template-columns:1fr}h1{font-size:36px}}
 </style></head><body><main>
-<header class="header"><div><div class="eyebrow">Split · environment-art planning</div><h1>Placement before production</h1><p>Geometry-derived candidates for the approved style. These are planning transforms only: no decal mesh, material atlas, GLB, collision, navmesh, or lightmap has been modified.</p></div><div class="gate">Placement review · pending</div></header>
+<header class="header"><div><div class="eyebrow">Split · environment-art planning</div><h1>Coverage before production</h1><p>Every playable wall receives a full-surface material treatment, including low-frequency variation through the aiming band. Authored accents remain sparse and geometry-backed. No decal mesh, material atlas, GLB, collision, navmesh, or lightmap has been modified.</p></div><div class="gate">Coverage review · pending</div></header>
 <section class="metrics">
-  <div class="metric"><strong>${candidatePlan.summary.approvedSourceAssetCount}</strong><span>approved source assets</span></div>
+  <div class="metric"><strong>${candidatePlan.summary.attackerAuthoredPlacementCount}</strong><span>attacker-side accents</span></div>
   <div class="metric"><strong>${candidatePlan.summary.totalPlannedPlacementCount}</strong><span>planned wall placements</span></div>
   <div class="metric"><strong>${candidatePlan.summary.plannedNewAssetCount}</strong><span>new assets planned</span></div>
   <div class="metric"><strong>${candidatePlan.summary.targetUniqueAssetCount}</strong><span>target unique sources</span></div>
-  <div class="metric"><strong>${placementAnalysis.statistics.gameplayFacingPatchCount}</strong><span>playable wall patches</span></div>
+  <div class="metric"><strong>${candidatePlan.summary.baselineTreatedWallPatchCount}/${placementAnalysis.statistics.gameplayFacingPatchCount}</strong><span>baseline-treated walls</span></div>
 </section>
-<section class="layout"><div class="map-panel">${renderMap(placementAnalysis, candidatePlan)}<p>Gray: reachable wall inventory · green dashed: nav-path context · muted brown: spawn quiet walls · solid numbered: approved-source placement · purple dashed numbered: proposed new asset. Purple rings are rope semantics, not decoration markers.</p></div><div class="intent-list">
+<section class="layout"><div class="map-panel">${renderMap(placementAnalysis, candidatePlan)}<p>Wall color: planned full-surface finish—coral A-leaning, teal B-leaning, violet utility, pale quiet/neutral · green dashed: nav-path context · solid numbered: approved-source placement · purple dashed numbered: proposed new asset. Purple rings are rope semantics, not decoration markers.</p></div><div class="intent-list">
 ${candidatePlan.intents.map((intent, index) => {
   const selected = intent.selectedCandidate;
   return `<article class="card intent"><div class="number">${index + 1}</div><div><h3>${escape(intent.id)}</h3><div class="meta"><span class="tag">${escape(intent.assetId)}</span><span class="tag">${escape(targetText(intent))}</span><span class="tag">${escape(intent.preferredHeight)}</span>${selected ? `<span class="tag">${selected.heightAboveFloorIntervalMeters.map((value) => value.toFixed(2)).join("–")} m above floor</span>` : ""}</div><p>${escape(intent.rationale)}</p>${selected ? `<code>${escape(selected.wallPatchId)} · world ${selected.worldCenterMeters.map((value) => value.toFixed(2)).join(" / ")} m · ${intent.candidates.length} reviewed candidates</code>` : `<code>No fitting wall candidate—revise the brief.</code>`}</div></article>`;
@@ -210,7 +240,7 @@ ${candidatePlan.intents.map((intent, index) => {
     return `<li>#${index} · ${escape(intent.targetZoneId)} · ${selected ? `${escape(selected.wallPatchId)} · ${selected.worldCenterMeters.map((value) => value.toFixed(2)).join(" / ")} m` : "no fitting candidate"}</li>`;
   }).join("")}</ol></article>`;
 }).join("")}</section>
-<aside class="notice"><strong>Human-review seam:</strong> first-person visibility, truthful arrow direction, overhead ledges for runoff, believable maintenance semantics, and enemy-silhouette readability remain review decisions. The analyzer enforces geometry fit and holes, playable-side reachability, nav-path area context, the 1.1–2.1 m aim-band exclusion, quiet spawns, rope clearance, repeat spacing, 12 m cross-cluster separation, and an 18 m same-cluster centroid cap.</aside>
+<aside class="notice"><strong>Human-review seam:</strong> first-person visibility, truthful arrow direction, overhead ledges for runoff, believable maintenance semantics, and enemy-silhouette readability remain review decisions. Full-wall base color, roughness, and soft wear continue through 1.1–2.1 m at low contrast; only isolated high-contrast graphics and sharp detail are excluded there. The analyzer also enforces geometry fit, playable-side reachability, quiet spawns, rope clearance, repeat spacing, and cluster separation.</aside>
 </main></body></html>`;
 
 await Promise.all([
@@ -225,6 +255,10 @@ await Promise.all([
   writeFile(
     join(decorationDirectory, "placement-review.html"),
     renderHtml(analysis, plan),
+  ),
+  writeFile(
+    join(decorationDirectory, "placement-map.svg"),
+    renderMapSvg(analysis, plan),
   ),
 ]);
 
@@ -244,5 +278,6 @@ console.log(JSON.stringify({
     "decoration/placement-analysis.json",
     "decoration/candidate-plan.json",
     "decoration/placement-review.html",
+    "decoration/placement-map.svg",
   ],
 }, null, 2));

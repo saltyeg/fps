@@ -6,8 +6,10 @@ describe("decoration placement briefs", () => {
     const briefs = await loadPlacementBriefs("maps/split");
 
     expect(briefs.stage).toBe("placement-review");
-    expect(briefs.intents).toHaveLength(18);
-    expect(briefs.assetGaps.reduce((sum, gap) => sum + gap.count, 0)).toBe(17);
+    expect(briefs.intents).toHaveLength(20);
+    expect(briefs.assetGaps.reduce((sum, gap) => sum + gap.count, 0)).toBe(21);
+    expect(briefs.zones.filter((zone) => !zone.assignPatches)).toHaveLength(2);
+    expect(briefs.exclusions).toHaveLength(4);
   });
 
   it("rejects duplicate placement intent identifiers", () => {
@@ -34,7 +36,13 @@ describe("decoration placement briefs", () => {
         siteReviewRingMeters: [4, 12],
         surfaceEdgeClearanceMeters: 0.1,
       },
+      baselineRules: {
+        routeBiasThresholdMeters: 15,
+        quietZoneContrast: 0.04,
+        standardContrast: 0.08,
+      },
       zones: [{ id: "center", centerMeters: [0, 0, 0], sourceIds: ["anchor"] }],
+      exclusions: [],
       intents: [intent, intent],
       assetGaps: [],
     })).toThrow("Placement intent ids must be unique: landmark");

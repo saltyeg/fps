@@ -1,5 +1,9 @@
 import { loadDecorationPlan, type DecorationAssetKind } from "./decoration-plan";
 import {
+  planBaselineWallTreatments,
+  type BaselineWallTreatment,
+} from "./decoration-baseline-plan";
+import {
   analyzeDecorationPlacement,
   type DecorationPlacementAnalysis,
   type PlacementWallPatch,
@@ -25,6 +29,7 @@ export type DecorationCandidate = Readonly<{
   quietSpawnZone: boolean;
   ropeExclusionIds: readonly string[];
   siteReviewIds: readonly string[];
+  routeDistancesMeters: Readonly<Record<string, number>>;
 }>;
 
 export type PlannedPlacementIntent = PlacementIntent & Readonly<{
@@ -57,7 +62,10 @@ export type DecorationCandidatePlan = Readonly<{
   authoringSourceSha256: string;
   navigationSourceSha256: string | null;
   densityRules: PlacementBriefs["densityRules"];
+  baselineRules: PlacementBriefs["baselineRules"];
+  analysisPolicy: DecorationPlacementAnalysis["policy"];
   zones: PlacementBriefs["zones"];
+  exclusions: PlacementBriefs["exclusions"];
   summary: Readonly<{
     approvedSourceAssetCount: number;
     approvedAssetPlacementCount: number;
@@ -65,7 +73,12 @@ export type DecorationCandidatePlan = Readonly<{
     totalPlannedPlacementCount: number;
     targetUniqueAssetCount: number;
     gameplayFacingWallPatchCount: number;
+    baselineTreatedWallPatchCount: number;
+    attackerAuthoredPlacementCount: number;
+    navigationRouteCount: number;
+    navPathAssignedWallPatchCount: number;
   }>;
+  baselineWallTreatments: readonly BaselineWallTreatment[];
   intents: readonly PlannedPlacementIntent[];
   assetGapIntents: readonly PlannedAssetGapIntent[];
   assetGaps: PlacementBriefs["assetGaps"];
@@ -231,8 +244,18 @@ const targetZones = (
   return analysis.zones.filter((zone) => zone.sourceIds.some((id) => ids.includes(id)));
 };
 
-const isTargetPatch = (patch: PlacementWallPatch, intent: PlacementIntent): boolean => {
-  if (intent.target.kind === "zones") return intent.target.zoneIds.includes(patch.zoneId);
+const isTargetPatch = (
+  analysis: DecorationPlacementAnalysis,
+  patch: PlacementWallPatch,
+  intent: PlacementIntent,
+): boolean => {
+  if (intent.target.kind === "zones") {
+    if (intent.target.zoneIds.includes(patch.zoneId)) return true;
+    return analysis.zones.some((zone) =>
+      intent.target.kind === "zones"
+      && intent.target.zoneIds.includes(zone.id)
+      && zone.eligiblePatchZoneIds.includes(patch.zoneId));
+  }
   const ids = intent.target.siteIds;
   return patch.siteReviewIds.some((id) => ids.includes(id));
 };
@@ -252,7 +275,7 @@ const candidatesForIntent = ({
       ] as const;
   return analysis.patches.flatMap((patch): DecorationCandidate[] => {
     if (
-      !isTargetPatch(patch, intent)
+      !isTargetPatch(analysis, patch, intent)
       || (!intent.allowQuietSpawn && patch.quietSpawnZone)
       || (!intent.allowRopeExclusion && patch.ropeExclusionIds.length > 0)
     ) return [];
@@ -293,6 +316,7 @@ const candidatesForIntent = ({
       quietSpawnZone: patch.quietSpawnZone,
       ropeExclusionIds: patch.ropeExclusionIds,
       siteReviewIds: patch.siteReviewIds,
+      routeDistancesMeters: patch.routeDistancesMeters,
     }];
   }).sort((left, right) => left.score - right.score
     || left.wallPatchId.localeCompare(right.wallPatchId));
@@ -387,6 +411,7 @@ const reviewedCandidates = (
 
 export const buildDecorationCandidatePlan = async (
   mapDirectory: string,
+  options: Readonly<{ authoringContents?: string }> = {},
 ): Promise<DecorationCandidatePlan> => {
   const [briefs, decorationPlan] = await Promise.all([
     loadPlacementBriefs(mapDirectory),
@@ -399,6 +424,10 @@ export const buildDecorationCandidatePlan = async (
       siteReviewRingMeters: briefs.densityRules.siteReviewRingMeters,
     },
     zones: briefs.zones.map((zone) => ({ ...zone, kind: "route" as const })),
+    exclusions: briefs.exclusions,
+    ...(options.authoringContents !== undefined
+      ? { authoringContents: options.authoringContents }
+      : {}),
   });
   if (
     analysis.mapName !== briefs.mapName
@@ -487,6 +516,10 @@ export const buildDecorationCandidatePlan = async (
       };
     }));
   const plannedNewAssetCount = briefs.assetGaps.reduce((sum, gap) => sum + gap.count, 0);
+  const baselineWallTreatments = planBaselineWallTreatments(analysis, briefs);
+  const attackerAuthoredPlacementCount = [...intents, ...assetGapIntents].filter(
+    (intent) => intent.selectedCandidate?.zoneId === "attacker-spawn",
+  ).length;
   return {
     schemaVersion: 1,
     mapName: briefs.mapName,
@@ -498,7 +531,10 @@ export const buildDecorationCandidatePlan = async (
     authoringSourceSha256: analysis.authoringSource.sha256,
     navigationSourceSha256: analysis.navigation.source?.sha256 ?? null,
     densityRules: briefs.densityRules,
+    baselineRules: briefs.baselineRules,
+    analysisPolicy: analysis.policy,
     zones: briefs.zones,
+    exclusions: briefs.exclusions,
     summary: {
       approvedSourceAssetCount: decorationPlan.assets.filter(
         (asset) => asset.approval === "approved",
@@ -508,7 +544,14 @@ export const buildDecorationCandidatePlan = async (
       totalPlannedPlacementCount: briefs.intents.length + plannedNewAssetCount,
       targetUniqueAssetCount: decorationPlan.assets.length + plannedNewAssetCount,
       gameplayFacingWallPatchCount: analysis.patches.length,
+      baselineTreatedWallPatchCount: baselineWallTreatments.length,
+      attackerAuthoredPlacementCount,
+      navigationRouteCount: analysis.navigation.routes.length,
+      navPathAssignedWallPatchCount: analysis.patches.filter(
+        (patch) => patch.zoneAssignmentMethod === "nav-path",
+      ).length,
     },
+    baselineWallTreatments,
     intents,
     assetGapIntents,
     assetGaps: briefs.assetGaps,

@@ -11,7 +11,26 @@
     "siteReviewRingMeters": [4, 12],
     "surfaceEdgeClearanceMeters": 0.1
   },
+  "baselineRules": {
+    "routeBiasThresholdMeters": 15,
+    "quietZoneContrast": 0.04,
+    "standardContrast": 0.08
+  },
   "zones": [
+    {
+      "id": "attacker-west-branch",
+      "centerMeters": [-45, 0, -5],
+      "sourceIds": ["attacker-route-west"],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": ["attacker-spawn"]
+    },
+    {
+      "id": "attacker-east-branch",
+      "centerMeters": [8, 0, 5],
+      "sourceIds": ["attacker-route-east"],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": ["attacker-spawn"]
+    },
     {
       "id": "western-vertical",
       "centerMeters": [-41.489, 1.237, -36.027],
@@ -26,6 +45,28 @@
       "id": "eastern-vertical",
       "centerMeters": [20.515, -4.125, -16.604],
       "sourceIds": ["rope-17"]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "rope-15",
+      "centerMeters": [-7.404, -2.475, -38.42],
+      "radiusMeters": 0.75
+    },
+    {
+      "id": "rope-16",
+      "centerMeters": [-3.689, -2.475, -46.685],
+      "radiusMeters": 0.75
+    },
+    {
+      "id": "rope-17",
+      "centerMeters": [20.515, -4.125, -16.604],
+      "radiusMeters": 0.75
+    },
+    {
+      "id": "rope-18",
+      "centerMeters": [-41.489, 1.237, -36.027],
+      "radiusMeters": 0.75
     }
   ],
   "intents": [
@@ -48,6 +89,26 @@
       "allowQuietSpawn": false,
       "allowRopeExclusion": false,
       "rationale": "A single central junction landmark, separated from the ropes themselves."
+    },
+    {
+      "id": "attacker-west-a-wayfinding",
+      "assetId": "site-a-wayfinding",
+      "target": { "kind": "zones", "zoneIds": ["attacker-west-branch"] },
+      "preferredHeight": "above-eye",
+      "candidateCount": 4,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "Truthful A-branch wayfinding outside the attacker quiet zone; arrow direction remains a first-person review item."
+    },
+    {
+      "id": "attacker-east-b-wayfinding",
+      "assetId": "site-b-wayfinding",
+      "target": { "kind": "zones", "zoneIds": ["attacker-east-branch"] },
+      "preferredHeight": "above-eye",
+      "candidateCount": 4,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "Truthful B-branch wayfinding outside the attacker quiet zone; arrow direction remains a first-person review item."
     },
     {
       "id": "site-a-safety-threshold",
@@ -223,6 +284,24 @@
     }
   ],
   "assetGaps": [
+    {
+      "id": "attacker-service-number-variants",
+      "kind": "signage",
+      "targetZoneIds": ["attacker-west-branch", "attacker-east-branch"],
+      "count": 2,
+      "nominalSizeMeters": [2.4, 1.2],
+      "preferredHeight": "above-eye",
+      "brief": "Two unique low-contrast service-number panels to give the attacker branches identity without adding another mural."
+    },
+    {
+      "id": "attacker-safety-band-runs",
+      "kind": "surface-detail",
+      "targetZoneIds": ["attacker-west-branch", "attacker-east-branch"],
+      "count": 2,
+      "nominalSizeMeters": [5, 0.55],
+      "preferredHeight": "low",
+      "brief": "Two separately generated low safety runs outside the quiet spawn; never tile, wrap a corner, or cross the aiming band."
+    },
     {
       "id": "east-landmark",
       "kind": "mural",

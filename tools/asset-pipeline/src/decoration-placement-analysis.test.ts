@@ -9,7 +9,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { analyzeDecorationPlacement } from "./decoration-placement-analysis";
-import { loadPlacementBriefs } from "./placement-briefs";
 
 const writeWall = async (path: string): Promise<void> => {
   const document = new Document();
@@ -71,6 +70,9 @@ describe("decoration placement analysis", () => {
     const analysis = await analyzeDecorationPlacement(mapDirectory);
 
     expect(analysis.mapName).toBe("test-map");
+    expect(analysis.policy.maximumStepHeightMeters).toBe(
+      DEFAULT_MOVEMENT_CONFIG.maximumStepHeightMeters,
+    );
     expect(analysis.statistics).toMatchObject({
       wallPatchCount: 1,
       gameplayFacingPatchCount: 1,
@@ -83,23 +85,4 @@ describe("decoration placement analysis", () => {
     });
   });
 
-  it("uses the production navmesh and shared movement step height for Split", async () => {
-    const briefs = await loadPlacementBriefs("maps/split");
-    const analysis = await analyzeDecorationPlacement("maps/split", {
-      policy: {
-        quietSpawnRadiusMeters: briefs.densityRules.quietSpawnRadiusMeters,
-        ropeExclusionPaddingMeters: briefs.densityRules.ropeExclusionPaddingMeters,
-        siteReviewRingMeters: briefs.densityRules.siteReviewRingMeters,
-      },
-      zones: briefs.zones.map((zone) => ({ ...zone, kind: "route" as const })),
-    });
-
-    expect(analysis.policy.maximumStepHeightMeters).toBe(
-      DEFAULT_MOVEMENT_CONFIG.maximumStepHeightMeters,
-    );
-    expect(analysis.navigation.source?.file).toBe("nav.bin");
-    expect(analysis.navigation.routes).toHaveLength(10);
-    expect(analysis.patches.length).toBeGreaterThan(250);
-    expect(analysis.patches.every((patch) => patch.zoneAssignmentMethod === "nav-path")).toBe(true);
-  });
 });

@@ -30,6 +30,14 @@ export type DecorationPlacementOptions = Readonly<{
   wall?: Partial<WallPatchAnalysisOptions>;
   policy?: Partial<DecorationPlacementPolicy>;
   zones?: readonly DecorationZone[];
+  exclusions?: readonly DecorationExclusion[];
+  authoringContents?: string;
+}>;
+
+export type DecorationExclusion = Readonly<{
+  id: string;
+  centerMeters: Vec3;
+  radiusMeters: number;
 }>;
 
 export type DecorationZone = Readonly<{
@@ -37,6 +45,8 @@ export type DecorationZone = Readonly<{
   kind: "spawn" | "site" | "rope" | "route";
   centerMeters: Vec3;
   sourceIds: readonly string[];
+  assignPatches: boolean;
+  eligiblePatchZoneIds: readonly string[];
 }>;
 
 export type PlacementWallPatch = WallPatch & Readonly<{
@@ -72,6 +82,7 @@ export type DecorationPlacementAnalysis = Readonly<{
   policy: DecorationPlacementPolicy;
   wallAnalysis: Omit<WallPatchAnalysis, "patches">;
   zones: readonly DecorationZone[];
+  exclusions: readonly DecorationExclusion[];
   navigation: Readonly<{
     source: Readonly<{ file: "nav.bin"; sha256: string }> | null;
     routes: readonly DecorationNavigationRoute[];
@@ -159,6 +170,8 @@ const placementZones = (
       kind: "spawn",
       centerMeters: centroid3(spawns.map((spawn) => spawn.position)),
       sourceIds: spawns.map((spawn) => spawn.id),
+      assignPatches: true,
+      eligiblePatchZoneIds: [],
     });
   }
   for (const site of authoring.bombSites) {
@@ -167,6 +180,8 @@ const placementZones = (
       kind: "site",
       centerMeters: [centroid(site.vertices)[0], site.minimumY, centroid(site.vertices)[1]],
       sourceIds: [site.id],
+      assignPatches: true,
+      eligiblePatchZoneIds: [],
     });
   }
   const claimedSourceIds = new Set(additionalZones.flatMap((zone) => zone.sourceIds));
@@ -177,6 +192,8 @@ const placementZones = (
       kind: "rope",
       centerMeters: [rope.x, rope.minimumY, rope.z],
       sourceIds: [rope.id],
+      assignPatches: true,
+      eligiblePatchZoneIds: [],
     });
   }
   const ids = new Set(zones.map((zone) => zone.id));
@@ -411,6 +428,7 @@ const classifyPatch = (
   reachable: Uint8Array,
   authoring: MapAuthoring,
   zones: readonly DecorationZone[],
+  exclusions: readonly DecorationExclusion[],
   policy: DecorationPlacementPolicy,
   query: NavMeshQuery | undefined,
 ): PlacementWallPatch | undefined => {
@@ -447,7 +465,7 @@ const classifyPatch = (
       method: path ? "nav-path" as const : "euclidean-fallback" as const,
     };
   });
-  const assignment = zoneDistances.sort((left, right) =>
+  const assignment = zoneDistances.filter((entry) => entry.zone.assignPatches).sort((left, right) =>
     left.distanceMeters - right.distanceMeters || left.zone.id.localeCompare(right.zone.id))[0];
   if (!assignment) return undefined;
   const halfWidth = patch.widthMeters / 2;
@@ -466,10 +484,13 @@ const classifyPatch = (
         start,
         end,
       ) <= policy.quietSpawnRadiusMeters);
-  const ropeExclusionIds = authoring.ropes
-    .filter((rope) => pointToSegmentDistance([rope.x, rope.z], start, end)
-      <= rope.radius + policy.ropeExclusionPaddingMeters)
-    .map((rope) => rope.id);
+  const ropeExclusionIds = exclusions
+    .filter((exclusion) => pointToSegmentDistance(
+      [exclusion.centerMeters[0], exclusion.centerMeters[2]],
+      start,
+      end,
+    ) <= exclusion.radiusMeters + policy.ropeExclusionPaddingMeters)
+    .map((exclusion) => exclusion.id);
   const siteReviewIds = authoring.bombSites
     .filter((site) => {
       const wallDistance = Math.min(
@@ -506,13 +527,24 @@ export const analyzeDecorationPlacement = async (
   options: DecorationPlacementOptions = {},
 ): Promise<DecorationPlacementAnalysis> => {
   const policy = resolvePolicy(options.policy);
-  const authoringContents = await readFile(join(mapDirectory, "authoring.json"), "utf8");
+  const authoringContents = options.authoringContents
+    ?? await readFile(join(mapDirectory, "authoring.json"), "utf8");
   const authoring = parseMapAuthoring(JSON.parse(authoringContents));
   const collisionHeightfieldBytes = await readFile(join(mapDirectory, "collision.bin"));
   const heightfield = decodeCollisionHeightfield(collisionHeightfieldBytes);
   const wallAnalysis = await analyzeWallPatches(join(mapDirectory, "collision.glb"), options.wall);
   const reachable = reachableCells(heightfield, authoring, policy.maximumStepHeightMeters);
   const zones = placementZones(authoring, options.zones);
+  const exclusions = [...new Map([
+    ...authoring.ropes.map((rope): readonly [string, DecorationExclusion] => [rope.id, {
+      id: rope.id,
+      centerMeters: [rope.x, rope.minimumY, rope.z],
+      radiusMeters: rope.radius,
+    }]),
+    ...(options.exclusions ?? []).map(
+      (exclusion): readonly [string, DecorationExclusion] => [exclusion.id, exclusion],
+    ),
+  ]).values()];
   if (zones.length === 0) {
     throw new Error("Decoration placement analysis needs at least one authored spawn, site, or rope");
   }
@@ -525,6 +557,7 @@ export const analyzeDecorationPlacement = async (
       reachable,
       authoring,
       zones,
+      exclusions,
       policy,
       navigation?.query,
     );
@@ -549,6 +582,7 @@ export const analyzeDecorationPlacement = async (
     policy,
     wallAnalysis: wallAnalysisSummary,
     zones,
+    exclusions,
     navigation: {
       source: navigation ? { file: "nav.bin", sha256: navigation.sha256 } : null,
       routes,
