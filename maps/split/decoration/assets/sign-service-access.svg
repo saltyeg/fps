@@ -4,17 +4,31 @@
   <defs>
     <mask id="wear">
       <rect width="1400" height="700" fill="white"/>
-      <path d="M110 125h102v21H110zm47 384h174v17H157zm248-308h72v14h-72zm96 311h122v20H501zm208-401h94v15h-94zm100 258h176v18H809zm229-193h91v14h-91zm132 327h118v22h-118z" fill="black"/>
-      <path d="M292 90l27 149-17 3-31-146zm348 361l32 137-19 4-29-139zm430-332l30 124-16 4-35-121z" fill="black"/>
+      <g fill="black">
+        <path d="M94 91l26-6 18 8 23-5 13 15-11 14-23-3-16 11-26-10zm-1 282 19-9 18 7 15-5 14 14-9 15-21-3-14 10-22-9z"/>
+        <path d="M287 91l22-7 16 8 20-5 12 14-10 13-21-2-13 10-21-9zm20 493 21-9 18 7 17-5 12 15-10 13-22-2-13 10-21-10z"/>
+        <path d="M459 178l21-8 19 7 15-5 13 14-9 14-22-3-12 11-22-10zm279 249 23-8 17 9 20-5 11 16-12 13-21-4-15 11-22-12z"/>
+        <path d="M1031 104l23-9 17 8 21-5 11 15-10 14-22-3-14 11-22-11zm210 403 20-8 17 7 18-5 12 15-10 13-20-2-13 10-21-11z"/>
+      </g>
+      <g fill="none" stroke="black" stroke-linecap="round">
+        <path d="M148 120l61 23m-59 357 73-28m119-263 48-57m31 347 66-35m204-245 61-28m55 307 68-42m205-258 59 31m69 237 72-25" stroke-width="9"/>
+        <path d="M458 313l59-9m118 18 46-8m177-23 62-7m127 22 55-10" stroke-width="5"/>
+      </g>
+      <g fill="black">
+        <ellipse cx="328" cy="460" rx="14" ry="8"/>
+        <ellipse cx="614" cy="151" rx="11" ry="7" transform="rotate(-16 614 151)"/>
+        <ellipse cx="930" cy="453" rx="13" ry="8" transform="rotate(21 930 453)"/>
+        <ellipse cx="1210" cy="184" rx="10" ry="6"/>
+      </g>
     </mask>
   </defs>
   <g mask="url(#wear)">
     <path d="M92 88h1216v524H92z" fill="none" stroke="#d8d2bd" stroke-width="24"/>
-    <path d="M92 88h236v524H92z" fill="#253033"/>
-    <text x="130" y="473" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="338" font-weight="900">04</text>
-    <text x="386" y="290" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="118" font-weight="900" letter-spacing="18">SERVICE</text>
-    <text x="386" y="420" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="118" font-weight="900" letter-spacing="18">ACCESS</text>
-    <path d="M390 488h746v18H390z" fill="#d96b5f"/>
-    <text x="390" y="570" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="14">KEEP CLEAR</text>
+    <path d="M92 88h310v524H92z" fill="#253033"/>
+    <text x="116" y="425" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="238" font-weight="900" letter-spacing="-18">04</text>
+    <text x="454" y="290" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="108" font-weight="900" letter-spacing="15">SERVICE</text>
+    <text x="454" y="420" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="108" font-weight="900" letter-spacing="15">ACCESS</text>
+    <path d="M458 488h678v18H458z" fill="#d96b5f"/>
+    <text x="458" y="570" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="14">KEEP CLEAR</text>
   </g>
 </svg>

@@ -4,22 +4,32 @@
   <defs>
     <mask id="wear">
       <rect width="1600" height="560" fill="white"/>
-      <path d="M98 114h74v18H98zm35 262h122v13H133zm244-210h58v17h-58zm93 155h144v14H470zm213-198h96v11h-96zm137 270h154v16H820zm245-224h69v12h-69zm181 184h128v18h-128z" fill="black"/>
-      <path d="M214 85l22 119-15 3-25-116zm339 271l31 102-20 5-28-104zm533-261l18 137-13 2-24-135zm275 126l26 119-17 4-29-117z" fill="black"/>
-      <circle cx="323" cy="442" r="12" fill="black"/>
-      <circle cx="735" cy="154" r="9" fill="black"/>
-      <circle cx="1237" cy="413" r="14" fill="black"/>
-      <circle cx="1434" cy="126" r="8" fill="black"/>
+      <g fill="black">
+        <path d="M93 82l28 5 17-4 26 8-9 13-25-2-13 12-24-6zm-3 188 10-12 17 5 9-9 16 8-5 14 8 11-20 8-13-7-19 9z"/>
+        <path d="M250 128l18-9 16 7 22-5 12 14-8 17-20-3-11 11-18-7zm48 303 22-8 19 11 18-5 10 15-16 14-21-4-14 10-20-12z"/>
+        <path d="M589 246l19-8 16 5 11-8 17 10-7 13-21 4-12-7-18 5zm297 55 17-9 20 8 13-6 14 13-11 14-18-3-15 9-18-11z"/>
+        <path d="M1179 222l22-7 13 9 19-4 12 15-14 13-24-4-11 10-20-13zm196 114 19-11 17 7 16-5 12 14-8 15-21-1-13 11-18-10z"/>
+        <path d="M716 339c28-8 49-9 71-4l-9 8-25 2-17 8zm598-94c23-7 47-5 65 2l-11 8-19-2-18 7z"/>
+      </g>
+      <g fill="none" stroke="black" stroke-linecap="round">
+        <path d="M177 106l21 73m-43 202 68 21m166-205 44-58m61 282 70-36m169-216 65-25m234 262 69-43m201-224 58 31" stroke-width="9"/>
+        <path d="M600 367l79-8m116 13 61-11m318-76 57-5m86 15 74-12" stroke-width="5"/>
+      </g>
+      <g fill="black">
+        <ellipse cx="330" cy="455" rx="13" ry="8" transform="rotate(-18 330 455)"/>
+        <ellipse cx="749" cy="185" rx="11" ry="7" transform="rotate(24 749 185)"/>
+        <ellipse cx="1048" cy="378" rx="15" ry="9" transform="rotate(-12 1048 378)"/>
+        <ellipse cx="1450" cy="267" rx="10" ry="6"/>
+      </g>
     </mask>
   </defs>
   <g mask="url(#wear)" fill="#d96b5f">
     <path d="M92 82h430v22H92zM92 456h430v22H92zM92 82h22v396H92z"/>
     <circle cx="307" cy="280" r="150" fill="none" stroke="#d96b5f" stroke-width="28" stroke-dasharray="708 235" transform="rotate(-34 307 280)"/>
     <text x="215" y="392" font-family="Roboto, Arial, sans-serif" font-size="304" font-weight="900" letter-spacing="-18">A</text>
-    <path d="M565 267h720v28H565z"/>
-    <path d="M1210 152l250 129-250 127v-74l111-53-111-55z"/>
-    <text x="592" y="239" font-family="Roboto, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="16">SITE A</text>
-    <text x="596" y="382" font-family="Roboto, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="12">EAST ROUTE</text>
-    <path d="M597 407h474v8H597zM597 431h327v8H597z" opacity="0.72"/>
+    <text x="580" y="326" font-family="Roboto, Arial, sans-serif" font-size="126" font-weight="900" letter-spacing="18">SITE A</text>
+    <path d="M586 365h455v16H586z" opacity="0.78"/>
+    <path d="M1055 267h238v28h-238z"/>
+    <path d="M1210 151l250 130-250 127v-75l111-52-111-55z"/>
   </g>
 </svg>

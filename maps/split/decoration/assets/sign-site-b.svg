@@ -4,11 +4,22 @@
   <defs>
     <mask id="wear">
       <rect width="1600" height="560" fill="white"/>
-      <path d="M111 147h155v15H111zm52 218h83v21h-83zm241-272h112v14H404zm79 324h176v17H483zm242-201h71v12h-71zm183-118h144v19H908zm208 302h97v13h-97zm185-179h151v18h-151z" fill="black"/>
-      <path d="M286 73l21 112-18 3-23-110zm318 240l35 134-16 4-38-132zm512-227l29 117-19 5-31-116zm239 252l20 119-15 3-25-116z" fill="black"/>
-      <circle cx="380" cy="452" r="13" fill="black"/>
-      <circle cx="798" cy="137" r="10" fill="black"/>
-      <circle cx="1279" cy="377" r="12" fill="black"/>
+      <g fill="black">
+        <path d="M105 121l21-6 17 8 18-5 13 14-9 15-20-3-12 11-19-8zm55 249 19-9 16 7 15-5 13 14-10 14-19-2-13 10-20-9z"/>
+        <path d="M310 94l21-8 14 8 18-5 11 14-8 13-19-2-12 10-19-9zm65 320 24-7 17 10 18-4 10 16-13 12-21-4-15 10-19-12z"/>
+        <path d="M690 178l20-8 16 7 14-5 13 14-9 13-19-2-13 10-20-10zm264 169 20-9 19 8 16-5 12 15-11 13-21-3-13 10-19-12z"/>
+        <path d="M1240 101l19-9 18 7 16-5 13 14-9 15-22-3-12 11-20-11zm110 299 22-8 16 8 18-6 12 15-11 14-20-3-13 10-20-11z"/>
+      </g>
+      <g fill="none" stroke="black" stroke-linecap="round">
+        <path d="M124 173l68 22m-38 192 74-31m124-202 54-42m-42 307 67-38m296-190 61-27m120 237 76-35m195-222 62 29m88 209 75-27" stroke-width="8"/>
+        <path d="M705 231l72-8m98 16 51-10m305 101 63-11" stroke-width="5"/>
+      </g>
+      <g fill="black">
+        <ellipse cx="372" cy="455" rx="14" ry="8" transform="rotate(-16 372 455)"/>
+        <ellipse cx="803" cy="139" rx="11" ry="7" transform="rotate(23 803 139)"/>
+        <ellipse cx="1126" cy="370" rx="13" ry="8"/>
+        <ellipse cx="1441" cy="237" rx="10" ry="6"/>
+      </g>
     </mask>
   </defs>
   <g mask="url(#wear)" fill="#4fa99d">
