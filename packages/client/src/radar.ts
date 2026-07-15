@@ -45,10 +45,25 @@ export const projectRadarPoint = (
   y: (projection.maximumZ - position.z) / (projection.maximumZ - projection.minimumZ),
 });
 
-export const radarHeadingVector = (yaw: number): RadarPoint => ({
-  x: Math.sin(yaw),
-  y: -Math.cos(yaw),
-});
+export const orientRadarPoint = (
+  point: RadarPoint,
+  team: PlayerState["team"],
+): RadarPoint => team === "attackers"
+  ? { x: 1 - point.x, y: 1 - point.y }
+  : point;
+
+export const radarHeadingVector = (
+  yaw: number,
+  team: PlayerState["team"] = "defenders",
+): RadarPoint => {
+  const direction = { x: Math.sin(yaw), y: -Math.cos(yaw) };
+  return team === "attackers"
+    ? {
+        x: -direction.x === 0 ? 0 : -direction.x,
+        y: -direction.y === 0 ? 0 : -direction.y,
+      }
+    : direction;
+};
 
 export const radarPlayerContacts = (
   state: SimulationState,
@@ -93,8 +108,12 @@ export const radarSpikeContact = (
 const RADAR_SIZE = 256;
 const RADAR_PADDING = 10;
 
-const canvasPoint = (projection: RadarProjection, position: Pick<Vec3, "x" | "z">) => {
-  const projected = projectRadarPoint(projection, position);
+const canvasPoint = (
+  projection: RadarProjection,
+  position: Pick<Vec3, "x" | "z">,
+  team: PlayerState["team"],
+) => {
+  const projected = orientRadarPoint(projectRadarPoint(projection, position), team);
   const drawable = RADAR_SIZE - RADAR_PADDING * 2;
   return {
     x: RADAR_PADDING + projected.x * drawable,
@@ -106,9 +125,10 @@ const drawPolygon = (
   context: CanvasRenderingContext2D,
   projection: RadarProjection,
   vertices: readonly (readonly [number, number])[],
+  team: PlayerState["team"],
 ): void => {
   for (const [index, vertex] of vertices.entries()) {
-    const point = canvasPoint(projection, { x: vertex[0], z: vertex[1] });
+    const point = canvasPoint(projection, { x: vertex[0], z: vertex[1] }, team);
     if (index === 0) context.moveTo(point.x, point.y);
     else context.lineTo(point.x, point.y);
   }
@@ -118,7 +138,7 @@ const drawPolygon = (
 export class RadarRenderer {
   readonly #canvas: HTMLCanvasElement;
   readonly #context: CanvasRenderingContext2D;
-  readonly #backdrop: HTMLCanvasElement;
+  readonly #backdrops: Readonly<Record<PlayerState["team"], HTMLCanvasElement>>;
   readonly #projection: RadarProjection;
 
   constructor(canvas: HTMLCanvasElement, world: SimulationWorld) {
@@ -129,14 +149,19 @@ export class RadarRenderer {
     this.#projection = createRadarProjection(world);
     canvas.width = RADAR_SIZE;
     canvas.height = RADAR_SIZE;
-    this.#backdrop = document.createElement("canvas");
-    this.#backdrop.width = RADAR_SIZE;
-    this.#backdrop.height = RADAR_SIZE;
-    this.#renderBackdrop(world);
+    this.#backdrops = {
+      attackers: document.createElement("canvas"),
+      defenders: document.createElement("canvas"),
+    };
+    for (const team of ["attackers", "defenders"] as const) {
+      this.#backdrops[team].width = RADAR_SIZE;
+      this.#backdrops[team].height = RADAR_SIZE;
+      this.#renderBackdrop(world, team);
+    }
   }
 
-  #renderBackdrop(world: SimulationWorld): void {
-    const context = this.#backdrop.getContext("2d");
+  #renderBackdrop(world: SimulationWorld, team: PlayerState["team"]): void {
+    const context = this.#backdrops[team].getContext("2d");
     if (!context) return;
     context.fillStyle = "#071216";
     context.fillRect(0, 0, RADAR_SIZE, RADAR_SIZE);
@@ -158,16 +183,16 @@ export class RadarRenderer {
           const x = heightfield.originX + column * heightfield.cellSize;
           const z = heightfield.originZ + row * heightfield.cellSize;
           const span = heightfield.cellSize * stride;
-          const topLeft = canvasPoint(this.#projection, { x, z: z + span });
-          const bottomRight = canvasPoint(this.#projection, { x: x + span, z });
+          const topLeft = canvasPoint(this.#projection, { x, z: z + span }, team);
+          const bottomRight = canvasPoint(this.#projection, { x: x + span, z }, team);
           const elevation = (height - minimumHeight) / heightRange;
           const lightness = 18 + elevation * 15;
           context.fillStyle = `hsl(172 14% ${lightness}%)`;
           context.fillRect(
-            topLeft.x,
-            topLeft.y,
-            Math.max(0.7, bottomRight.x - topLeft.x + 0.4),
-            Math.max(0.7, bottomRight.y - topLeft.y + 0.4),
+            Math.min(topLeft.x, bottomRight.x),
+            Math.min(topLeft.y, bottomRight.y),
+            Math.max(0.7, Math.abs(bottomRight.x - topLeft.x) + 0.4),
+            Math.max(0.7, Math.abs(bottomRight.y - topLeft.y) + 0.4),
           );
         }
       }
@@ -175,22 +200,22 @@ export class RadarRenderer {
       const topLeft = canvasPoint(this.#projection, {
         x: world.bounds.min.x,
         z: world.bounds.max.z,
-      });
+      }, team);
       const bottomRight = canvasPoint(this.#projection, {
         x: world.bounds.max.x,
         z: world.bounds.min.z,
-      });
+      }, team);
       context.fillStyle = "#26383a";
       context.fillRect(
-        topLeft.x,
-        topLeft.y,
-        bottomRight.x - topLeft.x,
-        bottomRight.y - topLeft.y,
+        Math.min(topLeft.x, bottomRight.x),
+        Math.min(topLeft.y, bottomRight.y),
+        Math.abs(bottomRight.x - topLeft.x),
+        Math.abs(bottomRight.y - topLeft.y),
       );
     }
     for (const site of world.bombSites) {
       context.beginPath();
-      drawPolygon(context, this.#projection, site.vertices);
+      drawPolygon(context, this.#projection, site.vertices, team);
       context.fillStyle = "rgb(255 201 62 / 16%)";
       context.fill();
       context.strokeStyle = "rgb(255 209 71 / 72%)";
@@ -203,7 +228,7 @@ export class RadarRenderer {
       const labelPoint = canvasPoint(this.#projection, {
         x: center.x / site.vertices.length,
         z: center.z / site.vertices.length,
-      });
+      }, team);
       context.fillStyle = "#ffe37b";
       context.font = "800 9px Roboto, sans-serif";
       context.textAlign = "center";
@@ -217,11 +242,12 @@ export class RadarRenderer {
 
   update(state: SimulationState, localPlayerId: string): void {
     const context = this.#context;
+    const team = state.players[localPlayerId]?.team ?? "defenders";
     context.clearRect(0, 0, RADAR_SIZE, RADAR_SIZE);
-    context.drawImage(this.#backdrop, 0, 0);
+    context.drawImage(this.#backdrops[team], 0, 0);
     const spike = radarSpikeContact(state, localPlayerId);
     if (spike) {
-      const point = canvasPoint(this.#projection, spike.position);
+      const point = canvasPoint(this.#projection, spike.position, team);
       context.save();
       context.translate(point.x, point.y);
       context.rotate(Math.PI / 4);
@@ -232,14 +258,14 @@ export class RadarRenderer {
       context.restore();
     }
     for (const contact of radarPlayerContacts(state, localPlayerId)) {
-      const point = canvasPoint(this.#projection, contact.position);
+      const point = canvasPoint(this.#projection, contact.position, team);
       const color = contact.local
         ? "#eafff8"
         : contact.team === "attackers"
           ? "#ff675c"
           : "#55aaff";
       if (contact.local) {
-        const heading = radarHeadingVector(contact.yaw);
+        const heading = radarHeadingVector(contact.yaw, team);
         const side = { x: -heading.y, y: heading.x };
         context.beginPath();
         context.moveTo(point.x + heading.x * 8, point.y + heading.y * 8);
