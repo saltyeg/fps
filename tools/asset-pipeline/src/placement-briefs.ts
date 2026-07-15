@@ -29,6 +29,7 @@ export type PlacementIntent = Readonly<{
   preferredHeight: PlacementHeight;
   sizeMeters?: readonly [number, number];
   minimumWallWidthMeters?: number;
+  requiredWallPatchId?: string;
   candidateCount: number;
   allowQuietSpawn: boolean;
   allowRopeExclusion: boolean;
@@ -42,6 +43,7 @@ export type DecorationAssetGap = Readonly<{
   count: number;
   nominalSizeMeters: readonly [number, number];
   minimumWallWidthMeters?: number;
+  requiredWallPatchIds?: readonly string[];
   preferredHeight: PlacementHeight;
   brief: string;
 }>;
@@ -144,6 +146,9 @@ const placementIntent = (value: unknown, index: number): PlacementIntent => {
   const minimumWallWidthMeters = value.minimumWallWidthMeters === undefined
     ? undefined
     : positive(value.minimumWallWidthMeters, `${field}.minimumWallWidthMeters`);
+  const requiredWallPatchId = value.requiredWallPatchId === undefined
+    ? undefined
+    : string(value.requiredWallPatchId, `${field}.requiredWallPatchId`);
   return {
     id: string(value.id, `${field}.id`),
     assetId: string(value.assetId, `${field}.assetId`),
@@ -151,6 +156,7 @@ const placementIntent = (value: unknown, index: number): PlacementIntent => {
     preferredHeight: value.preferredHeight as PlacementHeight,
     ...(sizeMeters ? { sizeMeters } : {}),
     ...(minimumWallWidthMeters ? { minimumWallWidthMeters } : {}),
+    ...(requiredWallPatchId ? { requiredWallPatchId } : {}),
     candidateCount: positiveInteger(value.candidateCount, `${field}.candidateCount`),
     allowQuietSpawn: boolean(value.allowQuietSpawn, `${field}.allowQuietSpawn`),
     allowRopeExclusion: boolean(value.allowRopeExclusion, `${field}.allowRopeExclusion`),
@@ -196,13 +202,21 @@ const assetGap = (value: unknown, index: number): DecorationAssetGap => {
   const minimumWallWidthMeters = value.minimumWallWidthMeters === undefined
     ? undefined
     : positive(value.minimumWallWidthMeters, `${field}.minimumWallWidthMeters`);
+  const count = positiveInteger(value.count, `${field}.count`);
+  const requiredWallPatchIds = value.requiredWallPatchIds === undefined
+    ? undefined
+    : strings(value.requiredWallPatchIds, `${field}.requiredWallPatchIds`);
+  if (requiredWallPatchIds && requiredWallPatchIds.length !== count) {
+    throw new Error(`${field}.requiredWallPatchIds must match count`);
+  }
   return {
     id: string(value.id, `${field}.id`),
     kind: value.kind as DecorationAssetKind,
     targetZoneIds: strings(value.targetZoneIds, `${field}.targetZoneIds`),
-    count: positiveInteger(value.count, `${field}.count`),
+    count,
     nominalSizeMeters: positivePair(value.nominalSizeMeters, `${field}.nominalSizeMeters`),
     ...(minimumWallWidthMeters ? { minimumWallWidthMeters } : {}),
+    ...(requiredWallPatchIds ? { requiredWallPatchIds } : {}),
     preferredHeight: value.preferredHeight as PlacementHeight,
     brief: string(value.brief, `${field}.brief`),
   };

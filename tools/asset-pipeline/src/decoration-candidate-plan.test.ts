@@ -9,12 +9,12 @@ describe("decoration candidate plan", () => {
     expect(plan.summary).toMatchObject({
       approvedSourceAssetCount: 10,
       approvedAssetPlacementCount: 20,
-      plannedNewAssetCount: 23,
-      totalPlannedPlacementCount: 43,
-      targetUniqueAssetCount: 33,
+      plannedNewAssetCount: 24,
+      totalPlannedPlacementCount: 44,
+      targetUniqueAssetCount: 34,
       baselineTreatedWallPatchCount: 330,
       attackerAuthoredPlacementCount: 6,
-      navigationRouteCount: 18,
+      navigationRouteCount: 20,
       navPathAssignedWallPatchCount: 330,
     });
     expect(plan.analysisPolicy.maximumStepHeightMeters).toBe(
@@ -22,13 +22,13 @@ describe("decoration candidate plan", () => {
     );
     expect(plan.navigationSourceSha256).not.toBeNull();
     expect(plan.intents).toHaveLength(20);
-    expect(plan.assetGapIntents).toHaveLength(23);
+    expect(plan.assetGapIntents).toHaveLength(24);
     expect(plan.intents.every((intent) => intent.candidates.length > 0)).toBe(true);
     expect(plan.intents.every((intent) => intent.selectedCandidate !== null)).toBe(true);
     expect(plan.assetGapIntents.every((intent) => intent.candidates.length > 0)).toBe(true);
     expect(plan.assetGapIntents.every((intent) => intent.selectedCandidate !== null)).toBe(true);
     const everyIntent = [...plan.intents, ...plan.assetGapIntents];
-    expect(new Set(everyIntent.map((intent) => intent.selectedCandidate?.wallPatchId)).size).toBe(43);
+    expect(new Set(everyIntent.map((intent) => intent.selectedCandidate?.wallPatchId)).size).toBe(44);
     const attackerPlacements = everyIntent.filter(
       (intent) => intent.selectedCandidate?.zoneId === "attacker-spawn",
     );
@@ -65,6 +65,13 @@ describe("decoration candidate plan", () => {
     });
     expect(midCoverage?.maximumPlanarDistanceToPlacementMeters)
       .toBeLessThanOrEqual(12.5);
+    const upperMidWallDecal = plan.assetGapIntents.find(
+      (intent) => intent.id === "mid-horizontal-wall-decal-1",
+    );
+    expect(upperMidWallDecal?.selectedCandidate).toMatchObject({
+      wallPatchId: "wall-056be3ac9675",
+      wallWidthMeters: 8.213123,
+    });
     const attackerASign = plan.intents.find(
       (intent) => intent.id === "attacker-west-a-wayfinding",
     )?.selectedCandidate;

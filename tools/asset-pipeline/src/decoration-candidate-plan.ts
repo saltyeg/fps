@@ -48,6 +48,7 @@ export type PlannedAssetGapIntent = Readonly<{
   sizeMeters: readonly [number, number];
   preferredHeight: PlacementHeight;
   minimumWallWidthMeters?: number;
+  requiredWallPatchId?: string;
   rationale: string;
   candidates: readonly DecorationCandidate[];
   selectedCandidate: DecorationCandidate | null;
@@ -287,6 +288,7 @@ const candidatesForIntent = ({
     if (
       !isTargetPatch(analysis, patch, intent)
       || patch.widthMeters < (intent.minimumWallWidthMeters ?? 0)
+      || (intent.requiredWallPatchId !== undefined && patch.id !== intent.requiredWallPatchId)
       || (!intent.allowQuietSpawn && patch.quietSpawnZone)
       || (!intent.allowRopeExclusion && patch.ropeExclusionIds.length > 0)
     ) return [];
@@ -345,6 +347,7 @@ const clusterIdForZone = (zoneId: string): string => {
   if (zoneId === "rope-17") return "eastern-vertical";
   if (zoneId === "rope-18") return "western-vertical";
   if (zoneId === "mid-long-wall") return "central-vertical";
+  if (zoneId === "mid-upper-horizontal-wall") return "eastern-vertical";
   return zoneId;
 };
 
@@ -378,25 +381,28 @@ const selectCandidate = (
   clusterId: string,
   densityRules: PlacementBriefs["densityRules"],
   state: SelectionState,
+  requiredWallPatchId?: string,
 ): DecorationCandidate | null => {
   const selected = ranked.find((candidate) => {
     if (state.usedPatches.has(candidate.wallPatchId)) return false;
     if ((state.selectedByAsset.get(assetKey) ?? []).some((existing) =>
       distance3(existing.worldCenterMeters, candidate.worldCenterMeters)
         < densityRules.minimumRepeatSpacingMeters)) return false;
-    const sameCluster = state.selectedByCluster.get(clusterId) ?? [];
-    if (
-      sameCluster.length > 0
-      && distance3(centerOfCandidates(sameCluster), candidate.worldCenterMeters)
-        > densityRules.decorationClusterSpacingMeters[1]
-    ) return false;
-    for (const [otherClusterId, otherCandidates] of state.selectedByCluster) {
-      if (otherClusterId === clusterId || otherCandidates.length === 0) continue;
+    if (candidate.wallPatchId !== requiredWallPatchId) {
+      const sameCluster = state.selectedByCluster.get(clusterId) ?? [];
       if (
-        otherCandidates.some((existing) =>
-          distance3(existing.worldCenterMeters, candidate.worldCenterMeters)
-            < densityRules.decorationClusterSpacingMeters[0])
+        sameCluster.length > 0
+        && distance3(centerOfCandidates(sameCluster), candidate.worldCenterMeters)
+          > densityRules.decorationClusterSpacingMeters[1]
       ) return false;
+      for (const [otherClusterId, otherCandidates] of state.selectedByCluster) {
+        if (otherClusterId === clusterId || otherCandidates.length === 0) continue;
+        if (
+          otherCandidates.some((existing) =>
+            distance3(existing.worldCenterMeters, candidate.worldCenterMeters)
+              < densityRules.decorationClusterSpacingMeters[0])
+        ) return false;
+      }
     }
     return true;
   }) ?? null;
@@ -515,6 +521,7 @@ export const buildDecorationCandidatePlan = async (
       const targetZoneId = gap.targetZoneIds[index % gap.targetZoneIds.length];
       if (!targetZoneId) throw new Error(`Asset gap ${gap.id} has no target zone`);
       const id = `${gap.id}-${index + 1}`;
+      const requiredWallPatchId = gap.requiredWallPatchIds?.[index];
       const intent: PlacementIntent = {
         id,
         assetId: `planned:${id}`,
@@ -524,6 +531,7 @@ export const buildDecorationCandidatePlan = async (
         ...(gap.minimumWallWidthMeters
           ? { minimumWallWidthMeters: gap.minimumWallWidthMeters }
           : {}),
+        ...(requiredWallPatchId ? { requiredWallPatchId } : {}),
         candidateCount: 3,
         allowQuietSpawn: targetZoneId === "defender-spawn",
         allowRopeExclusion: false,
@@ -542,6 +550,7 @@ export const buildDecorationCandidatePlan = async (
         clusterId,
         briefs.densityRules,
         state,
+        requiredWallPatchId,
       );
       return {
         id,
@@ -554,6 +563,7 @@ export const buildDecorationCandidatePlan = async (
         ...(gap.minimumWallWidthMeters
           ? { minimumWallWidthMeters: gap.minimumWallWidthMeters }
           : {}),
+        ...(requiredWallPatchId ? { requiredWallPatchId } : {}),
         rationale: gap.brief,
         candidates: reviewedCandidates(ranked, selected, 3),
         selectedCandidate: selected,

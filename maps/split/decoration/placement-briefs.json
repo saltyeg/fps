@@ -46,6 +46,13 @@
       "eligiblePatchZoneIds": ["central-vertical"]
     },
     {
+      "id": "mid-upper-horizontal-wall",
+      "centerMeters": [-8.470305, 4.957069, -18.415964],
+      "sourceIds": ["mid-upper-horizontal-wall-coverage"],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": ["eastern-vertical"]
+    },
+    {
       "id": "western-vertical",
       "centerMeters": [-41.489, 1.237, -36.027],
       "sourceIds": ["rope-18"]
@@ -298,6 +305,17 @@
     }
   ],
   "assetGaps": [
+    {
+      "id": "mid-horizontal-wall-decal",
+      "kind": "surface-detail",
+      "targetZoneIds": ["mid-upper-horizontal-wall"],
+      "count": 1,
+      "nominalSizeMeters": [5.2, 0.9],
+      "minimumWallWidthMeters": 8,
+      "requiredWallPatchIds": ["wall-056be3ac9675"],
+      "preferredHeight": "above-eye",
+      "brief": "One wide supporting decal for the long horizontal wall directly above marker 1: a weathered transit stripe, compact service glyph, and a small route-code block. Keep it subordinate to the Mid identity panels, avoid the aiming band, and let the surrounding wall finish remain visible."
+    },
     {
       "id": "mid-route-identity-panels",
       "kind": "signage",
