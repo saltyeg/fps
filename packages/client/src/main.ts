@@ -66,6 +66,7 @@ import {
   roundAnnouncementForEvent,
   viewmodelProfile,
 } from "./presentation";
+import { RadarRenderer } from "./radar";
 import {
   createTracerLifetime,
   recordTracerRender,
@@ -104,6 +105,7 @@ const roundAnnouncementDetail = roundAnnouncement?.querySelector<HTMLElement>("s
 const deathOverlay = document.querySelector<HTMLElement>("#death-overlay");
 const deathDetail = document.querySelector<HTMLElement>("#death-detail");
 const mapEditorRoot = document.querySelector<HTMLElement>("#map-editor");
+const radarCanvas = document.querySelector<HTMLCanvasElement>("#radar");
 const search = new URLSearchParams(location.search);
 const editorMode = search.get("edit") === "1";
 document.body.classList.toggle("map-editor-mode", editorMode);
@@ -535,6 +537,9 @@ if (runtimeWorld) {
 const initialPlayer = simulation.players[localPlayerId];
 if (initialPlayer) input.setLook(initialPlayer.yaw, initialPlayer.pitch);
 let lookInitializedPlayerId = localPlayerId;
+const radarRenderer = radarCanvas
+  ? new RadarRenderer(radarCanvas, simulation.world)
+  : undefined;
 if (editorMode) {
   if (instructions) {
     instructions.querySelector("strong")!.textContent = "Map authoring mode";
@@ -921,6 +926,8 @@ engine.runRenderLoop(() => {
     visual.position.set(target.position.x, target.position.y, target.position.z);
     visual.setEnabled(target.alive);
   }
+
+  radarRenderer?.update(simulation, localPlayerId);
 
   scene.render();
   for (let index = shotEffects.length - 1; index >= 0; index -= 1) {

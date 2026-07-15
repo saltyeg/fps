@@ -8,7 +8,8 @@ The M5 prototype includes primary/secondary/knife/spike equipment slots,
 authoritative purchases,
 round announcements, a camera-space weapon viewmodel with recoil/muzzle feedback,
 lightmapped Split geometry, a procedural daylight skybox with near-overhead sun,
-and a built-in map authoring mode. The current material treatment is a
+an actual-map radar showing teammates/objectives/ascenders without leaking enemy
+positions, and a built-in map authoring mode. The current material treatment is a
 high-resolution prototype pass, not final production art.
 
 ## Run

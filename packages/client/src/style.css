@@ -42,6 +42,34 @@ body,
   color: #ff5364;
 }
 
+#radar-shell {
+  position: absolute;
+  top: 52px;
+  left: 24px;
+  display: grid;
+  width: 196px;
+  padding: 3px;
+  border: 1px solid rgb(141 202 187 / 35%);
+  background: rgb(4 13 16 / 80%);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(7px);
+}
+
+#radar {
+  display: block;
+  width: 188px;
+  height: 188px;
+  opacity: 0.9;
+}
+
+#radar-shell > span {
+  padding: 5px 4px 3px;
+  color: #86a39c;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
 #network-status {
   position: absolute;
   top: 24px;
@@ -318,7 +346,8 @@ body,
 
 .map-editor-mode #network-status { right: 500px; }
 .map-editor-mode #round-hud,
-.map-editor-mode .readout { opacity: 0.35; }
+.map-editor-mode .readout,
+.map-editor-mode #radar-shell { opacity: 0.35; }
 .map-editor-mode #instructions { left: calc(50% - 230px); min-width: 380px; }
 
 .editor-header {
@@ -391,6 +420,8 @@ body,
 #map-editor > footer span.error { color: #ff6573; }
 
 @media (max-width: 900px) {
+  #radar-shell { width: 160px; }
+  #radar { width: 152px; height: 152px; }
   .map-editor-mode #map-editor { width: min(400px, calc(100vw - 20px)); top: 10px; right: 10px; bottom: 10px; }
   .map-editor-mode #network-status { display: none; }
   .map-editor-mode #instructions { display: none; }
