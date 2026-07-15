@@ -67,6 +67,7 @@ import {
   viewmodelProfile,
 } from "./presentation";
 import { RadarRenderer } from "./radar";
+import { createPlayerName } from "./player-name";
 import {
   createTracerLifetime,
   recordTracerRender,
@@ -740,7 +741,7 @@ session?.onEvents((events) => {
 });
 if (session) {
   const serverUrl = search.get("server") ?? `ws://${location.hostname}:8080`;
-  const playerName = search.get("name") ?? `Player-${crypto.randomUUID().slice(0, 4)}`;
+  const playerName = search.get("name") ?? createPlayerName();
   void session.connect(serverUrl, playerName).catch((error: unknown) => {
     if (networkStatus) {
       networkStatus.textContent = error instanceof Error ? "SERVER UNREACHABLE" : "NETWORK ERROR";
