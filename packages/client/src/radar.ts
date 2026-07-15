@@ -210,17 +210,6 @@ export class RadarRenderer {
       context.textBaseline = "middle";
       context.fillText(site.label, labelPoint.x, labelPoint.y);
     }
-    for (const rope of world.ropes) {
-      const point = canvasPoint(this.#projection, rope);
-      context.strokeStyle = "#6dffd0";
-      context.lineWidth = 1.5;
-      context.beginPath();
-      context.moveTo(point.x - 3, point.y - 3);
-      context.lineTo(point.x + 3, point.y + 3);
-      context.moveTo(point.x + 3, point.y - 3);
-      context.lineTo(point.x - 3, point.y + 3);
-      context.stroke();
-    }
     context.strokeStyle = "rgb(164 211 199 / 42%)";
     context.lineWidth = 1;
     context.strokeRect(0.5, 0.5, RADAR_SIZE - 1, RADAR_SIZE - 1);
