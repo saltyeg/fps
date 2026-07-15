@@ -1,0 +1,51 @@
+{
+  "movement": {
+    "capsuleRadiusMeters": 0.4,
+    "standingCapsuleHeightMeters": 1.8,
+    "crouchedCapsuleHeightMeters": 1.48,
+    "standingEyeHeightMeters": 1.62,
+    "crouchedEyeHeightMeters": 1.22,
+    "crouchTransitionSeconds": 0.276,
+    "runSpeedMetersPerSecond": 5.4,
+    "walkSpeedMultiplier": 0.6,
+    "crouchSpeedMetersPerSecond": 2.5,
+    "groundAccelerationMetersPerSecondSquared": 18.75,
+    "groundFrictionScalePerSecond": 3.3,
+    "groundFlatFrictionMetersPerSecondSquared": 28.6,
+    "airAccelerationMetersPerSecondSquared": 3.75,
+    "gravityMetersPerSecondSquared": 21,
+    "jumpVelocityMetersPerSecond": 7.098,
+    "tagSpeedMultiplier": 0.275,
+    "tagDurationSeconds": 0.5,
+    "maximumStepHeightMeters": 0.45,
+    "noclipSpeedMultiplier": 2
+  },
+  "combat": {
+    "maximumHealth": 100,
+    "respawnSeconds": 2,
+    "maximumHitscanDistanceMeters": 100,
+    "sprayResetSeconds": 0.35,
+    "headRadiusMeters": 0.18,
+    "headCenterOffsetMeters": 0.16,
+    "bodyHalfWidthMeters": 0.28,
+    "bodyMinimumHeightRatio": 0.42,
+    "bodyMaximumHeightRatio": 0.84,
+    "legsHalfWidthMeters": 0.23,
+    "legsMaximumHeightRatio": 0.5,
+    "movementAccuracyDeadzoneRatio": 0.275
+  },
+  "economy": {
+    "startingCredits": 800,
+    "maximumCredits": 9000,
+    "killReward": 200,
+    "roundWinReward": 3000,
+    "lossRewards": [1900, 2400, 2900]
+  },
+  "round": {
+    "objective": "elimination",
+    "roundsToWin": 13,
+    "buyPhaseSeconds": 30,
+    "livePhaseSeconds": 100,
+    "roundEndSeconds": 5
+  }
+}

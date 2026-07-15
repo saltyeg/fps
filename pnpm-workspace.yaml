@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - tools/*
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@babylonjs/core@9.16.2'
+  - '@babylonjs/loaders@9.16.2'

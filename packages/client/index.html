@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1116" />
+    <title>LAN Tactical FPS — Gunplay Lab</title>
+  </head>
+  <body>
+    <canvas id="game" aria-label="Tactical FPS movement arena"></canvas>
+    <div id="hud">
+      <div class="brand">LAN TACTICAL FPS <span>M5</span></div>
+      <div id="network-status">CONNECTING</div>
+      <div id="round-hud">
+        <strong id="score">0 — 0</strong>
+        <span id="round-phase">WARMUP</span>
+        <span id="round-timer">0:00</span>
+      </div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div id="combat-feedback" class="hidden" aria-live="polite">
+        <span class="hit-marker" aria-hidden="true"></span>
+        <strong id="combat-feedback-label"></strong>
+      </div>
+      <div id="round-announcement" class="hidden" aria-live="polite">
+        <strong></strong>
+        <span></span>
+      </div>
+      <div id="death-overlay" class="hidden" aria-live="polite">
+        <strong>ELIMINATED</strong>
+        <span id="death-detail"></span>
+      </div>
+      <div class="readout">
+        <strong id="health">100 HP</strong>
+        <strong id="ammo">25 / 50</strong>
+        <strong id="credits">¤ 800</strong>
+        <strong id="speed">0.00 m/s</strong>
+        <span id="stance">STANDING</span>
+      </div>
+      <div id="buy-menu" class="hidden">
+        <header><strong>BUY MENU</strong><span id="buy-status">Press B to close</span></header>
+        <div class="buy-grid"></div>
+      </div>
+      <section id="scoreboard" class="hidden" aria-label="Scoreboard">
+        <header><strong>MATCH SCOREBOARD</strong><span>Hold Tab</span></header>
+        <table>
+          <thead>
+            <tr><th>Team / Player</th><th>Weapon</th><th>HP</th><th>Credits</th><th>K</th><th>D</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <aside id="map-editor" aria-label="Map authoring editor"></aside>
+      <div id="instructions">
+        <strong>Click to deploy</strong>
+        <span>Mouse fire · WASD move · 1 primary · 2 secondary · Shift walk · Ctrl crouch · Space jump · N noclip/fly · B buy · Hold Tab scoreboard</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

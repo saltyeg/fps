@@ -1,0 +1,169 @@
+[
+  {
+    "id": "vandal",
+    "displayName": "Vandal",
+    "slot": "primary",
+    "cost": 2900,
+    "fireRateRoundsPerSecond": 9.75,
+    "magazineSize": 25,
+    "reserveAmmo": 50,
+    "firstShotSpreadDegrees": 0.25,
+    "moveInaccuracyDegrees": 5,
+    "airInaccuracyDegrees": 7,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": true,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 50, "head": 160, "body": 40, "legs": 34 }
+    ],
+    "sprayPattern": [
+      { "yawDegrees": 0, "pitchDegrees": 0 },
+      { "yawDegrees": 0.03, "pitchDegrees": 0.42 },
+      { "yawDegrees": -0.05, "pitchDegrees": 0.88 },
+      { "yawDegrees": 0.09, "pitchDegrees": 1.32 },
+      { "yawDegrees": -0.12, "pitchDegrees": 1.75 },
+      { "yawDegrees": 0.18, "pitchDegrees": 2.12 },
+      { "yawDegrees": -0.25, "pitchDegrees": 2.42 },
+      { "yawDegrees": 0.34, "pitchDegrees": 2.66 },
+      { "yawDegrees": -0.42, "pitchDegrees": 2.82 },
+      { "yawDegrees": 0.5, "pitchDegrees": 2.94 },
+      { "yawDegrees": -0.58, "pitchDegrees": 3.02 },
+      { "yawDegrees": 0.62, "pitchDegrees": 3.08 }
+    ]
+  },
+  {
+    "id": "classic",
+    "displayName": "Classic",
+    "slot": "secondary",
+    "cost": 0,
+    "fireRateRoundsPerSecond": 6.75,
+    "magazineSize": 12,
+    "reserveAmmo": 36,
+    "firstShotSpreadDegrees": 0.4,
+    "moveInaccuracyDegrees": 1.8,
+    "airInaccuracyDegrees": 6,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": false,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 30, "head": 78, "body": 26, "legs": 22 },
+      { "maximumDistanceMeters": 50, "head": 66, "body": 22, "legs": 18 }
+    ],
+    "sprayPattern": [{ "yawDegrees": 0, "pitchDegrees": 0 }]
+  },
+  {
+    "id": "ghost",
+    "displayName": "Ghost",
+    "slot": "secondary",
+    "cost": 500,
+    "fireRateRoundsPerSecond": 6.75,
+    "magazineSize": 15,
+    "reserveAmmo": 45,
+    "firstShotSpreadDegrees": 0.3,
+    "moveInaccuracyDegrees": 2.3,
+    "airInaccuracyDegrees": 6,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": false,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 30, "head": 105, "body": 30, "legs": 25 },
+      { "maximumDistanceMeters": 50, "head": 87, "body": 25, "legs": 21 }
+    ],
+    "sprayPattern": [{ "yawDegrees": 0, "pitchDegrees": 0 }]
+  },
+  {
+    "id": "sheriff",
+    "displayName": "Sheriff",
+    "slot": "secondary",
+    "cost": 800,
+    "fireRateRoundsPerSecond": 4,
+    "magazineSize": 6,
+    "reserveAmmo": 24,
+    "firstShotSpreadDegrees": 0.25,
+    "moveInaccuracyDegrees": 3,
+    "airInaccuracyDegrees": 7,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": false,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 30, "head": 159, "body": 55, "legs": 46 },
+      { "maximumDistanceMeters": 50, "head": 145, "body": 50, "legs": 42 }
+    ],
+    "sprayPattern": [
+      { "yawDegrees": 0, "pitchDegrees": 0 },
+      { "yawDegrees": 0.08, "pitchDegrees": 0.72 },
+      { "yawDegrees": -0.1, "pitchDegrees": 1.35 }
+    ]
+  },
+  {
+    "id": "spectre",
+    "displayName": "Spectre",
+    "slot": "primary",
+    "cost": 1600,
+    "fireRateRoundsPerSecond": 13.33,
+    "magazineSize": 30,
+    "reserveAmmo": 90,
+    "firstShotSpreadDegrees": 0.4,
+    "moveInaccuracyDegrees": 2.5,
+    "airInaccuracyDegrees": 6.5,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": true,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 15, "head": 78, "body": 26, "legs": 22 },
+      { "maximumDistanceMeters": 30, "head": 66, "body": 22, "legs": 18 },
+      { "maximumDistanceMeters": 50, "head": 60, "body": 20, "legs": 17 }
+    ],
+    "sprayPattern": [
+      { "yawDegrees": 0, "pitchDegrees": 0 },
+      { "yawDegrees": 0.08, "pitchDegrees": 0.32 },
+      { "yawDegrees": -0.12, "pitchDegrees": 0.68 },
+      { "yawDegrees": 0.2, "pitchDegrees": 1.04 }
+    ]
+  },
+  {
+    "id": "phantom",
+    "displayName": "Phantom",
+    "slot": "primary",
+    "cost": 2900,
+    "fireRateRoundsPerSecond": 11,
+    "magazineSize": 30,
+    "reserveAmmo": 60,
+    "firstShotSpreadDegrees": 0.2,
+    "moveInaccuracyDegrees": 6,
+    "airInaccuracyDegrees": 7,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": true,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 15, "head": 156, "body": 39, "legs": 33 },
+      { "maximumDistanceMeters": 30, "head": 140, "body": 35, "legs": 29 },
+      { "maximumDistanceMeters": 50, "head": 124, "body": 31, "legs": 26 }
+    ],
+    "sprayPattern": [
+      { "yawDegrees": 0, "pitchDegrees": 0 },
+      { "yawDegrees": 0.02, "pitchDegrees": 0.35 },
+      { "yawDegrees": -0.04, "pitchDegrees": 0.72 },
+      { "yawDegrees": 0.07, "pitchDegrees": 1.1 }
+    ]
+  },
+  {
+    "id": "operator",
+    "displayName": "Operator",
+    "slot": "primary",
+    "cost": 4700,
+    "fireRateRoundsPerSecond": 0.6,
+    "magazineSize": 5,
+    "reserveAmmo": 10,
+    "firstShotSpreadDegrees": 2.5,
+    "moveInaccuracyDegrees": 8,
+    "airInaccuracyDegrees": 10,
+    "crouchSpreadMultiplier": 0.75,
+    "automatic": false,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 50, "head": 255, "body": 150, "legs": 120 }
+    ],
+    "sprayPattern": [{ "yawDegrees": 0, "pitchDegrees": 0 }]
+  }
+]

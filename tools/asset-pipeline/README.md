@@ -1,0 +1,60 @@
+# CAD map asset pipeline
+
+The CLI turns a STEP B-rep, 3MF mesh, or STL mesh into runtime map artifacts:
+`visual.glb`, `collision.glb`, deterministic `collision.bin`, `nav.bin`, and
+`meta.json` provenance/scale/runtime metadata. Manual spawn points and polygonal
+bomb-site footprints live in the adjacent `authoring.json` file.
+
+```sh
+pnpm build:map -- --name practice --input ./source/practice.step
+pnpm build:map -- --name practice --input ./source/practice.3mf
+pnpm build:map -- --name practice --input ./source/practice.stl --scale 0.75 \
+  --scale-note "2.0-unit crates calibrated to 1.5 m" --translate "-10,-2,5"
+```
+
+STEP tessellation uses OpenCascade through `occt-import-js` and explicitly requests
+meter output. 3MF uses its declared unit. STL has no unit metadata, so its
+`--scale` value is interpreted as meters per model unit. All formats are converted from CAD Z-up
+to the runtime's right-handed Y-up coordinates. `--scale` is available only for a
+known source-export mismatch and is recorded in metadata.
+`--translate` is applied after conversion and is also recorded; use it to anchor
+a measured source floor/spawn without adding runtime-only transforms.
+
+This M1 stage intentionally keeps the visual and Havok collision triangle topology
+equal. It rasterizes walkable surfaces into `collision.bin`; both shared client
+prediction and server authority use that same portable heightfield for capsule and
+hitscan collision. It also generates `nav.bin` through Recast with agent settings
+derived from the 0.4 m radius / 1.8 m player capsule.
+
+M1 has an explicit art-approval gate. First generate and inspect the material
+preview in-engine; this detaches any previous lightmap so lighting is not baked
+into the review:
+
+```sh
+pnpm preview:map -- --map-dir maps/practice
+```
+
+Pause for visual approval here. Only after approval, run the final authoring
+stage on a workstation with Blender and Khronos `toktx` installed to create UV2,
+bake a Cycles lightmap, and encode `lightmap.ktx2`:
+
+```sh
+pnpm author:map -- --map-dir maps/practice --resolution 4096 --samples 1024
+```
+
+The authoring CLI discovers Blender in `/Applications/Blender.app` and Khronos
+KTX-Software 4.4.2 in `~/.local/share/ktx-4.4.2`; `BLENDER_PATH` and
+`TOKTX_PATH` override those locations. The current Split artifacts were validated
+with the official Khronos `ktx validate --gltf-basisu` command.
+The high-quality preset uses a 4096² atlas, 1024 Cycles samples, protected UV
+island margins, and UASTC quality-3 plus lossless Zstandard supercompression.
+
+The CLI warns when the result is implausibly sized relative to the player capsule.
+If `maps/<name>/authoring.json` already exists, every rebuild validates and merges
+it into `meta.json`; hand-authored placements are never reset by mesh conversion.
+Use the in-game editor at `/?edit=1` to capture spawn positions/yaw and trace
+irregular bomb-site outlines in the same meter coordinate system used by
+Babylon and the server.
+
+The current Split source is `files/MAPA SPLIT V2.stl`. Keep immutable source files
+under `files/`; only generated runtime artifacts belong under `maps/<name>/`.

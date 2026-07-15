@@ -1,0 +1,21 @@
+{
+  "name": "@fps/client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 0.0.0.0",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.16.2",
+    "@babylonjs/havok": "^1.3.13",
+    "@babylonjs/loaders": "^9.16.2",
+    "@fps/net": "workspace:*",
+    "@fps/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^8.1.4"
+  }
+}

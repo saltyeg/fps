@@ -1,0 +1,22 @@
+{
+  "name": "@fps/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "admin": "tsx src/admin-client.ts",
+    "dev": "tsx watch src/main.ts",
+    "smoke": "tsx src/smoke.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fps/net": "workspace:*",
+    "@fps/shared": "workspace:*",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.6"
+  }
+}
