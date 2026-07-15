@@ -1,5 +1,5 @@
 import type { Vec3 } from "./math";
-import type { PlayerState } from "./types";
+import type { BombSiteDefinition, PlayerState, RopeDefinition } from "./types";
 
 export type MapSpawnPoint = Readonly<{
   id: string;
@@ -8,19 +8,15 @@ export type MapSpawnPoint = Readonly<{
   yaw: number;
 }>;
 
-export type MapBombSite = Readonly<{
-  id: string;
-  label: string;
-  vertices: readonly (readonly [number, number])[];
-  minimumY: number;
-  maximumY: number;
-}>;
+export type MapBombSite = BombSiteDefinition;
+export type MapRope = RopeDefinition;
 
 export type MapAuthoring = Readonly<{
   schemaVersion: 2;
   mapName: string;
   spawnPoints: readonly MapSpawnPoint[];
   bombSites: readonly MapBombSite[];
+  ropes: readonly MapRope[];
 }>;
 
 const record = (value: unknown): Record<string, unknown> => {
@@ -115,6 +111,24 @@ const bombSite = (value: unknown, index: number): MapBombSite => {
   };
 };
 
+const rope = (value: unknown, index: number): MapRope => {
+  const field = `ropes[${index}]`;
+  const item = record(value);
+  const minimumY = finite(item.minimumY, `${field}.minimumY`);
+  const maximumY = finite(item.maximumY, `${field}.maximumY`);
+  const radius = finite(item.radius, `${field}.radius`);
+  if (maximumY <= minimumY) throw new Error(`${field}.maximumY must be greater than minimumY`);
+  if (radius <= 0) throw new Error(`${field}.radius must be positive`);
+  return {
+    id: string(item.id, `${field}.id`),
+    x: finite(item.x, `${field}.x`),
+    z: finite(item.z, `${field}.z`),
+    minimumY,
+    maximumY,
+    radius,
+  };
+};
+
 type LegacyVolume = Readonly<{
   id: string;
   label: string;
@@ -175,6 +189,7 @@ export const createEmptyMapAuthoring = (mapName: string): MapAuthoring => ({
   mapName,
   spawnPoints: [],
   bombSites: [],
+  ropes: [],
 });
 
 export const parseMapAuthoring = (value: unknown): MapAuthoring => {
@@ -184,17 +199,23 @@ export const parseMapAuthoring = (value: unknown): MapAuthoring => {
   }
   if (!Array.isArray(input.spawnPoints)) throw new Error("spawnPoints must be an array");
   if (!Array.isArray(input.bombSites)) throw new Error("bombSites must be an array");
+  if (input.ropes !== undefined && !Array.isArray(input.ropes)) {
+    throw new Error("ropes must be an array");
+  }
   const spawnPoints = input.spawnPoints.map(spawnPoint);
   const bombSites = input.schemaVersion === 1
     ? input.bombSites.map(migrateLegacySite)
     : input.bombSites.map(bombSite);
+  const ropes = (input.ropes ?? []).map(rope);
   uniqueIds(spawnPoints, "spawnPoints");
   uniqueIds(bombSites, "bombSites");
+  uniqueIds(ropes, "ropes");
   return {
     schemaVersion: 2,
     mapName: string(input.mapName, "mapName"),
     spawnPoints,
     bombSites,
+    ropes,
   };
 };
 

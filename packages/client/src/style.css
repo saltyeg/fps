@@ -1,7 +1,7 @@
 :root {
   color: #ecf7f2;
   background: #071014;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -68,6 +68,36 @@ body,
 
 #round-hud strong { grid-column: 1 / 3; font-size: 18px; }
 #round-hud span { color: #9badaa; font-size: 9px; letter-spacing: 0.12em; }
+
+#objective-status {
+  grid-column: 1 / 3;
+  display: grid;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+#objective-status.hidden { display: none; }
+#objective-status strong {
+  grid-column: auto;
+  color: #ff796c;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+#objective-status span {
+  overflow: hidden;
+  width: 100%;
+  height: 3px;
+  background: rgb(255 255 255 / 14%);
+}
+#objective-status i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #ff796c;
+  transition: width 30ms linear;
+}
+#objective-status.defusing strong { color: #75b8ff; }
+#objective-status.defusing i { background: #75b8ff; }
 
 .crosshair {
   position: absolute;
@@ -328,6 +358,8 @@ body,
 .editor-item.attackers { border-left-color: #ff5948; }
 .editor-item.defenders { border-left-color: #3f9eff; }
 .editor-item.site { border-left-color: #ffd126; }
+.editor-item.rope { border-left-color: #7affb8; }
+.editor-item.rope .editor-height-range { grid-template-columns: 105px repeat(3, 1fr); }
 .editor-item.draft { border-left-style: dashed; background: #1d1910; }
 .editor-item.selected { outline: 1px solid rgb(255 255 255 / 32%); background: #112126; }
 .editor-item > header { color: #bacbc6; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; }

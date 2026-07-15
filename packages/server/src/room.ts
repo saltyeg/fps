@@ -2,6 +2,7 @@ import {
   SIMULATION_HZ,
   createPlayerState,
   createSimulationState,
+  removePlayerFromSimulation,
   stepSimulation,
   type InputCommand,
   type PlayerState,
@@ -145,9 +146,7 @@ export class AuthoritativeRoom {
   }
 
   removePlayer(playerId: string): void {
-    const players = { ...this.state.players };
-    delete players[playerId];
-    this.state = { ...this.state, players };
+    this.state = removePlayerFromSimulation(this.state, playerId);
     this.#inputs.delete(playerId);
     this.#acknowledgedInputTick.delete(playerId);
     this.#snapshotState.delete(playerId);

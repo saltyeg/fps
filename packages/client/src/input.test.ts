@@ -45,9 +45,11 @@ describe("noclip key", () => {
 });
 
 describe("weapon slot keys", () => {
-  it("maps 1 to primary and 2 to secondary", () => {
+  it("maps the four Valorant equipment slots", () => {
     expect(weaponSlotForKey("Digit1")).toBe("primary");
     expect(weaponSlotForKey("Digit2")).toBe("secondary");
-    expect(weaponSlotForKey("Digit3")).toBeUndefined();
+    expect(weaponSlotForKey("Digit3")).toBe("knife");
+    expect(weaponSlotForKey("Digit4")).toBe("spike");
+    expect(weaponSlotForKey("Digit5")).toBeUndefined();
   });
 });

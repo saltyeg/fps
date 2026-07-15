@@ -64,6 +64,7 @@ export type MapMetadata = Readonly<{
   };
   spawnPoints: readonly MapSpawnPoint[];
   bombSites: MapAuthoring["bombSites"];
+  ropes: MapAuthoring["ropes"];
   artifacts: {
     visual: "visual.glb";
     collision: "collision.glb";

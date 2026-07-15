@@ -26,6 +26,7 @@ export const mergeLightmapMetadata = (
     schemaVersion: latestAuthoring.schemaVersion,
     spawnPoints: latestAuthoring.spawnPoints,
     bombSites: latestAuthoring.bombSites,
+    ropes: latestAuthoring.ropes,
     artifacts: { ...artifacts, lightmap: "lightmap.ktx2" },
     lightmapBake: bake,
   };

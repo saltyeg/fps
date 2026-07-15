@@ -9,6 +9,7 @@ describe("lightmap metadata commit", () => {
       mapName: "split",
       spawnPoints: [{ id: "new-spawn", team: "attackers", position: [1, 2, 3], yaw: 0 }],
       bombSites: [],
+      ropes: [{ id: "rope-mid", x: 1, z: 2, minimumY: 0, maximumY: 5, radius: 0.75 }],
     });
     const merged = mergeLightmapMetadata({
       mapName: "split",
@@ -24,6 +25,7 @@ describe("lightmap metadata commit", () => {
       encoder: "uastc-quality-3-zstd-18",
     });
     expect(merged.spawnPoints).toEqual(latest.spawnPoints);
+    expect(merged.ropes).toEqual(latest.ropes);
     expect(merged.artifacts).toEqual({ visual: "visual.glb", lightmap: "lightmap.ktx2" });
     expect(merged).not.toHaveProperty("artApproval");
     expect(merged).not.toHaveProperty("buyZones");

@@ -8,6 +8,7 @@ export * from "./loadout";
 export * from "./map-authoring";
 export * from "./math";
 export * from "./movement";
+export * from "./objective";
 export * from "./rounds";
 export * from "./simulation";
 export * from "./types";

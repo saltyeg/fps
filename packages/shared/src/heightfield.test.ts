@@ -26,6 +26,8 @@ const world = (heightfield: CollisionHeightfield): SimulationWorld => ({
     max: { x: 10, y: 8, z: 6 },
   },
   obstacles: [],
+  bombSites: [],
+  ropes: [],
   heightfield,
 });
 

@@ -2,8 +2,9 @@
 
 The CLI turns a STEP B-rep, 3MF mesh, or STL mesh into runtime map artifacts:
 `visual.glb`, `collision.glb`, deterministic `collision.bin`, `nav.bin`, and
-`meta.json` provenance/scale/runtime metadata. Manual spawn points and polygonal
-bomb-site footprints live in the adjacent `authoring.json` file.
+`meta.json` provenance/scale/runtime metadata. Manual spawn points, polygonal
+bomb-site footprints, and climbable rope volumes live in the adjacent
+`authoring.json` file.
 
 ```sh
 pnpm build:map -- --name practice --input ./source/practice.step
@@ -52,9 +53,12 @@ island margins, and UASTC quality-3 plus lossless Zstandard supercompression.
 The CLI warns when the result is implausibly sized relative to the player capsule.
 If `maps/<name>/authoring.json` already exists, every rebuild validates and merges
 it into `meta.json`; hand-authored placements are never reset by mesh conversion.
-Use the in-game editor at `/?edit=1` to capture spawn positions/yaw and trace
-irregular bomb-site outlines in the same meter coordinate system used by
-Babylon and the server.
+Use the in-game editor at `/?edit=1` to capture spawn positions/yaw, trace
+irregular bomb-site outlines, and place semantic rope volumes in the same meter
+coordinate system used by Babylon and the server. For a rope, capture its bottom
+with shortcut **4**, move to its top (noclip **N** is useful), choose **Set top
+here**, then tune the radius. Rope semantics cannot be recovered reliably from
+an STL mesh, so they are deliberately durable hand-authored metadata.
 
 The current Split source is `files/MAPA SPLIT V2.stl`. Keep immutable source files
 under `files/`; only generated runtime artifacts belong under `maps/<name>/`.

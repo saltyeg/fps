@@ -116,6 +116,7 @@ describe("asset pipeline", () => {
       mapName: "fixture",
       spawnPoints: [],
       bombSites: [],
+      ropes: [],
     });
     expect(JSON.parse(await readFile(join(result.outputDirectory, "meta.json"), "utf8"))).toEqual(
       result.metadata,
@@ -136,6 +137,9 @@ describe("asset pipeline", () => {
           maximumY: 2,
         },
       ],
+      ropes: [
+        { id: "rope-mid", x: 4, z: 5, minimumY: 0, maximumY: 6, radius: 0.75 },
+      ],
     };
     await writeFile(
       join(result.outputDirectory, "authoring.json"),
@@ -151,5 +155,6 @@ describe("asset pipeline", () => {
     expect(rebuilt.metadata.playerScaleReference.plausible).toBe(true);
     expect(rebuilt.metadata.spawnPoints).toEqual(authored.spawnPoints);
     expect(rebuilt.metadata.bombSites).toEqual(authored.bombSites);
+    expect(rebuilt.metadata.ropes).toEqual(authored.ropes);
   });
 });

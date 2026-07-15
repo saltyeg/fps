@@ -18,7 +18,8 @@
     "tagSpeedMultiplier": 0.275,
     "tagDurationSeconds": 0.5,
     "maximumStepHeightMeters": 0.45,
-    "noclipSpeedMultiplier": 2
+    "noclipSpeedMultiplier": 2,
+    "ropeClimbSpeedMetersPerSecond": 4
   },
   "combat": {
     "maximumHealth": 100,
@@ -32,7 +33,8 @@
     "bodyMaximumHeightRatio": 0.84,
     "legsHalfWidthMeters": 0.23,
     "legsMaximumHeightRatio": 0.5,
-    "movementAccuracyDeadzoneRatio": 0.275
+    "movementAccuracyDeadzoneRatio": 0.275,
+    "ropeWalkingSpreadRatio": 0.65
   },
   "economy": {
     "startingCredits": 800,
@@ -42,10 +44,17 @@
     "lossRewards": [1900, 2400, 2900]
   },
   "round": {
-    "objective": "elimination",
+    "objective": "spike",
     "roundsToWin": 13,
     "buyPhaseSeconds": 30,
     "livePhaseSeconds": 100,
-    "roundEndSeconds": 5
+    "roundEndSeconds": 5,
+    "spikePlantSeconds": 4,
+    "spikeDefuseSeconds": 7,
+    "spikeDefuseCheckpointSeconds": 3.5,
+    "spikeDetonationSeconds": 45,
+    "spikePickupRadiusMeters": 1,
+    "spikeDefuseRadiusMeters": 1.5,
+    "objectiveInteractionMaximumSpeedMetersPerSecond": 0.2
   }
 }

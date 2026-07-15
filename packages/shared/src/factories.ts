@@ -18,7 +18,15 @@ export const createBoxArenaWorld = (): SimulationWorld => ({
   obstacles: [
     { min: vec3(-1.5, 0, 2), max: vec3(1.5, 2, 2.8) },
     { min: vec3(4, 0, -2), max: vec3(5, 1, 2) }
-  ]
+  ],
+  bombSites: [{
+    id: "site-a",
+    label: "A",
+    vertices: [[-2, -2], [2, -2], [2, 2], [-2, 2]],
+    minimumY: -0.5,
+    maximumY: 2.5,
+  }],
+  ropes: [],
 });
 
 export const createPlayerState = (
@@ -47,6 +55,8 @@ export const createPlayerState = (
   credits: DEFAULT_ECONOMY_CONFIG.startingCredits,
   kills: 0,
   deaths: 0,
+  hasSpike: false,
+  objectiveEquipped: false,
   loadout: createDefaultLoadout(0, "vandal"),
 });
 
@@ -68,6 +78,7 @@ export const createSimulationState = (
     defenderScore: 0,
     attackerLossStreak: 0,
     defenderLossStreak: 0,
+    spike: { status: "carried", progressTicks: 0, defuseCheckpointTicks: 0 },
   },
   world: createBoxArenaWorld(),
   players: Object.fromEntries(

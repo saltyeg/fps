@@ -17,12 +17,17 @@ exposes typed immutable views. Gameplay code must not duplicate the values.
 | Jump impulse | 7.098 m/s | Derived measurement; also agrees with `sqrt(2 * 21 * 1.2)`. |
 | Standard bullet tag | 72.5% speed reduction | Riot's patch 3.0 notes. The retained-speed multiplier is 0.275. |
 | Weapon accuracy deadzone | 27.5% of max movement speed | Riot's patch 3.0 notes. |
+| Spike plant / defuse / detonation | 4 s / 7 s / 45 s | Publicly measured live-game timings. |
+| Defuse checkpoint | 3.5 s | Halfway checkpoint retained after interruption. |
+| Rope minimum spread | 65% of walking spread | Riot patch 6.11 ascender accuracy rule. |
 
 Primary references:
 
 - [Valorant Physics, Derived (community measurement)](https://www.reddit.com/r/VALORANT/comments/utc7qf/valorant_physics_derived/)
 - [VALORANT patch 3.0 notes (Riot)](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-3-0/)
 - [Vandal weapon statistics](https://valorant.fandom.com/wiki/Vandal)
+- [VALORANT patch 6.11 notes (Riot)](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/)
+- [Spike timing guide](https://dotesports.com/valorant/news/everything-you-need-to-know-valorant-spike)
 
 ## Deliberate approximations
 
@@ -41,6 +46,10 @@ Primary references:
   30% slow over 0.5 s and belongs in weapon data, not the base movement constant.
 - Crouch transition time (0.276 s) and air acceleration (3.75 m/s²) are provisional
   feel targets and must remain covered by regression tests when tuned.
+- Rope climb speed is currently 4 m/s. Public sources confirm that ascenders
+  reach maximum speed immediately, but do not publish a stable world-unit speed;
+  keep this as a tested, data-driven tuning value rather than hard-coding it in
+  movement logic.
 
 ## Regression targets
 

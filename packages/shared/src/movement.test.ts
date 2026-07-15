@@ -212,4 +212,34 @@ describe("character movement", () => {
     }]);
     expect(state.players.local?.noclip).toBe(false);
   });
+
+  it("attaches to a nearby rope and climbs vertically at fixed speed", () => {
+    const initial = createSimulationState();
+    let state: SimulationState = {
+      ...initial,
+      world: {
+        ...initial.world,
+        ropes: [{
+          id: "mid-vent",
+          x: initial.players.local!.position.x,
+          z: initial.players.local!.position.z,
+          minimumY: 0,
+          maximumY: 6,
+          radius: 0.75,
+        }],
+      },
+    };
+    state = runTicks(state, 64, (current) =>
+      command(current, { x: 0, y: 1 }, { use: true }),
+    );
+
+    const player = state.players.local!;
+    expect(player.ropeId).toBe("mid-vent");
+    expect(player.position.y).toBeCloseTo(state.movementConfig.ropeClimbSpeedMetersPerSecond, 4);
+    expect(player.position.x).toBe(initial.players.local!.position.x);
+    expect(player.position.z).toBe(initial.players.local!.position.z);
+
+    state = stepSimulation(state, [command(state, { x: 0, y: 0 })]);
+    expect(state.players.local?.ropeId).toBeUndefined();
+  });
 });

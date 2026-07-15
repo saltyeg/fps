@@ -11,15 +11,31 @@ export type DebugPlayerAction =
 
 export type DebugRoundAction = "start" | "next" | "reset";
 
-const respawnPlayer = (player: PlayerState): PlayerState => ({
-  ...player,
-  position: player.spawnPosition,
-  velocity: { x: 0, y: 0, z: 0 },
-  health: player.maximumHealth,
-  alive: true,
-  respawnTicksRemaining: 0,
-  tagTicksRemaining: 0,
-});
+const freshSpike = (state: SimulationState) => {
+  const carrierId = Object.values(state.players)
+    .filter((player) => player.team === "attackers")
+    .map((player) => player.id)
+    .sort()[0];
+  return {
+    status: "carried" as const,
+    ...(carrierId ? { carrierId } : {}),
+    progressTicks: 0,
+    defuseCheckpointTicks: 0,
+  };
+};
+
+const respawnPlayer = (player: PlayerState): PlayerState => {
+  const { ropeId: _ropeId, ...detachedPlayer } = player;
+  return {
+    ...detachedPlayer,
+    position: player.spawnPosition,
+    velocity: { x: 0, y: 0, z: 0 },
+    health: player.maximumHealth,
+    alive: true,
+    respawnTicksRemaining: 0,
+    tagTicksRemaining: 0,
+  };
+};
 
 const updatePlayer = (
   state: SimulationState,
@@ -68,6 +84,7 @@ const updatePlayer = (
       ...player.loadout,
       ...(player.loadout.primary ? { primary: refill(player.loadout.primary) } : {}),
       secondary: refill(player.loadout.secondary),
+      knife: refill(player.loadout.knife),
     },
   };
 };
@@ -102,7 +119,15 @@ export const applyDebugRoundAction = (
     };
   }
   const players = Object.fromEntries(
-    Object.entries(state.players).map(([id, player]) => [id, respawnPlayer(player)]),
+    Object.entries(state.players).map(([id, player]) => {
+      const respawned = respawnPlayer(player);
+      const carrierId = freshSpike(state).carrierId;
+      return [id, {
+        ...respawned,
+        hasSpike: id === carrierId,
+        objectiveEquipped: false,
+      }];
+    }),
   );
   if (action === "start") {
     return {
@@ -114,6 +139,7 @@ export const applyDebugRoundAction = (
         phase: "live",
         phaseEndsAtTick: state.tick + state.roundConfig.livePhaseTicks,
         roundNumber: Math.max(1, state.round.roundNumber),
+        spike: freshSpike(state),
       },
     };
   }
@@ -134,6 +160,7 @@ export const applyDebugRoundAction = (
       defenderScore: 0,
       attackerLossStreak: 0,
       defenderLossStreak: 0,
+      spike: freshSpike(state),
     },
   };
 };

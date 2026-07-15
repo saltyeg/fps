@@ -12,31 +12,70 @@ export const eliminationRoundWinner = (
   return undefined;
 };
 
+export const spikeRoundWinner = (
+  state: SimulationState,
+  attackers: readonly PlayerState[],
+  defenders: readonly PlayerState[],
+): PlayerState["team"] | undefined => {
+  if (state.round.spike.status === "defused") return "defenders";
+  if (state.round.spike.status === "detonated") return "attackers";
+  if (defenders.every((player) => !player.alive)) return "attackers";
+  if (state.round.spike.status === "planted" || state.round.spike.status === "defusing") {
+    return undefined;
+  }
+  if (attackers.every((player) => !player.alive)) return "defenders";
+  if (state.tick >= state.round.phaseEndsAtTick) return "defenders";
+  return undefined;
+};
+
+const freshSpike = (state: SimulationState) => {
+  const carrierId = Object.values(state.players)
+    .filter((player) => player.team === "attackers")
+    .map((player) => player.id)
+    .sort()[0];
+  return {
+    status: "carried" as const,
+    ...(carrierId ? { carrierId } : {}),
+    progressTicks: 0,
+    defuseCheckpointTicks: 0,
+  };
+};
+
 const clampCredits = (state: SimulationState, credits: number): number =>
   Math.min(state.economyConfig.maximumCredits, credits);
 
 const preparePlayers = (
   state: SimulationState,
   resetLoadouts: boolean,
-): Record<string, PlayerState> =>
-  Object.fromEntries(
-    Object.entries(state.players).map(([id, player]) => [
-      id,
-      {
-        ...player,
-        position: player.spawnPosition,
-        velocity: { x: 0, y: 0, z: 0 },
-        health: player.maximumHealth,
-        alive: true,
-        respawnTicksRemaining: 0,
-        tagTicksRemaining: 0,
-        loadout:
-          resetLoadouts || !player.alive
-            ? createDefaultLoadout(state.tick)
-            : player.loadout,
-      },
-    ]),
+): Record<string, PlayerState> => {
+  const spikeCarrierId = Object.values(state.players)
+    .filter((player) => player.team === "attackers")
+    .map((player) => player.id)
+    .sort()[0];
+  return Object.fromEntries(
+    Object.entries(state.players).map(([id, player]) => {
+      const { ropeId: _ropeId, ...detachedPlayer } = player;
+      return [
+        id,
+        {
+          ...detachedPlayer,
+          position: player.spawnPosition,
+          velocity: { x: 0, y: 0, z: 0 },
+          health: player.maximumHealth,
+          alive: true,
+          respawnTicksRemaining: 0,
+          tagTicksRemaining: 0,
+          hasSpike: id === spikeCarrierId,
+          objectiveEquipped: false,
+          loadout:
+            resetLoadouts || !player.alive
+              ? createDefaultLoadout(state.tick)
+              : player.loadout,
+        },
+      ];
+    }),
   );
+};
 
 export const stepRound = (
   state: SimulationState,
@@ -54,6 +93,7 @@ export const stepRound = (
       phase: "buy" as const,
       phaseEndsAtTick: state.tick + state.roundConfig.buyPhaseTicks,
       roundNumber: 1,
+      spike: freshSpike(state),
     };
     return {
       players: preparePlayers(state, true),
@@ -78,9 +118,9 @@ export const stepRound = (
   if (state.round.phase === "live") {
     // Objective resolution is intentionally isolated here so plant/defuse can
     // add its own resolver without changing economy, scoring, or phase timing.
-    const winner = state.roundConfig.objective === "elimination"
-      ? eliminationRoundWinner(state, attackers, defenders)
-      : undefined;
+    const winner = state.roundConfig.objective === "spike"
+      ? spikeRoundWinner(state, attackers, defenders)
+      : eliminationRoundWinner(state, attackers, defenders);
     if (!winner) return { players: state.players, round: state.round, events: [] };
 
     const loser = winner === "attackers" ? "defenders" : "attackers";
@@ -144,6 +184,7 @@ export const stepRound = (
       phase: "buy" as const,
       phaseEndsAtTick: state.tick + state.roundConfig.buyPhaseTicks,
       roundNumber: state.round.roundNumber + 1,
+      spike: freshSpike(state),
     };
     return {
       players: preparePlayers(state, false),

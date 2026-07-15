@@ -11,6 +11,11 @@ import { moveCapsuleInWorld } from "./world";
 
 const EMPTY_MOVE: Vec2 = { x: 0, y: 0 };
 
+const withoutRope = (player: PlayerState): PlayerState => {
+  const { ropeId: _ropeId, ...detached } = player;
+  return detached;
+};
+
 const commandForPlayer = (
   playerId: string,
   tick: number,
@@ -58,7 +63,7 @@ export const stepPlayerMovement = (
   state: SimulationState,
 ): PlayerState => {
   if (!player.alive) {
-    return { ...player, velocity: { x: 0, y: 0, z: 0 } };
+    return { ...withoutRope(player), velocity: { x: 0, y: 0, z: 0 } };
   }
   const config = state.movementConfig;
   const buttons = command?.buttons;
@@ -76,7 +81,7 @@ export const stepPlayerMovement = (
       z: moveDirection.y * normalizedScale * speed,
     };
     return {
-      ...player,
+      ...withoutRope(player),
       position: {
         x: player.position.x + velocity.x * FIXED_DELTA_SECONDS,
         y: player.position.y + velocity.y * FIXED_DELTA_SECONDS,
@@ -92,6 +97,36 @@ export const stepPlayerMovement = (
       tagTicksRemaining: Math.max(0, player.tagTicksRemaining - 1),
     };
   }
+  const attachedRope = player.ropeId
+    ? state.world.ropes.find((rope) => rope.id === player.ropeId)
+    : undefined;
+  const nearbyRope = state.world.ropes.find(
+    (rope) =>
+      Math.hypot(player.position.x - rope.x, player.position.z - rope.z) <= rope.radius &&
+      player.position.y >= rope.minimumY - config.maximumStepHeightMeters &&
+      player.position.y <= rope.maximumY + config.maximumStepHeightMeters,
+  );
+  const rope = buttons?.use && !buttons.jump ? attachedRope ?? nearbyRope : undefined;
+  if (rope) {
+    const precisionScale = buttons?.walk ? config.walkSpeedMultiplier : 1;
+    const verticalSpeed =
+      (command?.move.y ?? 0) * config.ropeClimbSpeedMetersPerSecond * precisionScale;
+    const y = Math.min(
+      rope.maximumY,
+      Math.max(rope.minimumY, player.position.y + verticalSpeed * FIXED_DELTA_SECONDS),
+    );
+    return {
+      ...player,
+      position: { x: rope.x, y, z: rope.z },
+      velocity: { x: 0, y: verticalSpeed, z: 0 },
+      yaw: command?.yaw ?? player.yaw,
+      pitch: command?.pitch ?? player.pitch,
+      grounded: false,
+      ropeId: rope.id,
+      tagTicksRemaining: Math.max(0, player.tagTicksRemaining - 1),
+    };
+  }
+  const detachedPlayer = withoutRope(player);
   const hasMoveInput = moveDirection.x !== 0 || moveDirection.y !== 0;
   const crouchTarget = buttons?.crouch === true ? 1 : 0;
   const crouchStep = FIXED_DELTA_SECONDS / config.crouchTransitionSeconds;
@@ -178,7 +213,7 @@ export const stepPlayerMovement = (
     movement.position.y <= movement.groundHeight + 0.0001 && verticalVelocity <= 0;
 
   return {
-    ...player,
+    ...detachedPlayer,
     position: movement.position,
     velocity: {
       x: movement.blockedX ? 0 : horizontal.x,

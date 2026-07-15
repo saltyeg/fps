@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import {
   decodeCollisionHeightfield,
+  parseMapAuthoring,
   type MapSpawnPoint,
   type PlayerState,
   type SimulationWorld,
@@ -14,6 +15,8 @@ type MapMetadata = Readonly<{
     bounds: { min: readonly [number, number, number]; max: readonly [number, number, number] };
   };
   spawnPoints: readonly MapSpawnPoint[];
+  bombSites?: unknown;
+  ropes?: unknown;
   artifacts: { deterministicCollision: string };
 }>;
 
@@ -40,6 +43,7 @@ export const loadRuntimeMap = async (
     fileURLToPath(new URL(metadata.artifacts.deterministicCollision, directory)),
   );
   const heightfield = decodeCollisionHeightfield(collisionBytes);
+  const authoring = parseMapAuthoring(metadata);
   const toVec3 = (position: readonly [number, number, number]): Vec3 => ({
     x: position[0],
     y: position[1],
@@ -80,6 +84,8 @@ export const loadRuntimeMap = async (
       },
       obstacles: [],
       heightfield,
+      bombSites: authoring.bombSites,
+      ropes: authoring.ropes,
     },
     spawns: { attackers, defenders },
     fallbackSpawnTeams,

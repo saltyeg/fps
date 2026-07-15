@@ -190,4 +190,70 @@ describe("authoritative room snapshots", () => {
     expect(room.state.round).toMatchObject({ phase: "buy", roundNumber: 2, attackerScore: 1 });
     expect(room.snapshotFor(attacker).round.attackerScore).toBe(1);
   });
+
+  it("authoritatively plants and defuses the spike from network input frames", () => {
+    const room = new AuthoritativeRoom();
+    const attacker = room.addPlayer();
+    const defender = room.addPlayer();
+    room.step();
+    room.state = { ...room.state, tick: room.state.round.phaseEndsAtTick };
+    room.step();
+    room.state = {
+      ...room.state,
+      players: {
+        ...room.state.players,
+        [attacker]: { ...room.state.players[attacker]!, position: { x: 0, y: 0, z: 0 } },
+      },
+    };
+    const queueUse = (playerId: string, use: boolean, equip?: "spike") => {
+      room.queueInput(playerId, {
+        playerId,
+        tick: room.state.tick,
+        move: { x: 0, y: 0 },
+        yaw: 0,
+        pitch: 0,
+        buttons: { fire: false, jump: false, crouch: false, walk: false, use },
+        ...(equip ? { equip } : {}),
+      });
+      return room.step();
+    };
+    queueUse(attacker, false, "spike");
+    for (let index = 0; index < room.state.roundConfig.spikePlantTicks; index += 1) {
+      queueUse(attacker, true);
+    }
+    expect(room.state.round.spike.status).toBe("planted");
+
+    room.state = {
+      ...room.state,
+      players: {
+        ...room.state.players,
+        [defender]: {
+          ...room.state.players[defender]!,
+          position: room.state.round.spike.position!,
+        },
+      },
+    };
+    for (let index = 0; index < room.state.roundConfig.spikeDefuseTicks; index += 1) {
+      queueUse(defender, true);
+    }
+    expect(room.state.round).toMatchObject({ phase: "roundEnd", defenderScore: 1 });
+    expect(room.snapshotFor(defender).round.spike.status).toBe("defused");
+  });
+
+  it("drops a carried spike when its attacker disconnects", () => {
+    const room = new AuthoritativeRoom();
+    const carrier = room.addPlayer();
+    room.addPlayer();
+    const teammate = room.addPlayer();
+    room.step();
+    const dropPosition = room.state.players[carrier]!.position;
+
+    room.removePlayer(carrier);
+
+    expect(room.state.players[teammate]).toBeDefined();
+    expect(room.state.round.spike).toMatchObject({
+      status: "dropped",
+      position: dropPosition,
+    });
+  });
 });

@@ -2,6 +2,7 @@ import { stepCombat } from "./combat";
 import { stepEconomy } from "./economy";
 import { stepEquipment } from "./loadout";
 import { stepPlayerMovement } from "./movement";
+import { stepObjective } from "./objective";
 import { stepRound } from "./rounds";
 import type { InputCommand, PlayerState, SimulationState } from "./types";
 
@@ -26,12 +27,18 @@ export const stepSimulation = (
   const economyState = { ...equippedState, players: economy.players };
   const combat = stepCombat(economyState, inputs);
   const combatState = { ...economyState, players: combat.players };
-  const rounds = stepRound(combatState);
+  const objective = stepObjective(combatState, inputs);
+  const objectiveState = {
+    ...combatState,
+    players: objective.players,
+    round: objective.round,
+  };
+  const rounds = stepRound(objectiveState);
   return {
     ...combatState,
     players: rounds.players,
     round: rounds.round,
-    events: [...economy.events, ...combat.events, ...rounds.events],
+    events: [...economy.events, ...combat.events, ...objective.events, ...rounds.events],
     tick: state.tick + 1,
   };
 };

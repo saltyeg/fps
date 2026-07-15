@@ -1,8 +1,8 @@
 import type {
+  EquipmentSlot,
   InputCommand,
   PlayerButtons,
   Vec2,
-  WeaponSlot,
 } from "@fps/shared";
 
 const keyToMovement = (keys: ReadonlySet<string>): Vec2 => ({
@@ -12,8 +12,16 @@ const keyToMovement = (keys: ReadonlySet<string>): Vec2 => ({
 
 const RADIANS_PER_MOUSE_COUNT = (0.07 * 0.7 * Math.PI) / 180;
 
-export const weaponSlotForKey = (code: string): WeaponSlot | undefined =>
-  code === "Digit1" ? "primary" : code === "Digit2" ? "secondary" : undefined;
+export const weaponSlotForKey = (code: string): EquipmentSlot | undefined =>
+  code === "Digit1"
+    ? "primary"
+    : code === "Digit2"
+      ? "secondary"
+      : code === "Digit3"
+        ? "knife"
+        : code === "Digit4"
+          ? "spike"
+          : undefined;
 
 export const isNoclipToggleKey = (code: string): boolean => code === "KeyN";
 
@@ -45,7 +53,7 @@ export class InputManager {
   #pitch = 0;
   #jumpQueued = false;
   #buyQueued: string | undefined;
-  #equipQueued: WeaponSlot | undefined;
+  #equipQueued: EquipmentSlot | undefined;
   #noclipToggleQueued = false;
 
   constructor(canvas: HTMLCanvasElement, canRequestPointerLock: () => boolean = () => true) {

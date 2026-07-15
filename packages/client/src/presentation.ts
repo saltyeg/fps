@@ -64,12 +64,36 @@ export type RoundAnnouncement = Readonly<{
 export const roundAnnouncementForEvent = (
   event: SimulationEvent,
 ): RoundAnnouncement | undefined => {
+  if (event.type === "spikePlanted") {
+    return {
+      title: "SPIKE PLANTED",
+      detail: "DEFEND UNTIL DETONATION",
+      tone: "attackers",
+      durationMs: 1_500,
+    };
+  }
+  if (event.type === "spikeDefused") {
+    return {
+      title: "SPIKE DEFUSED",
+      detail: "DEFENDERS SECURE THE ROUND",
+      tone: "defenders",
+      durationMs: 1_800,
+    };
+  }
+  if (event.type === "spikeDetonated") {
+    return {
+      title: "SPIKE DETONATED",
+      detail: "ATTACKERS SECURE THE ROUND",
+      tone: "attackers",
+      durationMs: 1_800,
+    };
+  }
   if (event.type !== "roundTransition" || event.phase === "warmup") return undefined;
   if (event.phase === "buy") {
     return { title: `ROUND ${event.roundNumber}`, detail: "BUY PHASE", tone: "neutral", durationMs: 1_250 };
   }
   if (event.phase === "live") {
-    return { title: "ROUND LIVE", detail: "ELIMINATE THE ENEMY TEAM", tone: "neutral", durationMs: 900 };
+    return { title: "ROUND LIVE", detail: "PLANT OR DEFEND THE SPIKE", tone: "neutral", durationMs: 900 };
   }
   const winner = event.winner === "attackers" ? "ATTACKERS" : "DEFENDERS";
   return {

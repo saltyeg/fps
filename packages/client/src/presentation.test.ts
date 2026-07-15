@@ -40,4 +40,24 @@ describe("round announcements", () => {
       winner: "attackers",
     })).toMatchObject({ title: "ATTACKERS WIN THE MATCH", detail: "MATCH COMPLETE" });
   });
+
+  it("announces spike plants, defuses, and detonations", () => {
+    expect(roundAnnouncementForEvent({
+      type: "spikePlanted",
+      tick: 64,
+      playerId: "attacker",
+      siteId: "a",
+      position: { x: 0, y: 0, z: 0 },
+    })).toMatchObject({ title: "SPIKE PLANTED", tone: "attackers" });
+    expect(roundAnnouncementForEvent({
+      type: "spikeDefused",
+      tick: 128,
+      playerId: "defender",
+    })).toMatchObject({ title: "SPIKE DEFUSED", tone: "defenders" });
+    expect(roundAnnouncementForEvent({
+      type: "spikeDetonated",
+      tick: 192,
+      position: { x: 0, y: 0, z: 0 },
+    })).toMatchObject({ title: "SPIKE DETONATED", tone: "attackers" });
+  });
 });

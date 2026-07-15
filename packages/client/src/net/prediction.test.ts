@@ -48,6 +48,8 @@ describe("prediction reconciliation", () => {
           floorHeight: 0,
           bounds: state.world.bounds,
           obstacles: [],
+          bombSites: [],
+          ropes: [],
           heightfield: {
             originX: -12,
             originZ: -12,

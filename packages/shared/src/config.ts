@@ -17,6 +17,7 @@ export type CombatConfig = Readonly<{
   legsHalfWidthMeters: number;
   legsMaximumHeightRatio: number;
   movementAccuracyDeadzoneRatio: number;
+  ropeWalkingSpreadRatio: number;
 }>;
 
 export const DEFAULT_COMBAT_CONFIG: CombatConfig = Object.freeze({
@@ -32,6 +33,7 @@ export const DEFAULT_COMBAT_CONFIG: CombatConfig = Object.freeze({
   legsHalfWidthMeters: ruleData.combat.legsHalfWidthMeters,
   legsMaximumHeightRatio: ruleData.combat.legsMaximumHeightRatio,
   movementAccuracyDeadzoneRatio: ruleData.combat.movementAccuracyDeadzoneRatio,
+  ropeWalkingSpreadRatio: ruleData.combat.ropeWalkingSpreadRatio,
 });
 
 export type EconomyConfig = Readonly<{
@@ -48,19 +50,35 @@ export const DEFAULT_ECONOMY_CONFIG: EconomyConfig = Object.freeze({
 });
 
 export type RoundConfig = Readonly<{
-  objective: "elimination";
+  objective: "spike";
   roundsToWin: number;
   buyPhaseTicks: number;
   livePhaseTicks: number;
   roundEndTicks: number;
+  spikePlantTicks: number;
+  spikeDefuseTicks: number;
+  spikeDefuseCheckpointTicks: number;
+  spikeDetonationTicks: number;
+  spikePickupRadiusMeters: number;
+  spikeDefuseRadiusMeters: number;
+  objectiveInteractionMaximumSpeedMetersPerSecond: number;
 }>;
 
 export const DEFAULT_ROUND_CONFIG: RoundConfig = Object.freeze({
-  objective: ruleData.round.objective as "elimination",
+  objective: ruleData.round.objective as "spike",
   roundsToWin: ruleData.round.roundsToWin,
   buyPhaseTicks: ruleData.round.buyPhaseSeconds * SIMULATION_HZ,
   livePhaseTicks: ruleData.round.livePhaseSeconds * SIMULATION_HZ,
   roundEndTicks: ruleData.round.roundEndSeconds * SIMULATION_HZ,
+  spikePlantTicks: ruleData.round.spikePlantSeconds * SIMULATION_HZ,
+  spikeDefuseTicks: ruleData.round.spikeDefuseSeconds * SIMULATION_HZ,
+  spikeDefuseCheckpointTicks:
+    ruleData.round.spikeDefuseCheckpointSeconds * SIMULATION_HZ,
+  spikeDetonationTicks: ruleData.round.spikeDetonationSeconds * SIMULATION_HZ,
+  spikePickupRadiusMeters: ruleData.round.spikePickupRadiusMeters,
+  spikeDefuseRadiusMeters: ruleData.round.spikeDefuseRadiusMeters,
+  objectiveInteractionMaximumSpeedMetersPerSecond:
+    ruleData.round.objectiveInteractionMaximumSpeedMetersPerSecond,
 });
 
 export type MovementConfig = Readonly<{
@@ -83,6 +101,7 @@ export type MovementConfig = Readonly<{
   tagDurationTicks: number;
   maximumStepHeightMeters: number;
   noclipSpeedMultiplier: number;
+  ropeClimbSpeedMetersPerSecond: number;
 }>;
 
 const { tagDurationSeconds, ...movementData } = ruleData.movement;

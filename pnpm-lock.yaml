@@ -32,6 +32,9 @@ importers:
       '@babylonjs/loaders':
         specifier: ^9.16.2
         version: 9.16.2(@babylonjs/core@9.16.2)(babylonjs-gltf2interface@9.16.1)
+      '@fontsource/roboto':
+        specifier: ^5.2.10
+        version: 5.2.10
       '@fps/net':
         specifier: workspace:*
         version: link:../net
@@ -285,6 +288,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/roboto@5.2.10':
+    resolution: {integrity: sha512-8HlA5FtSfz//oFSr2eL7GFXAiE7eIkcGOtx7tjsLKq+as702x9+GU7K95iDeWFapHC4M2hv9RrpXKRTGGBI8Zg==}
 
   '@gltf-transform/core@4.4.1':
     resolution: {integrity: sha512-ygWWFOrj1HnfvBimHF1yHTY4abbeBjn3CvljijaWKoRLMRV/a8pWYQu9rfMFQhfpT5kYZTD5Mp+dizAXPbiTDQ==}
@@ -980,6 +986,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.1':
     optional: true
+
+  '@fontsource/roboto@5.2.10': {}
 
   '@gltf-transform/core@4.4.1':
     dependencies:

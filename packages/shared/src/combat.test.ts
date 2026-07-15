@@ -81,6 +81,30 @@ describe("deterministic hitscan combat", () => {
     });
   });
 
+  it("swings the always-owned knife at melee range without consuming ammo", () => {
+    let state = duel();
+    state = {
+      ...state,
+      players: {
+        ...state.players,
+        target: {
+          ...state.players.target!,
+          position: { x: 0, y: 0, z: 2 },
+          spawnPosition: { x: 0, y: 0, z: 2 },
+        },
+      },
+    };
+    state = stepSimulation(state, [{
+      ...firingCommand(state, 0),
+      buttons: { fire: false, jump: false, crouch: false, walk: false, use: false },
+      equip: "knife",
+    }]);
+    state = stepSimulation(state, [firingCommand(state, Math.atan2(0.6, 2))]);
+
+    expect(state.players.target?.health).toBe(50);
+    expect(state.players.shooter?.loadout.knife.magazineAmmo).toBe(1);
+  });
+
   it("produces identical recoil directions from identical state", () => {
     const player = duel().players.shooter!;
     const vandal = weaponDefinition("vandal");
@@ -143,6 +167,15 @@ describe("deterministic hitscan combat", () => {
     expect(noclipOffset).toBeCloseTo(standingOffset, 8);
   });
 
+  it("uses walking-like weapon spread while attached to a rope", () => {
+    const state = duel();
+    const player = state.players.shooter!;
+    const vandal = weaponDefinition("vandal");
+    const standing = computeShotDirection(player, vandal, 31);
+    const onRope = computeShotDirection({ ...player, ropeId: "mid-vent" }, vandal, 31);
+    expect(onRope).not.toEqual(standing);
+  });
+
   it("respawns a killed player after the configured local-play delay", () => {
     let state = duel();
     state = stepSimulation(state, [firingCommand(state, -Math.atan2(0.02, 10))]);
@@ -172,6 +205,8 @@ describe("deterministic hitscan combat", () => {
           max: { x: 15, y: 8, z: 15 },
         },
         obstacles: [],
+        bombSites: [],
+        ropes: [],
         heightfield: {
           originX: -5,
           originZ: -5,

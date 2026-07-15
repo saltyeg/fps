@@ -2,6 +2,21 @@ import { describe, expect, it } from "vitest";
 import { parseMapAuthoring } from "./map-authoring";
 
 describe("map authoring", () => {
+  it("validates authored rope climb volumes", () => {
+    const result = parseMapAuthoring({
+      schemaVersion: 2,
+      mapName: "split",
+      spawnPoints: [],
+      bombSites: [],
+      ropes: [
+        { id: "rope-mid", x: 1, z: 2, minimumY: 0, maximumY: 6, radius: 0.75 },
+      ],
+    });
+    expect(result.ropes).toEqual([
+      { id: "rope-mid", x: 1, z: 2, minimumY: 0, maximumY: 6, radius: 0.75 },
+    ]);
+  });
+
   it("validates spawns and irregular polygon bomb sites", () => {
     const result = parseMapAuthoring({
       schemaVersion: 2,

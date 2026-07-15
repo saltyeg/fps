@@ -19,7 +19,7 @@ export type InputCommand = Readonly<{
   verticalMove?: number;
   noclipToggle?: boolean;
   buy?: Readonly<{ weaponId: string }>;
-  equip?: WeaponSlot;
+  equip?: EquipmentSlot;
 }>;
 
 export type HitRegion = "head" | "body" | "legs";
@@ -33,7 +33,8 @@ export type DamageBand = Readonly<{
 
 export type SprayOffset = Readonly<{ yawDegrees: number; pitchDegrees: number }>;
 
-export type WeaponSlot = "primary" | "secondary";
+export type WeaponSlot = "primary" | "secondary" | "knife";
+export type EquipmentSlot = WeaponSlot | "spike";
 
 export type WeaponDefinition = Readonly<{
   id: string;
@@ -66,6 +67,7 @@ export type PlayerWeaponState = Readonly<{
 export type PlayerLoadout = Readonly<{
   primary?: PlayerWeaponState;
   secondary: PlayerWeaponState;
+  knife: PlayerWeaponState;
   activeSlot: WeaponSlot;
 }>;
 
@@ -88,6 +90,25 @@ export type SimulationWorld = Readonly<{
   bounds: AxisAlignedBox;
   obstacles: readonly AxisAlignedBox[];
   heightfield?: CollisionHeightfield;
+  bombSites: readonly BombSiteDefinition[];
+  ropes: readonly RopeDefinition[];
+}>;
+
+export type BombSiteDefinition = Readonly<{
+  id: string;
+  label: string;
+  vertices: readonly (readonly [number, number])[];
+  minimumY: number;
+  maximumY: number;
+}>;
+
+export type RopeDefinition = Readonly<{
+  id: string;
+  x: number;
+  z: number;
+  minimumY: number;
+  maximumY: number;
+  radius: number;
 }>;
 
 export type PlayerState = Readonly<{
@@ -111,10 +132,25 @@ export type PlayerState = Readonly<{
   credits: number;
   kills: number;
   deaths: number;
+  hasSpike: boolean;
+  objectiveEquipped: boolean;
+  ropeId?: string;
   loadout: PlayerLoadout;
 }>;
 
 export type RoundPhase = "warmup" | "buy" | "live" | "roundEnd" | "matchEnd";
+
+export type SpikeState = Readonly<{
+  status: "carried" | "planting" | "dropped" | "planted" | "defusing" | "defused" | "detonated";
+  carrierId?: string;
+  position?: Vec3;
+  siteId?: string;
+  planterId?: string;
+  defuserId?: string;
+  progressTicks: number;
+  defuseCheckpointTicks: number;
+  detonateAtTick?: number;
+}>;
 
 export type RoundState = Readonly<{
   enabled: boolean;
@@ -125,6 +161,7 @@ export type RoundState = Readonly<{
   defenderScore: number;
   attackerLossStreak: number;
   defenderLossStreak: number;
+  spike: SpikeState;
   roundWinner?: PlayerState["team"];
   matchWinner?: PlayerState["team"];
 }>;
@@ -175,7 +212,14 @@ export type RoundEvent = Readonly<{
   winner?: PlayerState["team"];
 }>;
 
-export type SimulationEvent = CombatEvent | EconomyEvent | RoundEvent;
+export type ObjectiveEvent =
+  | Readonly<{ type: "spikePickedUp"; tick: number; playerId: string }>
+  | Readonly<{ type: "spikeDropped"; tick: number; playerId: string; position: Vec3 }>
+  | Readonly<{ type: "spikePlanted"; tick: number; playerId: string; siteId: string; position: Vec3 }>
+  | Readonly<{ type: "spikeDefused"; tick: number; playerId: string }>
+  | Readonly<{ type: "spikeDetonated"; tick: number; position: Vec3 }>;
+
+export type SimulationEvent = CombatEvent | EconomyEvent | RoundEvent | ObjectiveEvent;
 
 export type SimulationState = Readonly<{
   tick: number;

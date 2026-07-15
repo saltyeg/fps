@@ -151,6 +151,7 @@ export const buildMap = async (options: BuildMapOptions): Promise<BuildResult> =
     },
     spawnPoints: authoring.spawnPoints,
     bombSites: authoring.bombSites,
+    ropes: authoring.ropes,
     artifacts: {
       visual: "visual.glb",
       collision: "collision.glb",

@@ -1,5 +1,24 @@
 [
   {
+    "id": "knife",
+    "displayName": "Tactical Knife",
+    "slot": "knife",
+    "cost": 0,
+    "fireRateRoundsPerSecond": 1.5,
+    "magazineSize": 1,
+    "reserveAmmo": 0,
+    "firstShotSpreadDegrees": 0,
+    "moveInaccuracyDegrees": 0,
+    "airInaccuracyDegrees": 0,
+    "crouchSpreadMultiplier": 1,
+    "automatic": false,
+    "pellets": 1,
+    "damage": [
+      { "maximumDistanceMeters": 2.5, "head": 50, "body": 50, "legs": 50 }
+    ],
+    "sprayPattern": [{ "yawDegrees": 0, "pitchDegrees": 0 }]
+  },
+  {
     "id": "vandal",
     "displayName": "Vandal",
     "slot": "primary",

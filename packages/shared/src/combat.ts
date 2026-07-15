@@ -45,6 +45,7 @@ export const computeShotDirection = (
   randomSeed = DEFAULT_SIMULATION_SEED,
   maximumRunSpeed = DEFAULT_MOVEMENT_CONFIG.runSpeedMetersPerSecond,
   movementAccuracyDeadzoneRatio = DEFAULT_COMBAT_CONFIG.movementAccuracyDeadzoneRatio,
+  ropeWalkingSpreadRatio = DEFAULT_COMBAT_CONFIG.ropeWalkingSpreadRatio,
 ): Vec3 => {
   const weaponState = activeWeapon(player);
   const pattern = weapon.sprayPattern[
@@ -63,7 +64,10 @@ export const computeShotDirection = (
   const baseSpread =
     weapon.firstShotSpreadDegrees *
     (player.crouchAlpha > 0.5 ? weapon.crouchSpreadMultiplier : 1);
-  const spread = baseSpread + movementSpread + airSpread;
+  const ropeSpread = player.ropeId
+    ? weapon.moveInaccuracyDegrees * ropeWalkingSpreadRatio
+    : 0;
+  const spread = Math.max(baseSpread + movementSpread + airSpread, ropeSpread);
   const seed =
     randomSeed ^ hashString(player.id) ^ tick ^ Math.imul(weaponState.sprayIndex + 1, 0x9e3779b1);
   const angle = pseudoRandom(seed) * Math.PI * 2;
@@ -243,10 +247,11 @@ const respawnPlayers = (state: SimulationState): Record<string, PlayerState> =>
       if (player.respawnTicksRemaining > 1) {
         return [id, { ...player, respawnTicksRemaining: player.respawnTicksRemaining - 1 }];
       }
+      const { ropeId: _ropeId, ...detachedPlayer } = player;
       return [
         id,
         {
-          ...player,
+          ...detachedPlayer,
           position: player.spawnPosition,
           velocity: { x: 0, y: 0, z: 0 },
           health: player.maximumHealth,
@@ -267,6 +272,7 @@ export const stepCombat = (
   for (const shooterId of Object.keys(players).sort()) {
     let shooter = players[shooterId]!;
     if (!shooter.alive) continue;
+    if (shooter.objectiveEquipped) continue;
     if (
       state.round.enabled &&
       state.round.phase !== "live" &&
@@ -300,7 +306,10 @@ export const stepCombat = (
     shooter = withActiveWeapon(shooter, weaponState);
     players[shooterId] = shooter;
     if (!definition.automatic && wasTriggerHeld) continue;
-    if (state.tick < weaponState.nextFireTick || weaponState.magazineAmmo <= 0) continue;
+    if (
+      state.tick < weaponState.nextFireTick ||
+      (definition.slot !== "knife" && weaponState.magazineAmmo <= 0)
+    ) continue;
 
     const eyeHeight =
       state.movementConfig.standingEyeHeightMeters +
@@ -319,11 +328,15 @@ export const stepCombat = (
       state.randomSeed,
       state.movementConfig.runSpeedMetersPerSecond,
       state.combatConfig.movementAccuracyDeadzoneRatio,
+      state.combatConfig.ropeWalkingSpreadRatio,
     );
+    const maximumDistance = definition.slot === "knife"
+      ? definition.damage.at(-1)!.maximumDistanceMeters
+      : state.combatConfig.maximumHitscanDistanceMeters;
     let worldDistance = state.world.obstacles.reduce((nearest, obstacle) => {
       const distance = rayBoxDistance(origin, direction, obstacle);
       return distance === undefined ? nearest : Math.min(nearest, distance);
-    }, state.combatConfig.maximumHitscanDistanceMeters);
+    }, maximumDistance);
     if (state.world.heightfield) {
       const distance = rayHeightfieldDistance(
         state.world.heightfield,
@@ -349,7 +362,10 @@ export const stepCombat = (
       shooter,
       {
         ...weaponState,
-        magazineAmmo: weaponState.magazineAmmo - 1,
+        magazineAmmo:
+          definition.slot === "knife"
+            ? weaponState.magazineAmmo
+            : weaponState.magazineAmmo - 1,
         nextFireTick:
           Math.max(state.tick, weaponState.nextFireTick) +
           SIMULATION_HZ / definition.fireRateRoundsPerSecond,

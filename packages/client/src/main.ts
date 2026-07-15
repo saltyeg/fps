@@ -1,4 +1,6 @@
 import "./style.css";
+import "@fontsource/roboto/latin-400.css";
+import "@fontsource/roboto/latin-800.css";
 import "@babylonjs/loaders/glTF";
 import {
   Color3,
@@ -83,6 +85,9 @@ const creditsElement = document.querySelector<HTMLElement>("#credits");
 const scoreElement = document.querySelector<HTMLElement>("#score");
 const phaseElement = document.querySelector<HTMLElement>("#round-phase");
 const timerElement = document.querySelector<HTMLElement>("#round-timer");
+const objectiveStatus = document.querySelector<HTMLElement>("#objective-status");
+const objectiveStatusLabel = objectiveStatus?.querySelector<HTMLElement>("strong");
+const objectiveStatusProgress = objectiveStatus?.querySelector<HTMLElement>("i");
 const buyMenu = document.querySelector<HTMLElement>("#buy-menu");
 const buyGrid = buyMenu?.querySelector<HTMLElement>(".buy-grid");
 const buyStatus = buyMenu?.querySelector<HTMLElement>("#buy-status");
@@ -245,6 +250,7 @@ if (requestedMap && /^[a-z0-9][a-z0-9-]*$/.test(requestedMap)) {
       y: values[1],
       z: values[2],
     });
+    const parsedAuthoring = parseMapAuthoring(metadata);
     runtimeWorld = {
       floorHeight: metadata.geometry.bounds.min[1],
       bounds: {
@@ -253,9 +259,11 @@ if (requestedMap && /^[a-z0-9][a-z0-9-]*$/.test(requestedMap)) {
       },
       obstacles: [],
       heightfield,
+      bombSites: parsedAuthoring.bombSites,
+      ropes: parsedAuthoring.ropes,
     };
     runtimeSpawns = metadata.spawnPoints;
-    runtimeAuthoring = parseMapAuthoring(metadata);
+    runtimeAuthoring = parsedAuthoring;
     for (const mesh of arenaMeshes) mesh.setEnabled(false);
     if (metadata.artifacts?.lightmap) {
       const lightmap = new Texture(`/${requestedMap}/${metadata.artifacts.lightmap}`, scene);
@@ -313,14 +321,23 @@ const viewmodelRoot = new TransformNode("weapon-viewmodel", scene);
 viewmodelRoot.parent = camera;
 viewmodelRoot.position.set(0.28, -0.25, -0.58);
 viewmodelRoot.rotation.set(0.035, -0.075, 0.015);
+const gunViewmodelRoot = new TransformNode("gun-viewmodel", scene);
+gunViewmodelRoot.parent = viewmodelRoot;
+const knifeViewmodelRoot = new TransformNode("knife-viewmodel", scene);
+knifeViewmodelRoot.parent = viewmodelRoot;
+knifeViewmodelRoot.rotation.set(-0.32, 0.08, -0.6);
+const spikeViewmodelRoot = new TransformNode("spike-viewmodel", scene);
+spikeViewmodelRoot.parent = viewmodelRoot;
+spikeViewmodelRoot.rotation.set(-0.2, 0.15, -0.1);
 const viewmodelPart = (
   name: string,
   size: Readonly<{ width: number; height: number; depth: number }>,
   position: Readonly<{ x: number; y: number; z: number }>,
   accent = false,
+  parent = gunViewmodelRoot,
 ) => {
   const mesh = MeshBuilder.CreateBox(name, size, scene);
-  mesh.parent = viewmodelRoot;
+  mesh.parent = parent;
   mesh.position.set(position.x, position.y, position.z);
   mesh.material = accent ? viewmodelAccentMaterial : viewmodelMaterial;
   mesh.renderingGroupId = 1;
@@ -333,6 +350,35 @@ viewmodelPart("viewmodel-barrel", { width: 0.035, height: 0.035, depth: 0.3 }, {
 const viewmodelStock = viewmodelPart("viewmodel-stock", { width: 0.09, height: 0.09, depth: 0.19 }, { x: 0, y: -0.005, z: 0.29 }, true);
 viewmodelPart("viewmodel-grip", { width: 0.07, height: 0.2, depth: 0.09 }, { x: 0, y: -0.13, z: 0.08 }, true);
 viewmodelPart("viewmodel-sight", { width: 0.035, height: 0.035, depth: 0.06 }, { x: 0, y: 0.07, z: -0.04 }, true);
+const knifeBlade = viewmodelPart(
+  "viewmodel-knife-blade",
+  { width: 0.055, height: 0.018, depth: 0.52 },
+  { x: 0, y: 0, z: -0.22 },
+  false,
+  knifeViewmodelRoot,
+);
+knifeBlade.scaling.z = 1.15;
+viewmodelPart(
+  "viewmodel-knife-grip",
+  { width: 0.075, height: 0.06, depth: 0.2 },
+  { x: 0, y: -0.01, z: 0.14 },
+  true,
+  knifeViewmodelRoot,
+);
+viewmodelPart(
+  "viewmodel-spike-core",
+  { width: 0.25, height: 0.28, depth: 0.36 },
+  { x: 0, y: 0, z: 0 },
+  true,
+  spikeViewmodelRoot,
+);
+viewmodelPart(
+  "viewmodel-spike-panel",
+  { width: 0.19, height: 0.18, depth: 0.018 },
+  { x: 0, y: 0.01, z: -0.19 },
+  false,
+  spikeViewmodelRoot,
+);
 const muzzleFlashMaterial = new StandardMaterial("muzzle-flash-material", scene);
 muzzleFlashMaterial.diffuseColor = new Color3(1, 0.54, 0.12);
 muzzleFlashMaterial.emissiveColor = new Color3(1, 0.3, 0.035);
@@ -344,6 +390,18 @@ muzzleFlash.renderingGroupId = 1;
 muzzleFlash.alwaysSelectAsActiveMesh = true;
 muzzleFlash.isPickable = false;
 muzzleFlash.setEnabled(false);
+
+const worldSpikeMaterial = new StandardMaterial("world-spike-material", scene);
+worldSpikeMaterial.diffuseColor = new Color3(0.11, 0.15, 0.16);
+worldSpikeMaterial.emissiveColor = new Color3(0.05, 0.7, 0.48);
+const worldSpike = MeshBuilder.CreateBox(
+  "world-spike",
+  { width: 0.28, height: 0.42, depth: 0.28 },
+  scene,
+);
+worldSpike.material = worldSpikeMaterial;
+worldSpike.isPickable = false;
+worldSpike.setEnabled(false);
 
 const capsule = MeshBuilder.CreateCapsule(
   "player-kinematic-capsule",
@@ -481,7 +539,7 @@ if (editorMode) {
   if (instructions) {
     instructions.querySelector("strong")!.textContent = "Map authoring mode";
     instructions.querySelector("span")!.textContent =
-      "Click world to move · Esc releases mouse · 1/2 capture spawns · 3 adds a site corner · Enter finishes · Ctrl/Cmd+K saves";
+      "Click world to move · Esc releases mouse · 1/2 capture spawns · 3 adds a site corner · 4 captures a rope bottom · Enter finishes site · Ctrl/Cmd+K saves";
   }
   if (mapEditorRoot && runtimeWorld) {
     new MapEditor({
@@ -621,7 +679,7 @@ session?.onState((state) => {
 });
 session?.onEvents((events) => {
   for (const event of events) {
-    if (event.type === "shot" && event.shooterId !== localPlayerId) {
+    if (event.type === "shot" && event.weaponId !== "knife" && event.shooterId !== localPlayerId) {
       showShot(event.origin, event.end);
     }
     presentCombatEvent(event);
@@ -660,7 +718,7 @@ engine.runRenderLoop(() => {
       ? predictClientStep(simulation, localPlayerId, command)
       : stepSimulation(simulation, [command]);
     for (const event of simulation.events) {
-      if (event.type === "shot") showShot(event.origin, event.end);
+      if (event.type === "shot" && event.weaponId !== "knife") showShot(event.origin, event.end);
       presentLocalShot(event);
       presentCombatEvent(event);
       presentBuyResult(event);
@@ -704,8 +762,16 @@ engine.runRenderLoop(() => {
     if (healthElement) healthElement.textContent = `${player.health} HP`;
     if (ammoElement) {
       const weapon = activeWeapon(player);
-      const slotKey = player.loadout.activeSlot === "primary" ? "1" : "2";
-      ammoElement.textContent = `${slotKey} · ${weapon.weaponId.toUpperCase()} · ${weapon.magazineAmmo} / ${weapon.reserveAmmo}`;
+      const slotKey = player.loadout.activeSlot === "primary"
+        ? "1"
+        : player.loadout.activeSlot === "secondary"
+          ? "2"
+          : "3";
+      ammoElement.textContent = player.objectiveEquipped
+        ? "4 · SPIKE · HOLD E TO PLANT"
+        : weapon.weaponId === "knife"
+          ? "3 · KNIFE"
+          : `${slotKey} · ${weapon.weaponId.toUpperCase()} · ${weapon.magazineAmmo} / ${weapon.reserveAmmo}`;
     }
     if (creditsElement) creditsElement.textContent = `¤ ${player.credits.toLocaleString()}`;
     viewmodelRoot.setEnabled(player.alive);
@@ -723,9 +789,17 @@ engine.runRenderLoop(() => {
       0.015 + viewmodelState.lateral * 0.025,
     );
     viewmodelStock.setEnabled(profile.hasStock);
+    gunViewmodelRoot.setEnabled(!player.objectiveEquipped && weapon.weaponId !== "knife");
+    knifeViewmodelRoot.setEnabled(!player.objectiveEquipped && weapon.weaponId === "knife");
+    spikeViewmodelRoot.setEnabled(player.objectiveEquipped);
     muzzleFlash.position.set(0, 0.018, profile.muzzleZ);
     muzzleFlash.scaling.setAll(0.65 + viewmodelState.flash * 0.7);
-    muzzleFlash.setEnabled(player.alive && viewmodelState.flash > 0.08);
+    muzzleFlash.setEnabled(
+      player.alive &&
+      !player.objectiveEquipped &&
+      weapon.weaponId !== "knife" &&
+      viewmodelState.flash > 0.08,
+    );
     crosshair?.classList.toggle("recoil", viewmodelState.kick > 0.12);
     const death = deathPresentation(player, simulation.round.enabled);
     deathOverlay?.classList.toggle("hidden", death.hidden);
@@ -735,10 +809,44 @@ engine.runRenderLoop(() => {
   const round = simulation.round;
   if (scoreElement) scoreElement.textContent = `${round.attackerScore} — ${round.defenderScore}`;
   if (phaseElement) phaseElement.textContent = `${round.phase.toUpperCase()} · R${round.roundNumber}`;
-  const remainingTicks = Math.max(0, round.phaseEndsAtTick - simulation.tick);
+  const remainingTicks = Math.max(
+    0,
+    ((round.spike.status === "planted" || round.spike.status === "defusing")
+      ? round.spike.detonateAtTick ?? round.phaseEndsAtTick
+      : round.phaseEndsAtTick) - simulation.tick,
+  );
   const remainingSeconds = Math.ceil(remainingTicks / SIMULATION_HZ);
   if (timerElement) {
     timerElement.textContent = `${Math.floor(remainingSeconds / 60)}:${String(remainingSeconds % 60).padStart(2, "0")}`;
+  }
+  const spike = round.spike;
+  const objectiveActive = ["planting", "planted", "defusing"].includes(spike.status);
+  objectiveStatus?.classList.toggle("hidden", !objectiveActive);
+  objectiveStatus?.classList.toggle("defusing", spike.status === "defusing");
+  if (objectiveStatusLabel) {
+    objectiveStatusLabel.textContent = spike.status === "planting"
+      ? "PLANTING SPIKE"
+      : spike.status === "defusing"
+        ? "DEFUSING SPIKE"
+        : "SPIKE PLANTED";
+  }
+  if (objectiveStatusProgress) {
+    const progress = spike.status === "planting"
+      ? spike.progressTicks / simulation.roundConfig.spikePlantTicks
+      : spike.status === "defusing"
+        ? spike.progressTicks / simulation.roundConfig.spikeDefuseTicks
+        : 1;
+    objectiveStatusProgress.style.width = `${Math.max(0, Math.min(1, progress)) * 100}%`;
+  }
+  const worldSpikeVisible = (spike.status === "dropped" || spike.status === "planted" || spike.status === "defusing") && spike.position !== undefined;
+  worldSpike.setEnabled(worldSpikeVisible);
+  if (worldSpikeVisible && spike.position) {
+    worldSpike.position.set(spike.position.x, spike.position.y + 0.21, spike.position.z);
+    worldSpike.rotation.y += frameDelta * (spike.status === "dropped" ? 1.2 : 0.12);
+    const pulse = spike.status === "planted" || spike.status === "defusing"
+      ? 0.7 + Math.sin(now * 8) * 0.18
+      : 0.35;
+    worldSpikeMaterial.emissiveColor.set(0.08, pulse, 0.38);
   }
   const canBuy = round.enabled && round.phase === "buy";
   const buyPresentation = getBuyMenuPresentation({

@@ -27,10 +27,12 @@ export const createDefaultLoadout = (
   primaryWeaponId?: string,
 ): PlayerLoadout => {
   const secondary = createWeaponState(weaponDefinition("classic"), tick);
-  if (!primaryWeaponId) return { secondary, activeSlot: "secondary" };
+  const knife = createWeaponState(weaponDefinition("knife"), tick);
+  if (!primaryWeaponId) return { secondary, knife, activeSlot: "secondary" };
   return {
     primary: createWeaponState(weaponDefinition(primaryWeaponId), tick),
     secondary,
+    knife,
     activeSlot: "primary",
   };
 };
@@ -39,7 +41,7 @@ export const weaponInSlot = (
   loadout: PlayerLoadout,
   slot: WeaponSlot,
 ): PlayerWeaponState | undefined =>
-  slot === "primary" ? loadout.primary : loadout.secondary;
+  slot === "primary" ? loadout.primary : slot === "secondary" ? loadout.secondary : loadout.knife;
 
 export const activeWeapon = (player: PlayerState): PlayerWeaponState =>
   weaponInSlot(player.loadout, player.loadout.activeSlot) ?? player.loadout.secondary;
@@ -79,7 +81,17 @@ export const stepEquipment = (
   for (const command of inputs) {
     if (command.tick !== state.tick || !command.equip) continue;
     const player = players[command.playerId];
-    if (player) players[player.id] = equipWeaponSlot(player, command.equip);
+    if (!player) continue;
+    if (command.equip === "spike") {
+      if (player.team === "attackers" && player.hasSpike) {
+        players[player.id] = { ...player, objectiveEquipped: true };
+      }
+      continue;
+    }
+    players[player.id] = {
+      ...equipWeaponSlot(player, command.equip),
+      objectiveEquipped: false,
+    };
   }
   return players;
 };

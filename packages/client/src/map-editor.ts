@@ -11,6 +11,7 @@ import {
   parseMapAuthoring,
   type MapAuthoring,
   type MapBombSite,
+  type MapRope,
   type MapSpawnPoint,
   type PlayerState,
   type Vec3,
@@ -34,6 +35,14 @@ type MutableBombSite = {
   minimumY: number;
   maximumY: number;
 };
+type MutableRope = {
+  id: string;
+  x: number;
+  z: number;
+  minimumY: number;
+  maximumY: number;
+  radius: number;
+};
 
 const cloneSpawn = (spawn: MapSpawnPoint): MutableSpawn => ({
   ...spawn,
@@ -43,6 +52,7 @@ const cloneSite = (site: MapBombSite): MutableBombSite => ({
   ...site,
   vertices: site.vertices.map((vertex) => [...vertex]),
 });
+const cloneRope = (rope: MapRope): MutableRope => ({ ...rope });
 const rounded = (value: number): number => Math.round(value * 1000) / 1000;
 const degrees = (radians: number): number => rounded((radians * 180) / Math.PI);
 const radians = (degreesValue: number): number => (degreesValue * Math.PI) / 180;
@@ -69,11 +79,13 @@ export class MapEditor {
   readonly #onGizmoInteraction: (active: boolean) => void;
   readonly #spawns: MutableSpawn[];
   readonly #bombSites: MutableBombSite[];
+  readonly #ropes: MutableRope[];
   readonly #markers: TransformNode[] = [];
   readonly #attackerMaterial: StandardMaterial;
   readonly #defenderMaterial: StandardMaterial;
   readonly #siteMaterial: StandardMaterial;
   readonly #draftMaterial: StandardMaterial;
+  readonly #ropeMaterial: StandardMaterial;
   #draftSite: MutableBombSite | undefined;
   #selectedSiteId: string | undefined;
   #nextId = 1;
@@ -94,7 +106,8 @@ export class MapEditor {
     this.#onGizmoInteraction = options.onGizmoInteraction ?? (() => undefined);
     this.#spawns = options.initial.spawnPoints.map(cloneSpawn);
     this.#bombSites = options.initial.bombSites.map(cloneSite);
-    this.#nextId = 1 + this.#spawns.length + this.#bombSites.length;
+    this.#ropes = options.initial.ropes.map(cloneRope);
+    this.#nextId = 1 + this.#spawns.length + this.#bombSites.length + this.#ropes.length;
     this.#attackerMaterial = material(
       options.scene,
       "editor-attacker",
@@ -117,6 +130,12 @@ export class MapEditor {
       new Color3(1, 0.42, 0.15),
       0.85,
     );
+    this.#ropeMaterial = material(
+      options.scene,
+      "editor-rope",
+      new Color3(0.48, 1, 0.72),
+      0.82,
+    );
     this.#render();
     window.addEventListener("keydown", (event) => this.#shortcut(event));
   }
@@ -131,6 +150,7 @@ export class MapEditor {
     const ids = new Set([
       ...this.#spawns.map((item) => item.id),
       ...this.#bombSites.map((item) => item.id),
+      ...this.#ropes.map((item) => item.id),
       ...(this.#draftSite ? [this.#draftSite.id] : []),
     ]);
     let candidate: string;
@@ -150,6 +170,21 @@ export class MapEditor {
       yaw: rounded(pose.yaw),
     });
     this.#changed(`CAPTURED ${team.toUpperCase()} SPAWN ${teamCount}`);
+  }
+
+  #captureRope(): void {
+    const pose = this.#pose();
+    if (!pose) return;
+    const minimumY = rounded(pose.position.y);
+    this.#ropes.push({
+      id: this.#id("rope"),
+      x: rounded(pose.position.x),
+      z: rounded(pose.position.z),
+      minimumY,
+      maximumY: rounded(minimumY + 4),
+      radius: 0.75,
+    });
+    this.#changed("CAPTURED ROPE BOTTOM · MOVE TO THE TOP AND PRESS SET TOP HERE");
   }
 
   #captureSiteCorner(): void {
@@ -195,6 +230,7 @@ export class MapEditor {
         mapName: this.#mapName,
         spawnPoints: this.#spawns,
         bombSites: [...this.#bombSites, draft],
+        ropes: this.#ropes,
       });
     } catch (error) {
       this.#setStatus(
@@ -406,6 +442,56 @@ export class MapEditor {
     return row;
   }
 
+  #ropeRow(rope: MutableRope, index: number): HTMLElement {
+    const row = document.createElement("article");
+    row.className = "editor-item rope";
+    const heading = document.createElement("header");
+    heading.textContent = `ROPE · ${rope.id}`;
+    row.append(heading);
+    const horizontal = document.createElement("div");
+    horizontal.className = "editor-height-range";
+    horizontal.append(
+      "POSITION X / Z",
+      this.#numberInput(rope.x, (next) => (rope.x = next)),
+      this.#numberInput(rope.z, (next) => (rope.z = next)),
+    );
+    row.append(horizontal);
+    const height = document.createElement("div");
+    height.className = "editor-height-range";
+    height.append(
+      "HEIGHT MIN / MAX / RADIUS",
+      this.#numberInput(rope.minimumY, (next) => (rope.minimumY = next)),
+      this.#numberInput(rope.maximumY, (next) => (rope.maximumY = next)),
+      this.#numberInput(rope.radius, (next) => (rope.radius = next)),
+    );
+    row.append(height);
+    const actions = document.createElement("div");
+    actions.className = "editor-actions wrap";
+    actions.append(
+      this.#button("Set bottom here", () => {
+        const pose = this.#pose();
+        if (!pose) return;
+        rope.x = rounded(pose.position.x);
+        rope.z = rounded(pose.position.z);
+        rope.minimumY = rounded(pose.position.y);
+        if (rope.maximumY <= rope.minimumY) rope.maximumY = rounded(rope.minimumY + 4);
+        this.#changed(`UPDATED ${rope.id} BOTTOM`);
+      }),
+      this.#button("Set top here", () => {
+        const pose = this.#pose();
+        if (!pose) return;
+        rope.maximumY = rounded(Math.max(pose.position.y, rope.minimumY + 0.5));
+        this.#changed(`UPDATED ${rope.id} TOP`);
+      }),
+      this.#button("Delete rope", () => {
+        this.#ropes.splice(index, 1);
+        this.#changed(`DELETED ${rope.id}`);
+      }, true),
+    );
+    row.append(actions);
+    return row;
+  }
+
   #draftRow(site: MutableBombSite): HTMLElement {
     const row = document.createElement("article");
     row.className = "editor-item site draft";
@@ -435,6 +521,7 @@ export class MapEditor {
       mapName: this.#mapName,
       spawnPoints: this.#spawns,
       bombSites: this.#bombSites,
+      ropes: this.#ropes,
     });
   }
 
@@ -580,6 +667,32 @@ export class MapEditor {
     this.#markers.push(root);
   }
 
+  #ropeMarker(rope: MutableRope): void {
+    const root = new TransformNode(`editor-${rope.id}`, this.#scene);
+    const height = Math.max(0.05, rope.maximumY - rope.minimumY);
+    const shaft = MeshBuilder.CreateCylinder(
+      `editor-${rope.id}-shaft`,
+      { diameter: 0.08, height, tessellation: 10 },
+      this.#scene,
+    );
+    shaft.parent = root;
+    shaft.position.set(rope.x, rope.minimumY + height / 2, rope.z);
+    shaft.material = this.#ropeMaterial;
+    shaft.isPickable = false;
+    for (const [label, y] of [["bottom", rope.minimumY], ["top", rope.maximumY]] as const) {
+      const handle = MeshBuilder.CreateSphere(
+        `editor-${rope.id}-${label}`,
+        { diameter: Math.max(0.22, rope.radius * 0.35), segments: 8 },
+        this.#scene,
+      );
+      handle.parent = root;
+      handle.position.set(rope.x, y, rope.z);
+      handle.material = this.#ropeMaterial;
+      handle.isPickable = false;
+    }
+    this.#markers.push(root);
+  }
+
   #renderMarkers(): void {
     for (const marker of this.#markers) marker.dispose(false, false);
     this.#markers.length = 0;
@@ -592,6 +705,7 @@ export class MapEditor {
       );
     }
     for (const site of this.#bombSites) this.#siteMarker(site);
+    for (const rope of this.#ropes) this.#ropeMarker(rope);
     if (this.#draftSite) this.#siteMarker(this.#draftSite, true);
   }
 
@@ -600,6 +714,7 @@ export class MapEditor {
     if (event.code === "Digit1") this.#captureSpawn("attackers");
     else if (event.code === "Digit2") this.#captureSpawn("defenders");
     else if (event.code === "Digit3") this.#captureSiteCorner();
+    else if (event.code === "Digit4") this.#captureRope();
     else if (event.code === "Enter" && this.#draftSite) this.#finishDraftSite();
     else if (event.code === "KeyK" && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
@@ -620,7 +735,7 @@ export class MapEditor {
 
     const hint = document.createElement("p");
     hint.className = "editor-hint";
-    hint.textContent = "Spawns capture feet + facing. Bomb sites are polygon outlines: walk the plantable boundary, add a corner at each turn, then finish and fine-tune the corner handles.";
+    hint.textContent = "Spawns capture feet + facing. Bomb sites use polygon outlines. For a rope, stand at its bottom to capture it, then move to its top and use Set top here.";
     this.#root.append(hint);
 
     const palette = document.createElement("div");
@@ -632,6 +747,7 @@ export class MapEditor {
         this.#draftSite ? "3 · Add site corner" : "3 · Start site outline",
         () => this.#captureSiteCorner(),
       ),
+      this.#button("4 · + rope bottom", () => this.#captureRope()),
     );
     if (this.#draftSite) {
       palette.append(
@@ -646,6 +762,7 @@ export class MapEditor {
     if (this.#draftSite) list.append(this.#draftRow(this.#draftSite));
     for (const [index, spawn] of this.#spawns.entries()) list.append(this.#spawnRow(spawn, index));
     for (const [index, site] of this.#bombSites.entries()) list.append(this.#siteRow(site, index));
+    for (const [index, rope] of this.#ropes.entries()) list.append(this.#ropeRow(rope, index));
     if (list.childElementCount === 0) {
       const empty = document.createElement("p");
       empty.className = "editor-empty";

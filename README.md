@@ -2,9 +2,10 @@
 
 Babylon.js + Havok browser FPS prototype with a pure TypeScript shared simulation,
 authoritative Node/WebSocket server, client prediction/reconciliation, deterministic
-weapons, economy, and elimination rounds.
+weapons, economy, and spike plant/defuse rounds.
 
-The M5 prototype includes primary/secondary loadouts, authoritative purchases,
+The M5 prototype includes primary/secondary/knife/spike equipment slots,
+authoritative purchases,
 round announcements, a camera-space weapon viewmodel with recoil/muzzle feedback,
 lightmapped Split geometry, a procedural daylight skybox with near-overhead sun,
 and a built-in map authoring mode. The current material treatment is a
@@ -21,16 +22,17 @@ pnpm dev
 
 - Networked Split map: <http://localhost:5173/>
 - Offline Split movement/gunplay lab: <http://localhost:5173/?offline=1>
-- Split spawn/site editor: <http://localhost:5173/?edit=1>
+- Split spawn/site/rope editor: <http://localhost:5173/?edit=1>
 - Join a LAN host: `http://HOST_IP:5173/?server=ws://HOST_IP:8080`
 
 Click the canvas for pointer lock. Use WASD, Space, Ctrl, Shift, mouse/fire,
-1 for the primary slot, 2 for the secondary slot, and B for the buy menu. For
+1 for primary, 2 for secondary, 3 for knife, 4 for the attacker spike, and B for
+the buy menu. Hold E to plant or defuse the spike and to use an authored rope. For
 map and combat testing, N toggles authoritative noclip; use WASD to fly, Space
 to rise, Ctrl to descend, and Shift for precision movement. Noclip suppresses
 the normal airborne accuracy penalty so elevated combat tests remain repeatable.
 
-## Place spawns and polygonal bomb sites
+## Place spawns, polygonal bomb sites, and ropes
 
 Open <http://localhost:5173/?edit=1>, walk to the desired location, and use the
 right-side authoring panel. Attacker/defender spawn arrows capture both the
@@ -40,6 +42,11 @@ bomb site, walk its plantable boundary and press **3** at every turn, then press
 **Enter** or **Finish site** after at least three corners. The editor supports
 concave and irregular outlines, exact X/Z and height-range fields, and draggable
 corner dots. Field edits update live without stealing keyboard focus.
+To author a rope, stand at its bottom and press **4** (or **+ rope bottom**),
+toggle noclip with **N**, fly to its top, and click **Set top here** on the rope
+card. Adjust its radius if needed. Rope volumes are semantic metadata rather than
+something the print STL can identify reliably, so the current Split map requires
+these placements before its ascenders become climbable.
 Press **Save map** (or Ctrl/Cmd+K) to update both:
 
 - `maps/split/authoring.json` — durable hand-authored source data.
@@ -75,8 +82,9 @@ bound to `127.0.0.1:8081`, so LAN clients cannot invoke it.
 
 ## Packages
 
-- `packages/shared`: deterministic 64 Hz movement, combat, weapons, economy,
-  and round state. It has no Babylon or DOM imports; weapon definitions live in
+- `packages/shared`: deterministic 64 Hz movement, rope traversal, combat,
+  weapons, economy, spike objective, and round state. It has no Babylon or DOM
+  imports; weapon definitions live in
   `data/weapons.json` and movement/combat/economy/round tuning in `data/rules.json`.
 - `packages/net`: validated wire schemas and transport interface.
 - `packages/client`: Babylon/Havok rendering, input, prediction, interpolation,
@@ -116,7 +124,9 @@ pnpm smoke:lan # with pnpm dev running in another terminal
 
 The LAN smoke uses two actual WebSocket clients and exercises authoritative
 movement, a Sheriff purchase, server-confirmed elimination, score advancement,
-the following buy phase, delta snapshots, and disconnect propagation.
+the following buy phase, delta snapshots, and disconnect propagation. Unit and
+room integration tests additionally cover authoritative planting, interrupted
+and completed defuses, detonation, equipment ownership, and rope traversal.
 
 Physics provenance and tuning values are in
 [`docs/physics-tuning.md`](docs/physics-tuning.md).

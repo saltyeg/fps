@@ -32,7 +32,7 @@ export const inputCommandSchema = z.object({
   verticalMove: z.number().min(-1).max(1).optional(),
   noclipToggle: z.boolean().optional(),
   buy: z.object({ weaponId: z.string().min(1) }).optional(),
-  equip: z.enum(["primary", "secondary"]).optional(),
+  equip: z.enum(["primary", "secondary", "knife", "spike"]).optional(),
 });
 
 export const clientMessageSchema = z.discriminatedUnion("type", [

@@ -49,6 +49,7 @@ const mapEditorPlugin = (): Plugin => ({
           schemaVersion: authoring.schemaVersion,
           spawnPoints: authoring.spawnPoints,
           bombSites: authoring.bombSites,
+          ropes: authoring.ropes,
         };
         const authoringPath = join(directory, "authoring.json");
         const authoringTemporary = `${authoringPath}.tmp`;

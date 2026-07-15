@@ -249,6 +249,7 @@
       "maximumY": -0.308
     }
   ],
+  "ropes": [],
   "artifacts": {
     "visual": "visual.glb",
     "collision": "collision.glb",
