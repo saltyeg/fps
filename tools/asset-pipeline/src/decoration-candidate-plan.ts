@@ -21,6 +21,7 @@ type Vec3 = readonly [number, number, number];
 export type DecorationCandidate = Readonly<{
   wallPatchId: string;
   zoneId: string;
+  wallWidthMeters: number;
   localCenterMeters: Vec2;
   worldCenterMeters: Vec3;
   sizeMeters: readonly [number, number];
@@ -46,9 +47,17 @@ export type PlannedAssetGapIntent = Readonly<{
   clusterId: string;
   sizeMeters: readonly [number, number];
   preferredHeight: PlacementHeight;
+  minimumWallWidthMeters?: number;
   rationale: string;
   candidates: readonly DecorationCandidate[];
   selectedCandidate: DecorationCandidate | null;
+}>;
+
+export type DecorationZoneAccentCoverage = Readonly<{
+  zoneId: string;
+  wallPatchCount: number;
+  selectedPlacementCount: number;
+  maximumPlanarDistanceToPlacementMeters: number | null;
 }>;
 
 export type DecorationCandidatePlan = Readonly<{
@@ -79,6 +88,7 @@ export type DecorationCandidatePlan = Readonly<{
     navPathAssignedWallPatchCount: number;
   }>;
   baselineWallTreatments: readonly BaselineWallTreatment[];
+  accentCoverageByZone: readonly DecorationZoneAccentCoverage[];
   intents: readonly PlannedPlacementIntent[];
   assetGapIntents: readonly PlannedAssetGapIntent[];
   assetGaps: PlacementBriefs["assetGaps"];
@@ -276,6 +286,7 @@ const candidatesForIntent = ({
   return analysis.patches.flatMap((patch): DecorationCandidate[] => {
     if (
       !isTargetPatch(analysis, patch, intent)
+      || patch.widthMeters < (intent.minimumWallWidthMeters ?? 0)
       || (!intent.allowQuietSpawn && patch.quietSpawnZone)
       || (!intent.allowRopeExclusion && patch.ropeExclusionIds.length > 0)
     ) return [];
@@ -305,6 +316,7 @@ const candidatesForIntent = ({
     return [{
       wallPatchId: patch.id,
       zoneId: patch.zoneId,
+      wallWidthMeters: patch.widthMeters,
       localCenterMeters: slot.center,
       worldCenterMeters: center,
       sizeMeters: assetSize,
@@ -332,6 +344,7 @@ const clusterIdForZone = (zoneId: string): string => {
   if (zoneId === "rope-15" || zoneId === "rope-16") return "central-vertical";
   if (zoneId === "rope-17") return "eastern-vertical";
   if (zoneId === "rope-18") return "western-vertical";
+  if (zoneId === "mid-long-wall") return "central-vertical";
   return zoneId;
 };
 
@@ -409,6 +422,31 @@ const reviewedCandidates = (
   return selected ? [selected, ...alternatives] : alternatives;
 };
 
+const accentCoverageByZone = (
+  analysis: DecorationPlacementAnalysis,
+  placements: readonly DecorationCandidate[],
+): DecorationZoneAccentCoverage[] => [...new Set(
+  analysis.patches.map((patch) => patch.zoneId),
+)].sort().map((zoneId) => {
+  const patches = analysis.patches.filter((patch) => patch.zoneId === zoneId);
+  const zonePlacements = placements.filter((placement) => placement.zoneId === zoneId);
+  const maximumDistance = zonePlacements.length === 0
+    ? null
+    : Math.max(...patches.map((patch) => Math.min(...zonePlacements.map((placement) =>
+        Math.hypot(
+          patch.centerMeters[0] - placement.worldCenterMeters[0],
+          patch.centerMeters[2] - placement.worldCenterMeters[2],
+        )))));
+  return {
+    zoneId,
+    wallPatchCount: patches.length,
+    selectedPlacementCount: zonePlacements.length,
+    maximumPlanarDistanceToPlacementMeters: maximumDistance === null
+      ? null
+      : rounded(maximumDistance),
+  };
+});
+
 export const buildDecorationCandidatePlan = async (
   mapDirectory: string,
   options: Readonly<{ authoringContents?: string }> = {},
@@ -483,6 +521,9 @@ export const buildDecorationCandidatePlan = async (
         target: { kind: "zones", zoneIds: [targetZoneId] },
         preferredHeight: gap.preferredHeight,
         sizeMeters: gap.nominalSizeMeters,
+        ...(gap.minimumWallWidthMeters
+          ? { minimumWallWidthMeters: gap.minimumWallWidthMeters }
+          : {}),
         candidateCount: 3,
         allowQuietSpawn: targetZoneId === "defender-spawn",
         allowRopeExclusion: false,
@@ -510,6 +551,9 @@ export const buildDecorationCandidatePlan = async (
         clusterId,
         sizeMeters: gap.nominalSizeMeters,
         preferredHeight: gap.preferredHeight,
+        ...(gap.minimumWallWidthMeters
+          ? { minimumWallWidthMeters: gap.minimumWallWidthMeters }
+          : {}),
         rationale: gap.brief,
         candidates: reviewedCandidates(ranked, selected, 3),
         selectedCandidate: selected,
@@ -517,8 +561,11 @@ export const buildDecorationCandidatePlan = async (
     }));
   const plannedNewAssetCount = briefs.assetGaps.reduce((sum, gap) => sum + gap.count, 0);
   const baselineWallTreatments = planBaselineWallTreatments(analysis, briefs);
-  const attackerAuthoredPlacementCount = [...intents, ...assetGapIntents].filter(
-    (intent) => intent.selectedCandidate?.zoneId === "attacker-spawn",
+  const selectedPlacements = [...intents, ...assetGapIntents].flatMap(
+    (intent) => intent.selectedCandidate ? [intent.selectedCandidate] : [],
+  );
+  const attackerAuthoredPlacementCount = selectedPlacements.filter(
+    (placement) => placement.zoneId === "attacker-spawn",
   ).length;
   return {
     schemaVersion: 1,
@@ -552,6 +599,7 @@ export const buildDecorationCandidatePlan = async (
       ).length,
     },
     baselineWallTreatments,
+    accentCoverageByZone: accentCoverageByZone(analysis, selectedPlacements),
     intents,
     assetGapIntents,
     assetGaps: briefs.assetGaps,

@@ -144,6 +144,38 @@
       "kind": "route"
     },
     {
+      "id": "mid-center-crossing",
+      "centerMeters": [
+        1.954,
+        5.775,
+        -25.277
+      ],
+      "sourceIds": [
+        "mid-center-coverage"
+      ],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": [
+        "central-vertical"
+      ],
+      "kind": "route"
+    },
+    {
+      "id": "mid-long-wall",
+      "centerMeters": [
+        -0.362904,
+        5.775,
+        -35.706939
+      ],
+      "sourceIds": [
+        "mid-long-wall-coverage"
+      ],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": [
+        "central-vertical"
+      ],
+      "kind": "route"
+    },
+    {
       "id": "western-vertical",
       "centerMeters": [
         -41.489,
@@ -435,6 +467,147 @@
             8,
             0,
             5
+          ]
+        ]
+      },
+      {
+        "id": "attacker-spawn-to-mid-center-crossing",
+        "fromZoneId": "attacker-spawn",
+        "toZoneId": "mid-center-crossing",
+        "distanceMeters": 98.391371,
+        "points": [
+          [
+            -19.4284,
+            0,
+            17.452
+          ],
+          [
+            -12.284622,
+            0.025,
+            8.402908
+          ],
+          [
+            -0.084618,
+            0.025,
+            3.80291
+          ],
+          [
+            8.715378,
+            0.025,
+            -0.997093
+          ],
+          [
+            22.915382,
+            0.025,
+            -6.19709
+          ],
+          [
+            23.915382,
+            0.025,
+            -6.597092
+          ],
+          [
+            27.715378,
+            0.025,
+            -20.19709
+          ],
+          [
+            27.715378,
+            -0.575,
+            -25.197094
+          ],
+          [
+            27.515381,
+            -0.775,
+            -26.597095
+          ],
+          [
+            16.115379,
+            -0.775,
+            -28.797092
+          ],
+          [
+            14.115379,
+            -0.175,
+            -28.997093
+          ],
+          [
+            8.715378,
+            2.325,
+            -29.197094
+          ],
+          [
+            2.294737,
+            2.525,
+            -25.617737
+          ]
+        ]
+      },
+      {
+        "id": "attacker-spawn-to-mid-long-wall",
+        "fromZoneId": "attacker-spawn",
+        "toZoneId": "mid-long-wall",
+        "distanceMeters": 101.573198,
+        "points": [
+          [
+            -19.4284,
+            0,
+            17.452
+          ],
+          [
+            -12.284622,
+            0.025,
+            8.402908
+          ],
+          [
+            -0.084618,
+            0.025,
+            3.80291
+          ],
+          [
+            8.715378,
+            0.025,
+            -0.997093
+          ],
+          [
+            22.915382,
+            0.025,
+            -6.19709
+          ],
+          [
+            23.915382,
+            0.025,
+            -6.597092
+          ],
+          [
+            27.715378,
+            0.025,
+            -20.19709
+          ],
+          [
+            27.715378,
+            -0.575,
+            -25.197094
+          ],
+          [
+            27.515381,
+            -0.775,
+            -26.597095
+          ],
+          [
+            7.515381,
+            2.525,
+            -32.397095
+          ],
+          [
+            2.515381,
+            3.325,
+            -38.197094
+          ],
+          [
+            1.115379,
+            3.325,
+            -38.397095
           ]
         ]
       },
@@ -1115,6 +1288,97 @@
         ]
       },
       {
+        "id": "defender-spawn-to-mid-center-crossing",
+        "fromZoneId": "defender-spawn",
+        "toZoneId": "mid-center-crossing",
+        "distanceMeters": 61.400357,
+        "points": [
+          [
+            -19.242001,
+            1.65,
+            -75.414597
+          ],
+          [
+            -13.484623,
+            1.725,
+            -69.197098
+          ],
+          [
+            -12.884621,
+            1.725,
+            -68.797096
+          ],
+          [
+            -3.084618,
+            1.725,
+            -65.597092
+          ],
+          [
+            3.315376,
+            3.325,
+            -54.997093
+          ],
+          [
+            3.315376,
+            3.325,
+            -52.397095
+          ],
+          [
+            2.294737,
+            2.525,
+            -25.617737
+          ]
+        ]
+      },
+      {
+        "id": "defender-spawn-to-mid-long-wall",
+        "fromZoneId": "defender-spawn",
+        "toZoneId": "mid-long-wall",
+        "distanceMeters": 48.782944,
+        "points": [
+          [
+            -19.242001,
+            1.65,
+            -75.414597
+          ],
+          [
+            -13.484623,
+            1.725,
+            -69.197098
+          ],
+          [
+            -12.884621,
+            1.725,
+            -68.797096
+          ],
+          [
+            -3.084618,
+            1.725,
+            -65.597092
+          ],
+          [
+            3.315376,
+            3.325,
+            -54.997093
+          ],
+          [
+            3.315376,
+            3.325,
+            -52.397095
+          ],
+          [
+            2.515381,
+            3.325,
+            -44.797092
+          ],
+          [
+            1.115379,
+            3.325,
+            -38.397095
+          ]
+        ]
+      },
+      {
         "id": "defender-spawn-to-western-vertical",
         "fromZoneId": "defender-spawn",
         "toZoneId": "western-vertical",
@@ -1556,6 +1820,8 @@
         "site-b": 137.548786,
         "attacker-west-branch": 153.971272,
         "attacker-east-branch": 185.376488,
+        "mid-center-crossing": 127.790737,
+        "mid-long-wall": 115.173323,
         "western-vertical": 38.445714,
         "central-vertical": 110.235521,
         "eastern-vertical": 53.585001
@@ -1792,6 +2058,8 @@
         "site-b": 17.023927,
         "attacker-west-branch": 127.650656,
         "attacker-east-branch": 68.724846,
+        "mid-center-crossing": 35.686153,
+        "mid-long-wall": 38.217978,
         "western-vertical": 100.355305,
         "central-vertical": 48.686593,
         "eastern-vertical": 167.707132
@@ -2311,6 +2579,8 @@
         "site-b": 83.13853,
         "attacker-west-branch": 100.857261,
         "attacker-east-branch": 130.966232,
+        "mid-center-crossing": 73.380481,
+        "mid-long-wall": 60.763067,
         "western-vertical": 23.822867,
         "central-vertical": 55.825265,
         "eastern-vertical": 91.174694
@@ -2465,6 +2735,8 @@
         "site-b": 141.086521,
         "attacker-west-branch": 36.896935,
         "attacker-east-branch": 96.630585,
+        "mid-center-crossing": 131.328472,
+        "mid-long-wall": 118.711058,
         "western-vertical": 89.82606,
         "central-vertical": 113.773255,
         "eastern-vertical": 157.177888
@@ -2661,6 +2933,8 @@
         "site-b": 140.771575,
         "attacker-west-branch": 51.493936,
         "attacker-east-branch": 111.227586,
+        "mid-center-crossing": 131.013526,
+        "mid-long-wall": 118.396112,
         "western-vertical": 89.511115,
         "central-vertical": 113.45831,
         "eastern-vertical": 156.862942
@@ -3312,6 +3586,8 @@
         "site-b": 132.675002,
         "attacker-west-branch": 149.097488,
         "attacker-east-branch": 180.502704,
+        "mid-center-crossing": 122.916953,
+        "mid-long-wall": 110.299539,
         "western-vertical": 33.641687,
         "central-vertical": 0.45546,
         "eastern-vertical": 70.107933
@@ -3791,6 +4067,8 @@
         "site-b": 140.332538,
         "attacker-west-branch": 156.755024,
         "attacker-east-branch": 188.16024,
+        "mid-center-crossing": 130.574489,
+        "mid-long-wall": 117.957075,
         "western-vertical": 41.229467,
         "central-vertical": 113.019273,
         "eastern-vertical": 33.828743
@@ -4295,6 +4573,8 @@
         "site-b": 153.280284,
         "attacker-west-branch": 169.702771,
         "attacker-east-branch": 201.107987,
+        "mid-center-crossing": 143.522235,
+        "mid-long-wall": 130.904821,
         "western-vertical": 54.177213,
         "central-vertical": 125.967019,
         "eastern-vertical": 69.153322
@@ -4736,6 +5016,8 @@
         "site-b": 93.32853,
         "attacker-west-branch": 83.45761,
         "attacker-east-branch": 141.156232,
+        "mid-center-crossing": 83.570481,
+        "mid-long-wall": 70.953067,
         "western-vertical": 41.53967,
         "central-vertical": 66.015265,
         "eastern-vertical": 108.891497
@@ -4890,6 +5172,8 @@
         "site-b": 144.669809,
         "attacker-west-branch": 34.783484,
         "attacker-east-branch": 94.517134,
+        "mid-center-crossing": 134.91176,
+        "mid-long-wall": 122.294346,
         "western-vertical": 93.409349,
         "central-vertical": 117.356544,
         "eastern-vertical": 160.761176
@@ -5456,6 +5740,8 @@
         "site-b": 29.015794,
         "attacker-west-branch": 152.718951,
         "attacker-east-branch": 90.819992,
+        "mid-center-crossing": 58.334826,
+        "mid-long-wall": 57.439595,
         "western-vertical": 85.036004,
         "central-vertical": 52.501793,
         "eastern-vertical": 152.387832
@@ -6185,6 +6471,8 @@
         "site-b": 110.340077,
         "attacker-west-branch": 126.762563,
         "attacker-east-branch": 158.167779,
+        "mid-center-crossing": 100.582027,
+        "mid-long-wall": 87.964613,
         "western-vertical": 20.378637,
         "central-vertical": 83.026811,
         "eastern-vertical": 90.152163
@@ -6504,6 +6792,8 @@
         "site-b": 113.420814,
         "attacker-west-branch": 129.843301,
         "attacker-east-branch": 161.248517,
+        "mid-center-crossing": 103.662765,
+        "mid-long-wall": 91.045351,
         "western-vertical": 14.3875,
         "central-vertical": 86.107549,
         "eastern-vertical": 65.223735
@@ -7070,6 +7360,8 @@
         "site-b": 21.060065,
         "attacker-west-branch": 116.334806,
         "attacker-east-branch": 57.408996,
+        "mid-center-crossing": 24.047042,
+        "mid-long-wall": 26.578867,
         "western-vertical": 110.491398,
         "central-vertical": 37.047482,
         "eastern-vertical": 177.843225
@@ -7594,6 +7886,8 @@
         "site-b": 50.693549,
         "attacker-west-branch": 85.559103,
         "attacker-east-branch": 26.633293,
+        "mid-center-crossing": 43.801163,
+        "mid-long-wall": 46.98299,
         "western-vertical": 127.91702,
         "central-vertical": 57.451605,
         "eastern-vertical": 195.268847
@@ -8200,6 +8494,8 @@
         "site-b": 20.735599,
         "attacker-west-branch": 115.027993,
         "attacker-east-branch": 56.102183,
+        "mid-center-crossing": 25.298654,
+        "mid-long-wall": 27.830479,
         "western-vertical": 111.150824,
         "central-vertical": 38.299095,
         "eastern-vertical": 178.502652
@@ -8724,6 +9020,8 @@
         "site-b": 68.113271,
         "attacker-west-branch": 67.837571,
         "attacker-east-branch": 8.911761,
+        "mid-center-crossing": 61.220885,
+        "mid-long-wall": 64.402712,
         "western-vertical": 145.336742,
         "central-vertical": 74.871328,
         "eastern-vertical": 212.68857
@@ -8958,6 +9256,8 @@
         "site-b": 129.478381,
         "attacker-west-branch": 145.900867,
         "attacker-east-branch": 177.306083,
+        "mid-center-crossing": 119.720331,
+        "mid-long-wall": 107.102917,
         "western-vertical": 30.375309,
         "central-vertical": 102.165115,
         "eastern-vertical": 47.346794
@@ -9317,6 +9617,8 @@
         "site-b": 51.871134,
         "attacker-west-branch": 136.436547,
         "attacker-east-branch": 77.510737,
+        "mid-center-crossing": 19.34336,
+        "mid-long-wall": 6.684579,
         "western-vertical": 77.159047,
         "central-vertical": 6.087346,
         "eastern-vertical": 144.510874
@@ -9471,6 +9773,8 @@
         "site-b": 148.618749,
         "attacker-west-branch": 27.064158,
         "attacker-east-branch": 86.797808,
+        "mid-center-crossing": 138.860699,
+        "mid-long-wall": 126.243285,
         "western-vertical": 97.358288,
         "central-vertical": 121.305483,
         "eastern-vertical": 164.710115
@@ -9995,6 +10299,8 @@
         "site-b": 80.228938,
         "attacker-west-branch": 56.153989,
         "attacker-east-branch": 8.411438,
+        "mid-center-crossing": 73.336552,
+        "mid-long-wall": 76.518379,
         "western-vertical": 157.452409,
         "central-vertical": 86.986994,
         "eastern-vertical": 224.804236
@@ -10149,6 +10455,8 @@
         "site-b": 153.336513,
         "attacker-west-branch": 32.942302,
         "attacker-east-branch": 92.675952,
+        "mid-center-crossing": 143.578464,
+        "mid-long-wall": 130.96105,
         "western-vertical": 102.076052,
         "central-vertical": 126.023248,
         "eastern-vertical": 169.42788
@@ -10363,6 +10671,8 @@
         "site-b": 112.395367,
         "attacker-west-branch": 65.181257,
         "attacker-east-branch": 124.914907,
+        "mid-center-crossing": 102.637317,
+        "mid-long-wall": 90.019903,
         "western-vertical": 61.134906,
         "central-vertical": 85.082101,
         "eastern-vertical": 128.486733
@@ -10517,6 +10827,8 @@
         "site-b": 48.300324,
         "attacker-west-branch": 89.552392,
         "attacker-east-branch": 30.626582,
+        "mid-center-crossing": 41.407938,
+        "mid-long-wall": 44.589765,
         "western-vertical": 125.523795,
         "central-vertical": 55.05838,
         "eastern-vertical": 192.875622
@@ -10986,6 +11298,8 @@
         "site-b": 144.680476,
         "attacker-west-branch": 161.102962,
         "attacker-east-branch": 192.508178,
+        "mid-center-crossing": 134.922427,
+        "mid-long-wall": 122.305013,
         "western-vertical": 45.577404,
         "central-vertical": 117.367211,
         "eastern-vertical": 60.513439
@@ -11635,6 +11949,8 @@
         "site-b": 10.559735,
         "attacker-west-branch": 142.250756,
         "attacker-east-branch": 83.324946,
+        "mid-center-crossing": 51.44296,
+        "mid-long-wall": 53.974784,
         "western-vertical": 95.664945,
         "central-vertical": 64.4434,
         "eastern-vertical": 163.016773
@@ -12239,6 +12555,8 @@
         "site-b": 18.445648,
         "attacker-west-branch": 137.776735,
         "attacker-east-branch": 78.850925,
+        "mid-center-crossing": 45.841489,
+        "mid-long-wall": 48.373314,
         "western-vertical": 89.696298,
         "central-vertical": 58.841929,
         "eastern-vertical": 157.048125
@@ -12473,6 +12791,8 @@
         "site-b": 140.074415,
         "attacker-west-branch": 156.496901,
         "attacker-east-branch": 187.902117,
+        "mid-center-crossing": 130.316366,
+        "mid-long-wall": 117.698952,
         "western-vertical": 40.971344,
         "central-vertical": 112.76115,
         "eastern-vertical": 56.11063
@@ -13124,6 +13444,8 @@
         "site-b": 147.066907,
         "attacker-west-branch": 59.752989,
         "attacker-east-branch": 119.486639,
+        "mid-center-crossing": 137.308858,
+        "mid-long-wall": 124.691444,
         "western-vertical": 95.806447,
         "central-vertical": 119.753642,
         "eastern-vertical": 163.158274
@@ -13940,6 +14262,8 @@
         "site-b": 133.564496,
         "attacker-west-branch": 40.435432,
         "attacker-east-branch": 100.169082,
+        "mid-center-crossing": 123.806446,
+        "mid-long-wall": 111.189033,
         "western-vertical": 82.304035,
         "central-vertical": 106.25123,
         "eastern-vertical": 149.655863
@@ -14464,6 +14788,8 @@
         "site-b": 44.759498,
         "attacker-west-branch": 92.905346,
         "attacker-east-branch": 33.979536,
+        "mid-center-crossing": 37.867112,
+        "mid-long-wall": 41.048939,
         "western-vertical": 121.982969,
         "central-vertical": 51.517554,
         "eastern-vertical": 189.334796
@@ -14678,6 +15004,8 @@
         "site-b": 112.04676,
         "attacker-west-branch": 62.777209,
         "attacker-east-branch": 122.510859,
+        "mid-center-crossing": 102.288711,
+        "mid-long-wall": 89.671297,
         "western-vertical": 60.7863,
         "central-vertical": 84.733495,
         "eastern-vertical": 128.138127
@@ -15327,6 +15655,8 @@
         "site-b": 11.555364,
         "attacker-west-branch": 144.363287,
         "attacker-east-branch": 85.437477,
+        "mid-center-crossing": 53.55549,
+        "mid-long-wall": 56.087315,
         "western-vertical": 100.881094,
         "central-vertical": 66.55593,
         "eastern-vertical": 168.232921
@@ -15933,6 +16263,8 @@
         "site-b": 14.672974,
         "attacker-west-branch": 136.5699,
         "attacker-east-branch": 77.64409,
+        "mid-center-crossing": 45.306189,
+        "mid-long-wall": 47.838014,
         "western-vertical": 89.945043,
         "central-vertical": 58.306629,
         "eastern-vertical": 157.29687
@@ -16087,6 +16419,8 @@
         "site-b": 142.151217,
         "attacker-west-branch": 11.855279,
         "attacker-east-branch": 69.496163,
+        "mid-center-crossing": 135.258831,
+        "mid-long-wall": 138.440659,
         "western-vertical": 117.679083,
         "central-vertical": 148.909274,
         "eastern-vertical": 185.030911
@@ -16361,6 +16695,8 @@
         "site-b": 113.363543,
         "attacker-west-branch": 129.786029,
         "attacker-east-branch": 161.191245,
+        "mid-center-crossing": 103.605493,
+        "mid-long-wall": 90.988079,
         "western-vertical": 9.495343,
         "central-vertical": 86.050277,
         "eastern-vertical": 74.103109
@@ -16887,6 +17223,8 @@
         "site-b": 129.836291,
         "attacker-west-branch": 45.824029,
         "attacker-east-branch": 105.557679,
+        "mid-center-crossing": 120.078241,
+        "mid-long-wall": 107.460827,
         "western-vertical": 78.57583,
         "central-vertical": 102.523025,
         "eastern-vertical": 145.927657
@@ -17246,6 +17584,8 @@
         "site-b": 115.808565,
         "attacker-west-branch": 132.231052,
         "attacker-east-branch": 163.636267,
+        "mid-center-crossing": 106.050516,
+        "mid-long-wall": 93.433102,
         "western-vertical": 16.77525,
         "central-vertical": 88.4953,
         "eastern-vertical": 59.901927
@@ -18060,6 +18400,8 @@
         "site-b": 79.040747,
         "attacker-west-branch": 98.125851,
         "attacker-east-branch": 126.868449,
+        "mid-center-crossing": 69.282698,
+        "mid-long-wall": 56.665284,
         "western-vertical": 27.224077,
         "central-vertical": 51.727482,
         "eastern-vertical": 94.575905
@@ -18584,6 +18926,8 @@
         "site-b": 78.716964,
         "attacker-west-branch": 63.089399,
         "attacker-east-branch": 12.290526,
+        "mid-center-crossing": 71.824578,
+        "mid-long-wall": 75.006406,
         "western-vertical": 155.940436,
         "central-vertical": 85.475021,
         "eastern-vertical": 223.292263
@@ -18738,6 +19082,8 @@
         "site-b": 125.371658,
         "attacker-west-branch": 141.794145,
         "attacker-east-branch": 173.19936,
+        "mid-center-crossing": 115.613609,
+        "mid-long-wall": 102.996195,
         "western-vertical": 26.338343,
         "central-vertical": 98.058393,
         "eastern-vertical": 57.548751
@@ -19467,6 +19813,8 @@
         "site-b": 56.247102,
         "attacker-west-branch": 128.021798,
         "attacker-east-branch": 95.0683,
+        "mid-center-crossing": 37.482548,
+        "mid-long-wall": 24.865135,
         "western-vertical": 60.338851,
         "central-vertical": 19.927332,
         "eastern-vertical": 127.690678
@@ -20116,6 +20464,8 @@
         "site-b": 17.323769,
         "attacker-west-branch": 141.519499,
         "attacker-east-branch": 82.593689,
+        "mid-center-crossing": 50.711702,
+        "mid-long-wall": 53.243527,
         "western-vertical": 117.75997,
         "central-vertical": 63.712142,
         "eastern-vertical": 185.111798
@@ -20265,6 +20615,8 @@
         "site-b": 118.262185,
         "attacker-west-branch": 62.78192,
         "attacker-east-branch": 122.51557,
+        "mid-center-crossing": 108.504136,
+        "mid-long-wall": 95.886722,
         "western-vertical": 67.001725,
         "central-vertical": 90.94892,
         "eastern-vertical": 134.353552
@@ -20419,6 +20771,8 @@
         "site-b": 74.459087,
         "attacker-west-branch": 63.893615,
         "attacker-east-branch": 9.760917,
+        "mid-center-crossing": 67.566701,
+        "mid-long-wall": 70.748528,
         "western-vertical": 151.682558,
         "central-vertical": 81.217144,
         "eastern-vertical": 219.034386
@@ -20953,6 +21307,8 @@
         "site-b": 151.936067,
         "attacker-west-branch": 168.358554,
         "attacker-east-branch": 199.76377,
+        "mid-center-crossing": 142.178018,
+        "mid-long-wall": 129.560604,
         "western-vertical": 52.832996,
         "central-vertical": 124.622802,
         "eastern-vertical": 21.631372
@@ -21272,6 +21628,8 @@
         "site-b": 107.320945,
         "attacker-west-branch": 123.743432,
         "attacker-east-branch": 155.148648,
+        "mid-center-crossing": 97.562896,
+        "mid-long-wall": 84.945482,
         "western-vertical": 8.287631,
         "central-vertical": 80.00768,
         "eastern-vertical": 66.296445
@@ -21796,6 +22154,8 @@
         "site-b": 153.69552,
         "attacker-west-branch": 20.798596,
         "attacker-east-branch": 81.040465,
+        "mid-center-crossing": 146.803134,
+        "mid-long-wall": 135.204432,
         "western-vertical": 106.319435,
         "central-vertical": 130.26663,
         "eastern-vertical": 173.671262
@@ -22445,6 +22805,8 @@
         "site-b": 17.045526,
         "attacker-west-branch": 144.657619,
         "attacker-east-branch": 85.731809,
+        "mid-center-crossing": 53.363112,
+        "mid-long-wall": 55.894937,
         "western-vertical": 89.489512,
         "central-vertical": 56.955301,
         "eastern-vertical": 156.84134
@@ -23004,6 +23366,8 @@
         "site-b": 37.654641,
         "attacker-west-branch": 98.093281,
         "attacker-east-branch": 39.167471,
+        "mid-center-crossing": 30.762255,
+        "mid-long-wall": 33.944082,
         "western-vertical": 114.878112,
         "central-vertical": 44.412698,
         "eastern-vertical": 182.22994
@@ -23363,6 +23727,8 @@
         "site-b": 54.461719,
         "attacker-west-branch": 139.027132,
         "attacker-east-branch": 80.101322,
+        "mid-center-crossing": 23.465564,
+        "mid-long-wall": 12.28556,
         "western-vertical": 75.56616,
         "central-vertical": 11.441555,
         "eastern-vertical": 142.917988
@@ -23722,6 +24088,8 @@
         "site-b": 124.870536,
         "attacker-west-branch": 141.293023,
         "attacker-east-branch": 172.698238,
+        "mid-center-crossing": 115.112487,
+        "mid-long-wall": 102.495073,
         "western-vertical": 25.837221,
         "central-vertical": 97.557271,
         "eastern-vertical": 61.958736
@@ -24161,6 +24529,8 @@
         "site-b": 142.757177,
         "attacker-west-branch": 159.179663,
         "attacker-east-branch": 190.584879,
+        "mid-center-crossing": 132.999127,
+        "mid-long-wall": 120.381713,
         "western-vertical": 43.654105,
         "central-vertical": 115.443911,
         "eastern-vertical": 57.232519
@@ -24395,6 +24765,8 @@
         "site-b": 129.725603,
         "attacker-west-branch": 146.148089,
         "attacker-east-branch": 177.553305,
+        "mid-center-crossing": 119.967554,
+        "mid-long-wall": 107.35014,
         "western-vertical": 30.622532,
         "central-vertical": 102.412338,
         "eastern-vertical": 43.917505
@@ -24524,6 +24896,8 @@
         "site-b": 132.666524,
         "attacker-west-branch": 11.669916,
         "attacker-east-branch": 60.01147,
+        "mid-center-crossing": 125.774138,
+        "mid-long-wall": 128.955966,
         "western-vertical": 129.008836,
         "central-vertical": 139.424581,
         "eastern-vertical": 196.360663
@@ -25340,6 +25714,8 @@
         "site-b": 133.401717,
         "attacker-west-branch": 40.634421,
         "attacker-east-branch": 100.368071,
+        "mid-center-crossing": 123.643668,
+        "mid-long-wall": 111.026254,
         "western-vertical": 82.141257,
         "central-vertical": 106.088452,
         "eastern-vertical": 149.493084
@@ -25489,6 +25865,8 @@
         "site-b": 100.505942,
         "attacker-west-branch": 116.928428,
         "attacker-east-branch": 148.333644,
+        "mid-center-crossing": 90.747893,
+        "mid-long-wall": 78.130479,
         "western-vertical": 5.955434,
         "central-vertical": 73.192677,
         "eastern-vertical": 73.061399
@@ -26053,6 +26431,8 @@
         "site-b": 28.779568,
         "attacker-west-branch": 107.393526,
         "attacker-east-branch": 48.467716,
+        "mid-center-crossing": 23.792282,
+        "mid-long-wall": 26.669683,
         "western-vertical": 107.603713,
         "central-vertical": 37.138299,
         "eastern-vertical": 174.955541
@@ -26577,6 +26957,8 @@
         "site-b": 110.633821,
         "attacker-west-branch": 127.056307,
         "attacker-east-branch": 158.461523,
+        "mid-center-crossing": 100.875772,
+        "mid-long-wall": 88.258358,
         "western-vertical": 6.278282,
         "central-vertical": 83.320556,
         "eastern-vertical": 73.767423
@@ -26706,6 +27088,8 @@
         "site-b": 127.058104,
         "attacker-west-branch": 12.416451,
         "attacker-east-branch": 54.395164,
+        "mid-center-crossing": 120.165718,
+        "mid-long-wall": 123.347545,
         "western-vertical": 131.685396,
         "central-vertical": 133.816161,
         "eastern-vertical": 199.037224
@@ -27065,6 +27449,8 @@
         "site-b": 50.041026,
         "attacker-west-branch": 134.606439,
         "attacker-east-branch": 75.680629,
+        "mid-center-crossing": 19.384814,
+        "mid-long-wall": 9.335287,
         "western-vertical": 80.082637,
         "central-vertical": 11.716375,
         "eastern-vertical": 147.434464
@@ -27631,6 +28017,8 @@
         "site-b": 24.731628,
         "attacker-west-branch": 145.459942,
         "attacker-east-branch": 86.534132,
+        "mid-center-crossing": 54.051179,
+        "mid-long-wall": 56.583004,
         "western-vertical": 82.081791,
         "central-vertical": 49.54758,
         "eastern-vertical": 149.433619
@@ -28115,6 +28503,8 @@
         "site-b": 116.108129,
         "attacker-west-branch": 66.098564,
         "attacker-east-branch": 125.832214,
+        "mid-center-crossing": 106.35008,
+        "mid-long-wall": 93.732666,
         "western-vertical": 64.847669,
         "central-vertical": 88.794864,
         "eastern-vertical": 132.199496
@@ -28679,6 +29069,8 @@
         "site-b": 38.944463,
         "attacker-west-branch": 137.618698,
         "attacker-east-branch": 99.961255,
+        "mid-center-crossing": 54.585227,
+        "mid-long-wall": 41.967813,
         "western-vertical": 69.935752,
         "central-vertical": 37.030011,
         "eastern-vertical": 137.287579
@@ -29205,6 +29597,8 @@
         "site-b": 153.241331,
         "attacker-west-branch": 66.091907,
         "attacker-east-branch": 125.825557,
+        "mid-center-crossing": 143.483282,
+        "mid-long-wall": 130.865868,
         "western-vertical": 101.980871,
         "central-vertical": 125.928066,
         "eastern-vertical": 169.332698
@@ -29361,6 +29755,8 @@
         "site-b": 152.447488,
         "attacker-west-branch": 65.423478,
         "attacker-east-branch": 125.157128,
+        "mid-center-crossing": 142.689439,
+        "mid-long-wall": 130.072025,
         "western-vertical": 101.187028,
         "central-vertical": 125.134223,
         "eastern-vertical": 168.538855
@@ -29845,6 +30241,8 @@
         "site-b": 151.291155,
         "attacker-west-branch": 167.713642,
         "attacker-east-branch": 199.118857,
+        "mid-center-crossing": 141.533106,
+        "mid-long-wall": 128.915692,
         "western-vertical": 52.188084,
         "central-vertical": 123.97789,
         "eastern-vertical": 67.164193
@@ -30409,6 +30807,8 @@
         "site-b": 34.373809,
         "attacker-west-branch": 139.560655,
         "attacker-east-branch": 95.3906,
+        "mid-center-crossing": 56.898713,
+        "mid-long-wall": 44.281299,
         "western-vertical": 71.877708,
         "central-vertical": 39.343497,
         "eastern-vertical": 139.229536
@@ -30558,6 +30958,8 @@
         "site-b": 103.362512,
         "attacker-west-branch": 119.784999,
         "attacker-east-branch": 151.190214,
+        "mid-center-crossing": 93.604463,
+        "mid-long-wall": 80.987049,
         "western-vertical": 5.95963,
         "central-vertical": 76.049247,
         "eastern-vertical": 70.876685
@@ -30712,6 +31114,8 @@
         "site-b": 47.473836,
         "attacker-west-branch": 132.039249,
         "attacker-east-branch": 73.113439,
+        "mid-center-crossing": 14.028586,
+        "mid-long-wall": 0.012631,
         "western-vertical": 83.828481,
         "central-vertical": 12.756319,
         "eastern-vertical": 151.180309
@@ -31071,6 +31475,8 @@
         "site-b": 59.234467,
         "attacker-west-branch": 142.46723,
         "attacker-east-branch": 84.87407,
+        "mid-center-crossing": 28.238312,
+        "mid-long-wall": 17.005629,
         "western-vertical": 74.784284,
         "central-vertical": 15.138759,
         "eastern-vertical": 142.136111
@@ -31677,6 +32083,8 @@
         "site-b": 21.692748,
         "attacker-west-branch": 124.229415,
         "attacker-east-branch": 65.303605,
+        "mid-center-crossing": 32.206786,
+        "mid-long-wall": 34.738611,
         "western-vertical": 108.758959,
         "central-vertical": 45.207226,
         "eastern-vertical": 176.110786
@@ -32201,6 +32609,8 @@
         "site-b": 148.888432,
         "attacker-west-branch": 16.563885,
         "attacker-east-branch": 76.233378,
+        "mid-center-crossing": 141.996046,
+        "mid-long-wall": 135.032657,
         "western-vertical": 106.14766,
         "central-vertical": 130.094855,
         "eastern-vertical": 173.499487
@@ -32725,6 +33135,8 @@
         "site-b": 48.154915,
         "attacker-west-branch": 94.907593,
         "attacker-east-branch": 35.981783,
+        "mid-center-crossing": 41.262529,
+        "mid-long-wall": 44.444357,
         "western-vertical": 125.378387,
         "central-vertical": 54.912972,
         "eastern-vertical": 192.730214
@@ -33249,6 +33661,8 @@
         "site-b": 113.736718,
         "attacker-west-branch": 42.410798,
         "attacker-east-branch": 40.550156,
+        "mid-center-crossing": 106.844332,
+        "mid-long-wall": 110.02616,
         "western-vertical": 161.691948,
         "central-vertical": 120.494775,
         "eastern-vertical": 229.043775
@@ -33978,6 +34392,8 @@
         "site-b": 139.081671,
         "attacker-west-branch": 155.504158,
         "attacker-east-branch": 186.909374,
+        "mid-center-crossing": 129.323622,
+        "mid-long-wall": 116.706208,
         "western-vertical": 39.9786,
         "central-vertical": 111.768406,
         "eastern-vertical": 43.20912
@@ -34252,6 +34668,8 @@
         "site-b": 0.845138,
         "attacker-west-branch": 138.138412,
         "attacker-east-branch": 79.212602,
+        "mid-center-crossing": 47.330615,
+        "mid-long-wall": 49.86244,
         "western-vertical": 103.831331,
         "central-vertical": 60.331055,
         "eastern-vertical": 171.183158
@@ -34861,6 +35279,8 @@
         "site-b": 0.674305,
         "attacker-west-branch": 1.046272,
         "attacker-east-branch": 1.046272,
+        "mid-center-crossing": 1.046272,
+        "mid-long-wall": 0.674305,
         "western-vertical": 0.674305,
         "central-vertical": 0.674305,
         "eastern-vertical": 1.046272
@@ -35345,6 +35765,8 @@
         "site-b": 153.082699,
         "attacker-west-branch": 169.505185,
         "attacker-east-branch": 200.910401,
+        "mid-center-crossing": 143.324649,
+        "mid-long-wall": 130.707235,
         "western-vertical": 53.979627,
         "central-vertical": 125.769433,
         "eastern-vertical": 68.955736
@@ -36159,6 +36581,8 @@
         "site-b": 77.100985,
         "attacker-west-branch": 98.888374,
         "attacker-east-branch": 124.928687,
+        "mid-center-crossing": 67.342936,
+        "mid-long-wall": 54.725522,
         "western-vertical": 29.24539,
         "central-vertical": 49.787719,
         "eastern-vertical": 96.597217
@@ -36598,6 +37022,8 @@
         "site-b": 71.095361,
         "attacker-west-branch": 103.494068,
         "attacker-east-branch": 118.923063,
+        "mid-center-crossing": 61.337312,
+        "mid-long-wall": 48.719898,
         "western-vertical": 35.909223,
         "central-vertical": 43.782096,
         "eastern-vertical": 103.26105
@@ -37037,6 +37463,8 @@
         "site-b": 60.489903,
         "attacker-west-branch": 114.403938,
         "attacker-east-branch": 109.094286,
+        "mid-center-crossing": 51.508535,
+        "mid-long-wall": 38.891121,
         "western-vertical": 46.802185,
         "central-vertical": 33.953319,
         "eastern-vertical": 114.154012
@@ -37396,6 +37824,8 @@
         "site-b": 125.620566,
         "attacker-west-branch": 142.043052,
         "attacker-east-branch": 173.448268,
+        "mid-center-crossing": 115.862516,
+        "mid-long-wall": 103.245103,
         "western-vertical": 26.587251,
         "central-vertical": 98.3073,
         "eastern-vertical": 61.274335
@@ -37670,6 +38100,8 @@
         "site-b": 97.688791,
         "attacker-west-branch": 114.111277,
         "attacker-east-branch": 145.516493,
+        "mid-center-crossing": 87.930742,
+        "mid-long-wall": 75.313328,
         "western-vertical": 9.637712,
         "central-vertical": 70.375526,
         "eastern-vertical": 76.870556
@@ -38141,6 +38573,8 @@
         "site-b": 96.734784,
         "attacker-west-branch": 77.170637,
         "attacker-east-branch": 136.904287,
+        "mid-center-crossing": 86.976735,
+        "mid-long-wall": 74.359321,
         "western-vertical": 45.474324,
         "central-vertical": 69.421519,
         "eastern-vertical": 112.826151
@@ -38295,6 +38729,8 @@
         "site-b": 124.336314,
         "attacker-west-branch": 140.7588,
         "attacker-east-branch": 172.164016,
+        "mid-center-crossing": 114.578265,
+        "mid-long-wall": 101.960851,
         "western-vertical": 25.279227,
         "central-vertical": 97.023048,
         "eastern-vertical": 55.450147
@@ -38819,6 +39255,8 @@
         "site-b": 108.327175,
         "attacker-west-branch": 47.768356,
         "attacker-east-branch": 35.140613,
+        "mid-center-crossing": 101.43479,
+        "mid-long-wall": 104.616617,
         "western-vertical": 167.049506,
         "central-vertical": 115.085232,
         "eastern-vertical": 234.401333
@@ -39423,6 +39861,8 @@
         "site-b": 25.724933,
         "attacker-west-branch": 143.259453,
         "attacker-east-branch": 84.333643,
+        "mid-center-crossing": 51.54169,
+        "mid-long-wall": 54.073515,
         "western-vertical": 83.336159,
         "central-vertical": 50.801947,
         "eastern-vertical": 150.687986
@@ -39554,6 +39994,8 @@
         "site-b": 128.794165,
         "attacker-west-branch": 54.110024,
         "attacker-east-branch": 113.843674,
+        "mid-center-crossing": 119.036115,
+        "mid-long-wall": 106.418702,
         "western-vertical": 77.533704,
         "central-vertical": 101.480899,
         "eastern-vertical": 144.885532
@@ -40205,6 +40647,8 @@
         "site-b": 16.268849,
         "attacker-west-branch": 146.754445,
         "attacker-east-branch": 89.043228,
+        "mid-center-crossing": 55.459937,
+        "mid-long-wall": 57.991762,
         "western-vertical": 90.486193,
         "central-vertical": 57.951981,
         "eastern-vertical": 157.838021
@@ -40644,6 +41088,8 @@
         "site-b": 78.68463,
         "attacker-west-branch": 126.063586,
         "attacker-east-branch": 127.250629,
+        "mid-center-crossing": 69.664878,
+        "mid-long-wall": 57.047464,
         "western-vertical": 58.478741,
         "central-vertical": 52.109662,
         "eastern-vertical": 125.830568
@@ -41168,6 +41614,8 @@
         "site-b": 103.574732,
         "attacker-west-branch": 46.047121,
         "attacker-east-branch": 30.38817,
+        "mid-center-crossing": 96.682346,
+        "mid-long-wall": 99.864174,
         "western-vertical": 165.328272,
         "central-vertical": 110.332789,
         "eastern-vertical": 232.680099
@@ -41607,6 +42055,8 @@
         "site-b": 73.602725,
         "attacker-west-branch": 105.77275,
         "attacker-east-branch": 121.430428,
+        "mid-center-crossing": 63.844676,
+        "mid-long-wall": 51.227262,
         "western-vertical": 36.242159,
         "central-vertical": 46.28946,
         "eastern-vertical": 103.593986
@@ -42173,6 +42623,8 @@
         "site-b": 33.287093,
         "attacker-west-branch": 109.132474,
         "attacker-east-branch": 50.206664,
+        "mid-center-crossing": 28.274186,
+        "mid-long-wall": 31.161194,
         "western-vertical": 112.095224,
         "central-vertical": 41.629809,
         "eastern-vertical": 179.447051
@@ -42447,6 +42899,8 @@
         "site-b": 109.746312,
         "attacker-west-branch": 126.168798,
         "attacker-east-branch": 157.574014,
+        "mid-center-crossing": 99.988263,
+        "mid-long-wall": 87.370849,
         "western-vertical": 8.398083,
         "central-vertical": 82.433047,
         "eastern-vertical": 68.40524
@@ -42971,6 +43425,8 @@
         "site-b": 145.691661,
         "attacker-west-branch": 34.690746,
         "attacker-east-branch": 94.424396,
+        "mid-center-crossing": 135.933612,
+        "mid-long-wall": 123.316198,
         "western-vertical": 94.431201,
         "central-vertical": 118.378396,
         "eastern-vertical": 161.783028
@@ -43495,6 +43951,8 @@
         "site-b": 109.343438,
         "attacker-west-branch": 27.254484,
         "attacker-east-branch": 36.524287,
+        "mid-center-crossing": 102.451052,
+        "mid-long-wall": 105.632879,
         "western-vertical": 146.535635,
         "central-vertical": 116.101495,
         "eastern-vertical": 213.887462
@@ -44019,6 +44477,8 @@
         "site-b": 84.492683,
         "attacker-west-branch": 53.830157,
         "attacker-east-branch": 10.019801,
+        "mid-center-crossing": 77.600297,
+        "mid-long-wall": 80.782124,
         "western-vertical": 161.716154,
         "central-vertical": 91.250739,
         "eastern-vertical": 229.067981
@@ -44583,6 +45043,8 @@
         "site-b": 25.82722,
         "attacker-west-branch": 145.566106,
         "attacker-east-branch": 86.640296,
+        "mid-center-crossing": 53.944123,
+        "mid-long-wall": 56.475948,
         "western-vertical": 80.592846,
         "central-vertical": 48.058634,
         "eastern-vertical": 147.944673
@@ -44982,6 +45444,8 @@
         "site-b": 129.385303,
         "attacker-west-branch": 145.80779,
         "attacker-east-branch": 177.213006,
+        "mid-center-crossing": 119.627254,
+        "mid-long-wall": 107.00984,
         "western-vertical": 30.282232,
         "central-vertical": 102.072038,
         "eastern-vertical": 48.830516
@@ -45506,6 +45970,8 @@
         "site-b": 127.15694,
         "attacker-west-branch": 15.374365,
         "attacker-east-branch": 54.410036,
+        "mid-center-crossing": 120.264555,
+        "mid-long-wall": 123.446382,
         "western-vertical": 134.643311,
         "central-vertical": 133.914997,
         "eastern-vertical": 201.995138
@@ -45660,6 +46126,8 @@
         "site-b": 45.11415,
         "attacker-west-branch": 129.679563,
         "attacker-east-branch": 70.753753,
+        "mid-center-crossing": 11.307474,
+        "mid-long-wall": 0.103534,
         "western-vertical": 85.167486,
         "central-vertical": 14.117586,
         "eastern-vertical": 152.519314
@@ -46224,6 +46692,8 @@
         "site-b": 29.090167,
         "attacker-west-branch": 115.026035,
         "attacker-east-branch": 56.100225,
+        "mid-center-crossing": 16.420044,
+        "mid-long-wall": 18.813848,
         "western-vertical": 99.747878,
         "central-vertical": 29.282464,
         "eastern-vertical": 167.099706
@@ -46663,6 +47133,8 @@
         "site-b": 80.539184,
         "attacker-west-branch": 93.36274,
         "attacker-east-branch": 128.366886,
+        "mid-center-crossing": 70.781135,
+        "mid-long-wall": 58.163721,
         "western-vertical": 31.685458,
         "central-vertical": 53.225919,
         "eastern-vertical": 99.037286
@@ -47312,6 +47784,8 @@
         "site-b": 10.521018,
         "attacker-west-branch": 126.60885,
         "attacker-east-branch": 67.68304,
+        "mid-center-crossing": 35.801053,
+        "mid-long-wall": 38.332878,
         "western-vertical": 105.393648,
         "central-vertical": 48.801493,
         "eastern-vertical": 172.745475
@@ -47466,6 +47940,8 @@
         "site-b": 58.022482,
         "attacker-west-branch": 142.587896,
         "attacker-east-branch": 83.662086,
+        "mid-center-crossing": 25.650211,
+        "mid-long-wall": 12.99143,
         "western-vertical": 72.029146,
         "central-vertical": 7.629162,
         "eastern-vertical": 139.380973
@@ -48030,6 +48506,8 @@
         "site-b": 32.990636,
         "attacker-west-branch": 142.058007,
         "attacker-east-branch": 94.007428,
+        "mid-center-crossing": 61.312092,
+        "mid-long-wall": 46.77865,
         "western-vertical": 74.37506,
         "central-vertical": 41.840848,
         "eastern-vertical": 141.726887
@@ -48681,6 +49159,8 @@
         "site-b": 131.87666,
         "attacker-west-branch": 148.299146,
         "attacker-east-branch": 179.704362,
+        "mid-center-crossing": 122.11861,
+        "mid-long-wall": 109.501197,
         "western-vertical": 32.843345,
         "central-vertical": 2.68329,
         "eastern-vertical": 69.305604
@@ -49040,6 +49520,8 @@
         "site-b": 128.014327,
         "attacker-west-branch": 144.436813,
         "attacker-east-branch": 175.842029,
+        "mid-center-crossing": 118.256278,
+        "mid-long-wall": 105.638864,
         "western-vertical": 28.981012,
         "central-vertical": 100.701062,
         "eastern-vertical": 66.318435
@@ -49399,6 +49881,8 @@
         "site-b": 59.234467,
         "attacker-west-branch": 142.46723,
         "attacker-east-branch": 84.87407,
+        "mid-center-crossing": 28.238312,
+        "mid-long-wall": 17.005629,
         "western-vertical": 74.784284,
         "central-vertical": 15.138759,
         "eastern-vertical": 142.136111
@@ -49553,6 +50037,8 @@
         "site-b": 154.567378,
         "attacker-west-branch": 32.060021,
         "attacker-east-branch": 91.793671,
+        "mid-center-crossing": 144.809328,
+        "mid-long-wall": 132.191914,
         "western-vertical": 103.306917,
         "central-vertical": 127.254112,
         "eastern-vertical": 170.658744
@@ -50367,6 +50853,8 @@
         "site-b": 34.784353,
         "attacker-west-branch": 118.248635,
         "attacker-east-branch": 59.322826,
+        "mid-center-crossing": 10.607445,
+        "mid-long-wall": 14.698691,
         "western-vertical": 95.632721,
         "central-vertical": 25.167306,
         "eastern-vertical": 162.984548
@@ -51096,6 +51584,8 @@
         "site-b": 166.974699,
         "attacker-west-branch": 183.397185,
         "attacker-east-branch": 214.802401,
+        "mid-center-crossing": 157.21665,
+        "mid-long-wall": 144.599236,
         "western-vertical": 67.871627,
         "central-vertical": 139.661434,
         "eastern-vertical": 6.592666
@@ -51535,6 +52025,8 @@
         "site-b": 70.663835,
         "attacker-west-branch": 120.41015,
         "attacker-east-branch": 119.229835,
+        "mid-center-crossing": 61.644084,
+        "mid-long-wall": 49.02667,
         "western-vertical": 52.825305,
         "central-vertical": 44.088868,
         "eastern-vertical": 120.177133
@@ -51686,6 +52178,8 @@
         "site-b": 91.512893,
         "attacker-west-branch": 86.580769,
         "attacker-east-branch": 139.340595,
+        "mid-center-crossing": 81.754844,
+        "mid-long-wall": 69.13743,
         "western-vertical": 39.055446,
         "central-vertical": 64.199628,
         "eastern-vertical": 106.407273
@@ -52250,6 +52744,8 @@
         "site-b": 42.376589,
         "attacker-west-branch": 132.721656,
         "attacker-east-branch": 103.393381,
+        "mid-center-crossing": 50.096114,
+        "mid-long-wall": 37.4787,
         "western-vertical": 65.038709,
         "central-vertical": 32.540898,
         "eastern-vertical": 132.390536
@@ -52814,6 +53310,8 @@
         "site-b": 32.01256,
         "attacker-west-branch": 142.961158,
         "attacker-east-branch": 93.029352,
+        "mid-center-crossing": 60.334016,
+        "mid-long-wall": 47.681801,
         "western-vertical": 75.278211,
         "central-vertical": 42.743999,
         "eastern-vertical": 142.630038
@@ -53338,6 +53836,8 @@
         "site-b": 154.931148,
         "attacker-west-branch": 30.948842,
         "attacker-east-branch": 90.682492,
+        "mid-center-crossing": 145.173099,
+        "mid-long-wall": 132.555685,
         "western-vertical": 103.670687,
         "central-vertical": 127.617882,
         "eastern-vertical": 171.022515
@@ -53862,6 +54362,8 @@
         "site-b": 119.238772,
         "attacker-west-branch": 19.617899,
         "attacker-east-branch": 46.43079,
+        "mid-center-crossing": 112.346386,
+        "mid-long-wall": 115.528213,
         "western-vertical": 138.899049,
         "central-vertical": 125.996828,
         "eastern-vertical": 206.250876
@@ -54011,6 +54513,8 @@
         "site-b": 103.362512,
         "attacker-west-branch": 119.784999,
         "attacker-east-branch": 151.190214,
+        "mid-center-crossing": 93.604463,
+        "mid-long-wall": 80.987049,
         "western-vertical": 5.95963,
         "central-vertical": 76.049247,
         "eastern-vertical": 70.876685
@@ -54160,6 +54664,8 @@
         "site-b": 125.176266,
         "attacker-west-branch": 141.598752,
         "attacker-east-branch": 173.003968,
+        "mid-center-crossing": 115.418217,
+        "mid-long-wall": 102.800803,
         "western-vertical": 26.073195,
         "central-vertical": 97.863001,
         "eastern-vertical": 51.08213
@@ -54809,6 +55315,8 @@
         "site-b": 16.892517,
         "attacker-west-branch": 141.274468,
         "attacker-east-branch": 82.348658,
+        "mid-center-crossing": 50.466672,
+        "mid-long-wall": 52.998497,
         "western-vertical": 117.328718,
         "central-vertical": 63.467112,
         "eastern-vertical": 184.680545
@@ -55085,6 +55593,8 @@
         "site-b": 93.290189,
         "attacker-west-branch": 109.712676,
         "attacker-east-branch": 141.117891,
+        "mid-center-crossing": 83.53214,
+        "mid-long-wall": 70.914726,
         "western-vertical": 14.852616,
         "central-vertical": 65.976924,
         "eastern-vertical": 82.725579
@@ -55524,6 +56034,8 @@
         "site-b": 75.061502,
         "attacker-west-branch": 103.960403,
         "attacker-east-branch": 122.889205,
+        "mid-center-crossing": 65.303453,
+        "mid-long-wall": 52.686039,
         "western-vertical": 34.429812,
         "central-vertical": 47.748237,
         "eastern-vertical": 101.781639
@@ -56133,6 +56645,8 @@
         "site-b": 118.839184,
         "attacker-west-branch": 60.73249,
         "attacker-east-branch": 120.46614,
+        "mid-center-crossing": 109.081135,
+        "mid-long-wall": 96.463721,
         "western-vertical": 67.578724,
         "central-vertical": 91.525919,
         "eastern-vertical": 134.930551
@@ -56387,6 +56901,8 @@
         "site-b": 25.327117,
         "attacker-west-branch": 114.672159,
         "attacker-east-branch": 55.746349,
+        "mid-center-crossing": 20.049602,
+        "mid-long-wall": 22.581427,
         "western-vertical": 103.515457,
         "central-vertical": 33.050043,
         "eastern-vertical": 170.867284
@@ -57201,6 +57717,8 @@
         "site-b": 32.595227,
         "attacker-west-branch": 113.30509,
         "attacker-east-branch": 54.37928,
+        "mid-center-crossing": 16.362521,
+        "mid-long-wall": 19.960703,
         "western-vertical": 100.894733,
         "central-vertical": 30.429318,
         "eastern-vertical": 168.24656
@@ -57355,6 +57873,8 @@
         "site-b": 144.639759,
         "attacker-west-branch": 12.870373,
         "attacker-east-branch": 71.984704,
+        "mid-center-crossing": 137.747373,
+        "mid-long-wall": 140.9292,
         "western-vertical": 110.669275,
         "central-vertical": 134.61647,
         "eastern-vertical": 178.021103
@@ -57714,6 +58234,8 @@
         "site-b": 51.702154,
         "attacker-west-branch": 136.267567,
         "attacker-east-branch": 77.341757,
+        "mid-center-crossing": 18.575597,
+        "mid-long-wall": 5.52765,
         "western-vertical": 79.610027,
         "central-vertical": 1.535797,
         "eastern-vertical": 146.961854
@@ -58233,6 +58755,8 @@
         "site-b": 82.814321,
         "attacker-west-branch": 98.806637,
         "attacker-east-branch": 130.642023,
+        "mid-center-crossing": 73.056272,
+        "mid-long-wall": 60.438858,
         "western-vertical": 23.83278,
         "central-vertical": 55.501056,
         "eastern-vertical": 91.184607
@@ -58882,6 +59406,8 @@
         "site-b": 11.942181,
         "attacker-west-branch": 135.96846,
         "attacker-east-branch": 77.04265,
+        "mid-center-crossing": 45.160663,
+        "mid-long-wall": 47.692488,
         "western-vertical": 112.330142,
         "central-vertical": 58.161104,
         "eastern-vertical": 179.68197
@@ -59611,6 +60137,8 @@
         "site-b": 171.627762,
         "attacker-west-branch": 188.050249,
         "attacker-east-branch": 219.455465,
+        "mid-center-crossing": 161.869713,
+        "mid-long-wall": 149.252299,
         "western-vertical": 72.524691,
         "central-vertical": 144.314497,
         "eastern-vertical": 3.144133
@@ -59970,6 +60498,8 @@
         "site-b": 123.371888,
         "attacker-west-branch": 139.794375,
         "attacker-east-branch": 171.19959,
+        "mid-center-crossing": 113.613839,
+        "mid-long-wall": 100.996425,
         "western-vertical": 24.338573,
         "central-vertical": 96.058623,
         "eastern-vertical": 61.666593
@@ -60329,6 +60859,8 @@
         "site-b": 56.239538,
         "attacker-west-branch": 140.804952,
         "attacker-east-branch": 81.879142,
+        "mid-center-crossing": 25.243384,
+        "mid-long-wall": 14.015254,
         "western-vertical": 74.647239,
         "central-vertical": 12.521141,
         "eastern-vertical": 141.999067
@@ -60768,6 +61300,8 @@
         "site-b": 72.980527,
         "attacker-west-branch": 116.424415,
         "attacker-east-branch": 121.546527,
+        "mid-center-crossing": 63.960776,
+        "mid-long-wall": 51.343362,
         "western-vertical": 48.83957,
         "central-vertical": 46.40556,
         "eastern-vertical": 116.191397
@@ -61252,6 +61786,8 @@
         "site-b": 48.079911,
         "attacker-west-branch": 125.933142,
         "attacker-east-branch": 102.166744,
+        "mid-center-crossing": 44.580993,
+        "mid-long-wall": 31.963579,
         "western-vertical": 58.250195,
         "central-vertical": 27.025777,
         "eastern-vertical": 125.602023
@@ -61691,6 +62227,8 @@
         "site-b": 56.086179,
         "attacker-west-branch": 118.230194,
         "attacker-east-branch": 105.130368,
+        "mid-center-crossing": 47.544617,
+        "mid-long-wall": 34.927203,
         "western-vertical": 50.547248,
         "central-vertical": 29.989401,
         "eastern-vertical": 117.899075
@@ -62420,6 +62958,8 @@
         "site-b": 112.69148,
         "attacker-west-branch": 65.773304,
         "attacker-east-branch": 125.506954,
+        "mid-center-crossing": 102.933431,
+        "mid-long-wall": 90.316017,
         "western-vertical": 61.43102,
         "central-vertical": 85.378215,
         "eastern-vertical": 128.782847
@@ -62694,6 +63234,8 @@
         "site-b": 10.000817,
         "attacker-west-branch": 134.867424,
         "attacker-east-branch": 75.941614,
+        "mid-center-crossing": 44.059628,
+        "mid-long-wall": 46.591453,
         "western-vertical": 110.437019,
         "central-vertical": 57.060068,
         "eastern-vertical": 177.788846
@@ -62990,6 +63532,8 @@
         "site-b": 19.765666,
         "attacker-west-branch": 125.174271,
         "attacker-east-branch": 66.248461,
+        "mid-center-crossing": 33.151642,
+        "mid-long-wall": 35.683467,
         "western-vertical": 105.88759,
         "central-vertical": 46.152082,
         "eastern-vertical": 173.239417
@@ -63474,6 +64018,8 @@
         "site-b": 107.324217,
         "attacker-west-branch": 67.195291,
         "attacker-east-branch": 126.928941,
+        "mid-center-crossing": 97.566167,
+        "mid-long-wall": 84.948753,
         "western-vertical": 56.063756,
         "central-vertical": 80.010951,
         "eastern-vertical": 123.415583
@@ -63913,6 +64459,8 @@
         "site-b": 73.953378,
         "attacker-west-branch": 99.948813,
         "attacker-east-branch": 121.78108,
+        "mid-center-crossing": 64.195328,
+        "mid-long-wall": 51.577915,
         "western-vertical": 32.993062,
         "central-vertical": 46.640112,
         "eastern-vertical": 100.344889
@@ -64272,6 +64820,8 @@
         "site-b": 117.707818,
         "attacker-west-branch": 134.130305,
         "attacker-east-branch": 165.53552,
+        "mid-center-crossing": 107.949769,
+        "mid-long-wall": 95.332355,
         "western-vertical": 18.674503,
         "central-vertical": 90.394553,
         "eastern-vertical": 60.846613
@@ -64631,6 +65181,8 @@
         "site-b": 57.612224,
         "attacker-west-branch": 142.177637,
         "attacker-east-branch": 83.251827,
+        "mid-center-crossing": 25.147033,
+        "mid-long-wall": 12.488251,
         "western-vertical": 72.615844,
         "central-vertical": 7.003833,
         "eastern-vertical": 139.967671
@@ -65155,6 +65707,8 @@
         "site-b": 47.527823,
         "attacker-west-branch": 88.217935,
         "attacker-east-branch": 29.292125,
+        "mid-center-crossing": 40.635437,
+        "mid-long-wall": 43.817264,
         "western-vertical": 124.751294,
         "central-vertical": 54.28588,
         "eastern-vertical": 192.103122
@@ -65884,6 +66438,8 @@
         "site-b": 108.687668,
         "attacker-west-branch": 125.110155,
         "attacker-east-branch": 156.515371,
+        "mid-center-crossing": 98.929619,
+        "mid-long-wall": 86.312205,
         "western-vertical": 9.654354,
         "central-vertical": 81.374403,
         "eastern-vertical": 65.139581
@@ -66450,6 +67006,8 @@
         "site-b": 26.568023,
         "attacker-west-branch": 150.321835,
         "attacker-east-branch": 88.372221,
+        "mid-center-crossing": 55.887055,
+        "mid-long-wall": 55.042478,
         "western-vertical": 82.638888,
         "central-vertical": 50.104676,
         "eastern-vertical": 149.990715
@@ -66724,6 +67282,8 @@
         "site-b": 87.736071,
         "attacker-west-branch": 104.264043,
         "attacker-east-branch": 135.563773,
+        "mid-center-crossing": 77.978022,
+        "mid-long-wall": 65.360608,
         "western-vertical": 19.560186,
         "central-vertical": 60.422806,
         "eastern-vertical": 86.912014
@@ -67453,6 +68013,8 @@
         "site-b": 131.283536,
         "attacker-west-branch": 147.706022,
         "attacker-east-branch": 179.111238,
+        "mid-center-crossing": 121.525487,
+        "mid-long-wall": 108.908073,
         "western-vertical": 32.180464,
         "central-vertical": 103.97027,
         "eastern-vertical": 50.212737
@@ -67897,6 +68459,8 @@
         "site-b": 125.697178,
         "attacker-west-branch": 142.119664,
         "attacker-east-branch": 173.52488,
+        "mid-center-crossing": 115.939128,
+        "mid-long-wall": 103.321714,
         "western-vertical": 26.663863,
         "central-vertical": 98.383912,
         "eastern-vertical": 57.889355
@@ -68461,6 +69025,8 @@
         "site-b": 42.23788,
         "attacker-west-branch": 135.711294,
         "attacker-east-branch": 103.254672,
+        "mid-center-crossing": 53.085753,
+        "mid-long-wall": 40.468339,
         "western-vertical": 68.028348,
         "central-vertical": 35.530537,
         "eastern-vertical": 135.380175
@@ -68697,6 +69263,8 @@
         "site-b": 16.167937,
         "attacker-west-branch": 125.016166,
         "attacker-east-branch": 66.090356,
+        "mid-center-crossing": 33.035076,
+        "mid-long-wall": 35.566901,
         "western-vertical": 101.652719,
         "central-vertical": 46.035516,
         "eastern-vertical": 169.004546
@@ -69221,6 +69789,8 @@
         "site-b": 96.915514,
         "attacker-west-branch": 43.40821,
         "attacker-east-branch": 23.728951,
+        "mid-center-crossing": 90.023128,
+        "mid-long-wall": 93.204955,
         "western-vertical": 162.68936,
         "central-vertical": 103.673571,
         "eastern-vertical": 230.041187
@@ -69495,6 +70065,8 @@
         "site-b": 111.619221,
         "attacker-west-branch": 128.041707,
         "attacker-east-branch": 159.446923,
+        "mid-center-crossing": 101.861172,
+        "mid-long-wall": 89.243758,
         "western-vertical": 8.969895,
         "central-vertical": 84.305956,
         "eastern-vertical": 71.140626
@@ -69894,6 +70466,8 @@
         "site-b": 44.916383,
         "attacker-west-branch": 128.831794,
         "attacker-east-branch": 69.905984,
+        "mid-center-crossing": 0.054291,
+        "mid-long-wall": 14.023318,
         "western-vertical": 96.453909,
         "central-vertical": 25.425654,
         "eastern-vertical": 163.805737
@@ -70090,6 +70664,8 @@
         "site-b": 144.808477,
         "attacker-west-branch": 57.494559,
         "attacker-east-branch": 117.228209,
+        "mid-center-crossing": 135.050428,
+        "mid-long-wall": 122.433014,
         "western-vertical": 93.548017,
         "central-vertical": 117.495212,
         "eastern-vertical": 160.899844
@@ -70489,6 +71065,8 @@
         "site-b": 40.373728,
         "attacker-west-branch": 124.289139,
         "attacker-east-branch": 65.363329,
+        "mid-center-crossing": 7.96399,
+        "mid-long-wall": 14.874008,
         "western-vertical": 96.111814,
         "central-vertical": 25.618371,
         "eastern-vertical": 163.463641
@@ -70643,6 +71221,8 @@
         "site-b": 141.644721,
         "attacker-west-branch": 34.317821,
         "attacker-east-branch": 94.051471,
+        "mid-center-crossing": 131.886671,
+        "mid-long-wall": 119.269257,
         "western-vertical": 90.38426,
         "central-vertical": 114.331455,
         "eastern-vertical": 157.736087
@@ -71002,6 +71582,8 @@
         "site-b": 46.437426,
         "attacker-west-branch": 131.002839,
         "attacker-east-branch": 72.077029,
+        "mid-center-crossing": 15.869641,
+        "mid-long-wall": 7.716732,
         "western-vertical": 82.846772,
         "central-vertical": 13.631502,
         "eastern-vertical": 150.198599
@@ -71526,6 +72108,8 @@
         "site-b": 59.566514,
         "attacker-west-branch": 86.062028,
         "attacker-east-branch": 27.136218,
+        "mid-center-crossing": 52.674129,
+        "mid-long-wall": 55.855956,
         "western-vertical": 136.789986,
         "central-vertical": 66.324571,
         "eastern-vertical": 204.141813
@@ -71680,6 +72264,8 @@
         "site-b": 59.96189,
         "attacker-west-branch": 136.140982,
         "attacker-east-branch": 85.601494,
+        "mid-center-crossing": 28.000553,
+        "mid-long-wall": 15.384633,
         "western-vertical": 68.458035,
         "central-vertical": 10.446831,
         "eastern-vertical": 135.809863
@@ -71836,6 +72422,8 @@
         "site-b": 150.714633,
         "attacker-west-branch": 63.739864,
         "attacker-east-branch": 123.473514,
+        "mid-center-crossing": 140.956584,
+        "mid-long-wall": 128.33917,
         "western-vertical": 99.454173,
         "central-vertical": 123.401368,
         "eastern-vertical": 166.806
@@ -72070,6 +72658,8 @@
         "site-b": 132.956044,
         "attacker-west-branch": 149.37853,
         "attacker-east-branch": 180.783746,
+        "mid-center-crossing": 123.197994,
+        "mid-long-wall": 110.580581,
         "western-vertical": 33.852972,
         "central-vertical": 105.642778,
         "eastern-vertical": 40.657008
@@ -72884,6 +73474,8 @@
         "site-b": 40.172277,
         "attacker-west-branch": 124.087687,
         "attacker-east-branch": 65.161877,
+        "mid-center-crossing": 8.149687,
+        "mid-long-wall": 14.672556,
         "western-vertical": 95.910362,
         "central-vertical": 25.416919,
         "eastern-vertical": 163.262189
@@ -73448,6 +74040,8 @@
         "site-b": 26.089862,
         "attacker-west-branch": 144.568033,
         "attacker-east-branch": 85.642223,
+        "mid-center-crossing": 52.860415,
+        "mid-long-wall": 55.39224,
         "western-vertical": 82.515086,
         "central-vertical": 49.980874,
         "eastern-vertical": 149.866913
@@ -74262,6 +74856,8 @@
         "site-b": 35.092388,
         "attacker-west-branch": 118.612141,
         "attacker-east-branch": 59.686331,
+        "mid-center-crossing": 10.244746,
+        "mid-long-wall": 14.4155,
         "western-vertical": 95.34953,
         "central-vertical": 24.884116,
         "eastern-vertical": 162.701358
@@ -74996,6 +75592,8 @@
         "site-b": 149.78979,
         "attacker-west-branch": 166.212276,
         "attacker-east-branch": 197.617492,
+        "mid-center-crossing": 140.031741,
+        "mid-long-wall": 127.414327,
         "western-vertical": 50.686719,
         "central-vertical": 122.476525,
         "eastern-vertical": 23.777575
@@ -75520,6 +76118,8 @@
         "site-b": 148.220339,
         "attacker-west-branch": 15.326752,
         "attacker-east-branch": 75.565285,
+        "mid-center-crossing": 141.327953,
+        "mid-long-wall": 136.962138,
         "western-vertical": 108.077141,
         "central-vertical": 132.024336,
         "eastern-vertical": 175.428968
@@ -75961,6 +76561,8 @@
         "site-b": 93.055211,
         "attacker-west-branch": 83.670594,
         "attacker-east-branch": 143.404244,
+        "mid-center-crossing": 83.297162,
+        "mid-long-wall": 70.679748,
         "western-vertical": 41.794751,
         "central-vertical": 65.741946,
         "eastern-vertical": 109.146578
@@ -76320,6 +76922,8 @@
         "site-b": 48.741921,
         "attacker-west-branch": 133.307334,
         "attacker-east-branch": 74.381524,
+        "mid-center-crossing": 18.157615,
+        "mid-long-wall": 8.816248,
         "western-vertical": 80.938265,
         "central-vertical": 12.466271,
         "eastern-vertical": 148.290093
@@ -77049,6 +77653,8 @@
         "site-b": 139.876455,
         "attacker-west-branch": 156.298941,
         "attacker-east-branch": 187.704157,
+        "mid-center-crossing": 130.118405,
+        "mid-long-wall": 117.500992,
         "western-vertical": 40.773383,
         "central-vertical": 112.563189,
         "eastern-vertical": 49.896499
@@ -77198,6 +77804,8 @@
         "site-b": 118.480791,
         "attacker-west-branch": 60.81031,
         "attacker-east-branch": 120.54396,
+        "mid-center-crossing": 108.722742,
+        "mid-long-wall": 96.105328,
         "western-vertical": 67.22033,
         "central-vertical": 91.167526,
         "eastern-vertical": 134.572158
@@ -77762,6 +78370,8 @@
         "site-b": 33.354763,
         "attacker-west-branch": 102.763282,
         "attacker-east-branch": 43.837472,
+        "mid-center-crossing": 26.108095,
+        "mid-long-wall": 29.321428,
         "western-vertical": 110.255458,
         "central-vertical": 39.790043,
         "eastern-vertical": 177.607285
@@ -78286,6 +78896,8 @@
         "site-b": 88.89082,
         "attacker-west-branch": 46.861794,
         "attacker-east-branch": 16.272956,
+        "mid-center-crossing": 81.998434,
+        "mid-long-wall": 85.180261,
         "western-vertical": 166.142944,
         "central-vertical": 95.648877,
         "eastern-vertical": 233.466118
@@ -78440,6 +79052,8 @@
         "site-b": 72.57944,
         "attacker-west-branch": 66.465799,
         "attacker-east-branch": 10.836017,
+        "mid-center-crossing": 65.687054,
+        "mid-long-wall": 68.868881,
         "western-vertical": 149.802911,
         "central-vertical": 79.337497,
         "eastern-vertical": 217.154739
@@ -78924,6 +79538,8 @@
         "site-b": 144.493963,
         "attacker-west-branch": 160.916449,
         "attacker-east-branch": 192.321665,
+        "mid-center-crossing": 134.735914,
+        "mid-long-wall": 122.1185,
         "western-vertical": 45.390892,
         "central-vertical": 117.180698,
         "eastern-vertical": 60.530178
@@ -79533,6 +80149,8 @@
         "site-b": 0,
         "attacker-west-branch": 1.720467,
         "attacker-east-branch": 1,
+        "mid-center-crossing": 0.561381,
+        "mid-long-wall": 1.400002,
         "western-vertical": 1.400002,
         "central-vertical": 1.400002,
         "eastern-vertical": 0
@@ -79727,6 +80345,8 @@
         "site-b": 134.520587,
         "attacker-west-branch": 1.371062,
         "attacker-east-branch": 61.865532,
+        "mid-center-crossing": 127.628201,
+        "mid-long-wall": 130.810028,
         "western-vertical": 122.6583,
         "central-vertical": 141.278644,
         "eastern-vertical": 190.010127
@@ -80456,6 +81076,8 @@
         "site-b": 174.591509,
         "attacker-west-branch": 191.013996,
         "attacker-east-branch": 222.419211,
+        "mid-center-crossing": 164.83346,
+        "mid-long-wall": 152.216046,
         "western-vertical": 75.488438,
         "central-vertical": 147.278244,
         "eastern-vertical": 1.30147
@@ -80970,6 +81592,8 @@
         "site-b": 99.071259,
         "attacker-west-branch": 77.682516,
         "attacker-east-branch": 137.416166,
+        "mid-center-crossing": 89.31321,
+        "mid-long-wall": 76.695796,
         "western-vertical": 47.810798,
         "central-vertical": 71.757994,
         "eastern-vertical": 115.162626
@@ -81494,6 +82118,8 @@
         "site-b": 152.480427,
         "attacker-west-branch": 26.352937,
         "attacker-east-branch": 86.086588,
+        "mid-center-crossing": 142.722378,
+        "mid-long-wall": 130.104964,
         "western-vertical": 101.219967,
         "central-vertical": 125.167162,
         "eastern-vertical": 168.571794
@@ -82018,6 +82644,8 @@
         "site-b": 109.479456,
         "attacker-west-branch": 44.457061,
         "attacker-east-branch": 36.292894,
+        "mid-center-crossing": 102.58707,
+        "mid-long-wall": 105.768898,
         "western-vertical": 163.738211,
         "central-vertical": 116.237513,
         "eastern-vertical": 231.090038
@@ -82717,6 +83345,8 @@
         "site-b": 159.598067,
         "attacker-west-branch": 176.020553,
         "attacker-east-branch": 207.425769,
+        "mid-center-crossing": 149.840018,
+        "mid-long-wall": 137.222604,
         "western-vertical": 60.494996,
         "central-vertical": 132.284802,
         "eastern-vertical": 13.969665
@@ -83241,6 +83871,8 @@
         "site-b": 95.756596,
         "attacker-west-branch": 43.346183,
         "attacker-east-branch": 23.1384,
+        "mid-center-crossing": 88.86421,
+        "mid-long-wall": 92.046038,
         "western-vertical": 162.627334,
         "central-vertical": 102.514653,
         "eastern-vertical": 229.979161
@@ -83805,6 +84437,8 @@
         "site-b": 36.851071,
         "attacker-west-branch": 111.961971,
         "attacker-east-branch": 53.036161,
+        "mid-center-crossing": 22.038576,
+        "mid-long-wall": 25.636758,
         "western-vertical": 106.570788,
         "central-vertical": 36.105373,
         "eastern-vertical": 173.922615
@@ -84619,6 +85253,8 @@
         "site-b": 136.18001,
         "attacker-west-branch": 0.540644,
         "attacker-east-branch": 63.524955,
+        "mid-center-crossing": 129.287624,
+        "mid-long-wall": 132.469451,
         "western-vertical": 122.81366,
         "central-vertical": 142.938067,
         "eastern-vertical": 190.165487
@@ -85143,6 +85779,8 @@
         "site-b": 91.713484,
         "attacker-west-branch": 44.055842,
         "attacker-east-branch": 19.092498,
+        "mid-center-crossing": 84.821098,
+        "mid-long-wall": 88.002925,
         "western-vertical": 163.336992,
         "central-vertical": 98.471541,
         "eastern-vertical": 230.68882
@@ -85872,6 +86510,8 @@
         "site-b": 76.024493,
         "attacker-west-branch": 100.152344,
         "attacker-east-branch": 123.852195,
+        "mid-center-crossing": 66.266444,
+        "mid-long-wall": 53.64903,
         "western-vertical": 30.560752,
         "central-vertical": 48.711228,
         "eastern-vertical": 97.912579
@@ -86436,6 +87076,8 @@
         "site-b": 34.639023,
         "attacker-west-branch": 107.484379,
         "attacker-east-branch": 48.558569,
+        "mid-center-crossing": 23.50806,
+        "mid-long-wall": 27.106242,
         "western-vertical": 108.040272,
         "central-vertical": 37.574857,
         "eastern-vertical": 175.392099
@@ -87085,6 +87727,8 @@
         "site-b": 13.73069,
         "attacker-west-branch": 141.770341,
         "attacker-east-branch": 82.844531,
+        "mid-center-crossing": 50.962544,
+        "mid-long-wall": 53.494369,
         "western-vertical": 110.205131,
         "central-vertical": 63.962984,
         "eastern-vertical": 177.556958
@@ -87609,6 +88253,8 @@
         "site-b": 46.750555,
         "attacker-west-branch": 90.956844,
         "attacker-east-branch": 32.031034,
+        "mid-center-crossing": 39.858169,
+        "mid-long-wall": 43.039997,
         "western-vertical": 123.974027,
         "central-vertical": 53.508612,
         "eastern-vertical": 191.325854
@@ -88133,6 +88779,8 @@
         "site-b": 111.466563,
         "attacker-west-branch": 43.170512,
         "attacker-east-branch": 38.28,
+        "mid-center-crossing": 104.574177,
+        "mid-long-wall": 107.756004,
         "western-vertical": 162.451662,
         "central-vertical": 118.224619,
         "eastern-vertical": 229.803489
@@ -88782,6 +89430,8 @@
         "site-b": 8.283126,
         "attacker-west-branch": 139.947151,
         "attacker-east-branch": 81.021341,
+        "mid-center-crossing": 49.139354,
+        "mid-long-wall": 51.671179,
         "western-vertical": 97.971751,
         "central-vertical": 62.139794,
         "eastern-vertical": 165.323579
@@ -89596,6 +90246,8 @@
         "site-b": 134.972216,
         "attacker-west-branch": 1.117727,
         "attacker-east-branch": 62.317161,
+        "mid-center-crossing": 128.07983,
+        "mid-long-wall": 131.261657,
         "western-vertical": 122.853684,
         "central-vertical": 141.730273,
         "eastern-vertical": 190.205511
@@ -90080,6 +90732,8 @@
         "site-b": 147.394343,
         "attacker-west-branch": 163.816829,
         "attacker-east-branch": 195.222045,
+        "mid-center-crossing": 137.636294,
+        "mid-long-wall": 125.01888,
         "western-vertical": 48.291272,
         "central-vertical": 120.081078,
         "eastern-vertical": 28.864809
@@ -90604,6 +91258,8 @@
         "site-b": 76.721086,
         "attacker-west-branch": 63.405184,
         "attacker-east-branch": 0.328752,
+        "mid-center-crossing": 69.828701,
+        "mid-long-wall": 73.010528,
         "western-vertical": 153.944558,
         "central-vertical": 83.479143,
         "eastern-vertical": 221.296385
@@ -91303,6 +91959,8 @@
         "site-b": 33.74697,
         "attacker-west-branch": 118.633325,
         "attacker-east-branch": 59.707515,
+        "mid-center-crossing": 11.646224,
+        "mid-long-wall": 13.734235,
         "western-vertical": 94.668265,
         "central-vertical": 24.202851,
         "eastern-vertical": 162.020093
@@ -91662,6 +92320,8 @@
         "site-b": 132.821713,
         "attacker-west-branch": 149.244199,
         "attacker-east-branch": 180.649415,
+        "mid-center-crossing": 123.063664,
+        "mid-long-wall": 110.44625,
         "western-vertical": 33.788398,
         "central-vertical": 0.721095,
         "eastern-vertical": 70.26027
@@ -92391,6 +93051,8 @@
         "site-b": 159.491162,
         "attacker-west-branch": 175.913648,
         "attacker-east-branch": 207.318864,
+        "mid-center-crossing": 149.733113,
+        "mid-long-wall": 137.115699,
         "western-vertical": 60.388091,
         "central-vertical": 132.177897,
         "eastern-vertical": 15.135453
@@ -92915,6 +93577,8 @@
         "site-b": 45.781632,
         "attacker-west-branch": 99.497766,
         "attacker-east-branch": 40.571956,
+        "mid-center-crossing": 38.909831,
+        "mid-long-wall": 42.091659,
         "western-vertical": 123.025689,
         "central-vertical": 52.560274,
         "eastern-vertical": 190.377516
@@ -93234,6 +93898,8 @@
         "site-b": 111.42209,
         "attacker-west-branch": 127.844576,
         "attacker-east-branch": 159.249792,
+        "mid-center-crossing": 101.664041,
+        "mid-long-wall": 89.046627,
         "western-vertical": 12.129789,
         "central-vertical": 84.108824,
         "eastern-vertical": 62.609271
@@ -93683,6 +94349,8 @@
         "site-b": 135.674017,
         "attacker-west-branch": 152.096503,
         "attacker-east-branch": 183.501719,
+        "mid-center-crossing": 125.915968,
+        "mid-long-wall": 113.298554,
         "western-vertical": 36.570946,
         "central-vertical": 108.360752,
         "eastern-vertical": 38.041801
@@ -93957,6 +94625,8 @@
         "site-b": 4.949122,
         "attacker-west-branch": 136.527173,
         "attacker-east-branch": 77.601363,
+        "mid-center-crossing": 45.719376,
+        "mid-long-wall": 48.251201,
         "western-vertical": 101.397076,
         "central-vertical": 58.719816,
         "eastern-vertical": 168.748904
@@ -94436,6 +95106,8 @@
         "site-b": 140.336155,
         "attacker-west-branch": 156.758642,
         "attacker-east-branch": 188.163858,
+        "mid-center-crossing": 130.578106,
+        "mid-long-wall": 117.960692,
         "western-vertical": 41.233084,
         "central-vertical": 113.02289,
         "eastern-vertical": 33.429503
@@ -94690,6 +95362,8 @@
         "site-b": 28.57123,
         "attacker-west-branch": 114.574785,
         "attacker-east-branch": 55.648975,
+        "mid-center-crossing": 16.698701,
+        "mid-long-wall": 19.092506,
         "western-vertical": 100.026536,
         "central-vertical": 29.561121,
         "eastern-vertical": 167.378363
@@ -95214,6 +95888,8 @@
         "site-b": 138.802488,
         "attacker-west-branch": 35.096327,
         "attacker-east-branch": 94.829977,
+        "mid-center-crossing": 129.044439,
+        "mid-long-wall": 116.427025,
         "western-vertical": 87.542028,
         "central-vertical": 111.489223,
         "eastern-vertical": 154.893855
@@ -95573,6 +96249,8 @@
         "site-b": 119.366381,
         "attacker-west-branch": 135.788868,
         "attacker-east-branch": 167.194084,
+        "mid-center-crossing": 109.608332,
+        "mid-long-wall": 96.990918,
         "western-vertical": 20.333067,
         "central-vertical": 92.053116,
         "eastern-vertical": 60.645305
@@ -96302,6 +96980,8 @@
         "site-b": 62.81817,
         "attacker-west-branch": 138.40242,
         "attacker-east-branch": 92.572489,
+        "mid-center-crossing": 35.936731,
+        "mid-long-wall": 24.240549,
         "western-vertical": 70.719473,
         "central-vertical": 20.359506,
         "eastern-vertical": 138.071301
@@ -96701,6 +97381,8 @@
         "site-b": 41.605272,
         "attacker-west-branch": 125.520683,
         "attacker-east-branch": 66.594873,
+        "mid-center-crossing": 7.782875,
+        "mid-long-wall": 16.10048,
         "western-vertical": 97.343357,
         "central-vertical": 26.849915,
         "eastern-vertical": 164.695184
@@ -96975,6 +97657,8 @@
         "site-b": 1.192497,
         "attacker-west-branch": 133.7063,
         "attacker-east-branch": 74.78049,
+        "mid-center-crossing": 42.898504,
+        "mid-long-wall": 45.430329,
         "western-vertical": 105.836859,
         "central-vertical": 55.898944,
         "eastern-vertical": 173.188686
@@ -97461,6 +98145,8 @@
         "site-b": 104.771313,
         "attacker-west-branch": 69.129487,
         "attacker-east-branch": 128.863137,
+        "mid-center-crossing": 95.013263,
+        "mid-long-wall": 82.395849,
         "western-vertical": 53.510852,
         "central-vertical": 77.458047,
         "eastern-vertical": 120.862679
@@ -97860,6 +98546,8 @@
         "site-b": 45.450688,
         "attacker-west-branch": 129.533179,
         "attacker-east-branch": 70.607369,
+        "mid-center-crossing": 1.896332,
+        "mid-long-wall": 12.771728,
         "western-vertical": 95.224737,
         "central-vertical": 24.174064,
         "eastern-vertical": 162.576564
@@ -98424,6 +99112,8 @@
         "site-b": 28.782139,
         "attacker-west-branch": 145.282577,
         "attacker-east-branch": 89.798931,
+        "mid-center-crossing": 57.103595,
+        "mid-long-wall": 50.003221,
         "western-vertical": 77.599631,
         "central-vertical": 45.065419,
         "eastern-vertical": 144.951458
@@ -98783,6 +99473,8 @@
         "site-b": 52.083164,
         "attacker-west-branch": 136.648578,
         "attacker-east-branch": 77.722768,
+        "mid-center-crossing": 21.08701,
+        "mid-long-wall": 9.997834,
         "western-vertical": 77.029845,
         "central-vertical": 10.304565,
         "eastern-vertical": 144.381672
@@ -99307,6 +99999,8 @@
         "site-b": 72.842507,
         "attacker-west-branch": 63.874517,
         "attacker-east-branch": 3.980564,
+        "mid-center-crossing": 65.950122,
+        "mid-long-wall": 69.131949,
         "western-vertical": 150.065979,
         "central-vertical": 79.600564,
         "eastern-vertical": 217.417806
@@ -99831,6 +100525,8 @@
         "site-b": 52.793721,
         "attacker-west-branch": 83.037579,
         "attacker-east-branch": 24.111769,
+        "mid-center-crossing": 45.901335,
+        "mid-long-wall": 49.083163,
         "western-vertical": 130.017193,
         "central-vertical": 59.551778,
         "eastern-vertical": 197.36902
@@ -100435,6 +101131,8 @@
         "site-b": 21.903094,
         "attacker-west-branch": 126.344526,
         "attacker-east-branch": 67.418716,
+        "mid-center-crossing": 34.321897,
+        "mid-long-wall": 36.853721,
         "western-vertical": 108.025018,
         "central-vertical": 47.322337,
         "eastern-vertical": 175.376845
@@ -100589,6 +101287,8 @@
         "site-b": 150.512888,
         "attacker-west-branch": 24.79749,
         "attacker-east-branch": 84.544635,
+        "mid-center-crossing": 140.754839,
+        "mid-long-wall": 128.137425,
         "western-vertical": 99.252428,
         "central-vertical": 123.199623,
         "eastern-vertical": 166.604255
@@ -100803,6 +101503,8 @@
         "site-b": 114.579033,
         "attacker-west-branch": 62.163092,
         "attacker-east-branch": 121.896742,
+        "mid-center-crossing": 104.820984,
+        "mid-long-wall": 92.20357,
         "western-vertical": 63.318573,
         "central-vertical": 87.265768,
         "eastern-vertical": 130.6704
@@ -101327,6 +102029,8 @@
         "site-b": 123.402929,
         "attacker-west-branch": 14.087028,
         "attacker-east-branch": 50.747874,
+        "mid-center-crossing": 116.510543,
+        "mid-long-wall": 119.69237,
         "western-vertical": 133.368178,
         "central-vertical": 130.160986,
         "eastern-vertical": 200.720005
@@ -101766,6 +102470,8 @@
         "site-b": 57.411035,
         "attacker-west-branch": 116.589856,
         "attacker-east-branch": 105.137477,
+        "mid-center-crossing": 47.551726,
+        "mid-long-wall": 34.934312,
         "western-vertical": 48.90691,
         "central-vertical": 29.99651,
         "eastern-vertical": 116.258737
@@ -102205,6 +102911,8 @@
         "site-b": 70.388787,
         "attacker-west-branch": 107.863743,
         "attacker-east-branch": 118.216489,
+        "mid-center-crossing": 60.630738,
+        "mid-long-wall": 48.013324,
         "western-vertical": 38.736077,
         "central-vertical": 43.075522,
         "eastern-vertical": 106.087904
@@ -102729,6 +103437,8 @@
         "site-b": 153.375016,
         "attacker-west-branch": 21.535548,
         "attacker-east-branch": 81.269198,
+        "mid-center-crossing": 143.616967,
+        "mid-long-wall": 130.999553,
         "western-vertical": 102.114556,
         "central-vertical": 126.061751,
         "eastern-vertical": 169.466383
@@ -103458,6 +104168,8 @@
         "site-b": 125.889126,
         "attacker-west-branch": 142.311612,
         "attacker-east-branch": 173.716828,
+        "mid-center-crossing": 116.131076,
+        "mid-long-wall": 103.513662,
         "western-vertical": 26.786054,
         "central-vertical": 98.57586,
         "eastern-vertical": 51.64324
@@ -103857,6 +104569,8 @@
         "site-b": 42.268439,
         "attacker-west-branch": 126.183849,
         "attacker-east-branch": 67.258039,
+        "mid-center-crossing": 4.399903,
+        "mid-long-wall": 15.269916,
         "western-vertical": 97.242158,
         "central-vertical": 26.457739,
         "eastern-vertical": 164.593985
@@ -104381,6 +105095,8 @@
         "site-b": 146.636118,
         "attacker-west-branch": 13.170258,
         "attacker-east-branch": 73.981063,
+        "mid-center-crossing": 139.743732,
+        "mid-long-wall": 142.925559,
         "western-vertical": 111.753118,
         "central-vertical": 135.700313,
         "eastern-vertical": 179.104945
@@ -105030,6 +105746,8 @@
         "site-b": 15.179563,
         "attacker-west-branch": 139.287664,
         "attacker-east-branch": 80.361854,
+        "mid-center-crossing": 48.479867,
+        "mid-long-wall": 51.011692,
         "western-vertical": 115.609212,
         "central-vertical": 61.480307,
         "eastern-vertical": 182.961039
@@ -105469,6 +106187,8 @@
         "site-b": 140.703945,
         "attacker-west-branch": 157.126431,
         "attacker-east-branch": 188.531647,
+        "mid-center-crossing": 130.945896,
+        "mid-long-wall": 118.328482,
         "western-vertical": 41.600874,
         "central-vertical": 113.39068,
         "eastern-vertical": 55.140265
@@ -105993,6 +106713,8 @@
         "site-b": 79.463612,
         "attacker-west-branch": 58.556305,
         "attacker-east-branch": 9.363688,
+        "mid-center-crossing": 72.571226,
+        "mid-long-wall": 75.753054,
         "western-vertical": 156.687084,
         "central-vertical": 86.221669,
         "eastern-vertical": 224.038911
@@ -106722,6 +107444,8 @@
         "site-b": 44.228075,
         "attacker-west-branch": 131.368448,
         "attacker-east-branch": 105.244867,
+        "mid-center-crossing": 48.142324,
+        "mid-long-wall": 35.52491,
         "western-vertical": 63.685502,
         "central-vertical": 30.587108,
         "eastern-vertical": 131.037329
@@ -107246,6 +107970,8 @@
         "site-b": 117.326435,
         "attacker-west-branch": 18.419118,
         "attacker-east-branch": 44.67145,
+        "mid-center-crossing": 110.434049,
+        "mid-long-wall": 113.615877,
         "western-vertical": 137.700269,
         "central-vertical": 124.084492,
         "eastern-vertical": 205.052096
@@ -107625,6 +108351,8 @@
         "site-b": 65.19253,
         "attacker-west-branch": 144.84974,
         "attacker-east-branch": 90.832133,
+        "mid-center-crossing": 34.196375,
+        "mid-long-wall": 22.956879,
         "western-vertical": 77.166793,
         "central-vertical": 20.562274,
         "eastern-vertical": 144.51862
@@ -107901,6 +108629,8 @@
         "site-b": 90.041628,
         "attacker-west-branch": 106.464114,
         "attacker-east-branch": 137.86933,
+        "mid-center-crossing": 80.283579,
+        "mid-long-wall": 67.666165,
         "western-vertical": 17.491423,
         "central-vertical": 62.728363,
         "eastern-vertical": 84.919549
@@ -108385,6 +109115,8 @@
         "site-b": 107.351883,
         "attacker-west-branch": 66.589595,
         "attacker-east-branch": 126.323245,
+        "mid-center-crossing": 97.593833,
+        "mid-long-wall": 84.976419,
         "western-vertical": 56.091422,
         "central-vertical": 80.038617,
         "eastern-vertical": 123.443249
@@ -109099,6 +109831,8 @@
         "site-b": 166.182357,
         "attacker-west-branch": 182.604843,
         "attacker-east-branch": 214.010059,
+        "mid-center-crossing": 156.424307,
+        "mid-long-wall": 143.806893,
         "western-vertical": 67.079285,
         "central-vertical": 138.869091,
         "eastern-vertical": 7.385032
@@ -109250,6 +109984,8 @@
         "site-b": 92.87661,
         "attacker-west-branch": 84.664268,
         "attacker-east-branch": 140.704313,
+        "mid-center-crossing": 83.118561,
+        "mid-long-wall": 70.501147,
         "western-vertical": 40.796123,
         "central-vertical": 65.563345,
         "eastern-vertical": 108.147951
@@ -109736,6 +110472,8 @@
         "site-b": 105.615645,
         "attacker-west-branch": 73.794153,
         "attacker-east-branch": 133.527803,
+        "mid-center-crossing": 95.857595,
+        "mid-long-wall": 83.240181,
         "western-vertical": 54.355184,
         "central-vertical": 78.302379,
         "eastern-vertical": 121.707011
@@ -110175,6 +110913,8 @@
         "site-b": 143.651057,
         "attacker-west-branch": 160.073544,
         "attacker-east-branch": 191.478759,
+        "mid-center-crossing": 133.893008,
+        "mid-long-wall": 121.275594,
         "western-vertical": 44.547986,
         "central-vertical": 116.337792,
         "eastern-vertical": 58.657492
@@ -110699,6 +111439,8 @@
         "site-b": 63.554334,
         "attacker-west-branch": 73.070189,
         "attacker-east-branch": 14.23153,
+        "mid-center-crossing": 56.661948,
+        "mid-long-wall": 59.843775,
         "western-vertical": 140.777805,
         "central-vertical": 70.312391,
         "eastern-vertical": 208.129633
@@ -110848,6 +111590,8 @@
         "site-b": 123.53683,
         "attacker-west-branch": 139.959316,
         "attacker-east-branch": 171.364532,
+        "mid-center-crossing": 113.778781,
+        "mid-long-wall": 101.161367,
         "western-vertical": 24.433758,
         "central-vertical": 96.223564,
         "eastern-vertical": 51.745595
@@ -110997,6 +111741,8 @@
         "site-b": 120.831117,
         "attacker-west-branch": 65.651161,
         "attacker-east-branch": 125.384811,
+        "mid-center-crossing": 111.073068,
+        "mid-long-wall": 98.455654,
         "western-vertical": 69.570657,
         "central-vertical": 93.517852,
         "eastern-vertical": 136.922484
@@ -111521,6 +112267,8 @@
         "site-b": 42.635111,
         "attacker-west-branch": 94.200019,
         "attacker-east-branch": 35.274209,
+        "mid-center-crossing": 35.742725,
+        "mid-long-wall": 38.924553,
         "western-vertical": 119.858583,
         "central-vertical": 49.393168,
         "eastern-vertical": 187.21041
@@ -112045,6 +112793,8 @@
         "site-b": 110.892636,
         "attacker-west-branch": 36.756558,
         "attacker-east-branch": 37.706073,
+        "mid-center-crossing": 104.00025,
+        "mid-long-wall": 107.182077,
         "western-vertical": 156.037709,
         "central-vertical": 117.650693,
         "eastern-vertical": 223.389536
@@ -112484,6 +113234,8 @@
         "site-b": 137.530403,
         "attacker-west-branch": 153.952889,
         "attacker-east-branch": 185.358105,
+        "mid-center-crossing": 127.772354,
+        "mid-long-wall": 115.15494,
         "western-vertical": 38.427332,
         "central-vertical": 110.217138,
         "eastern-vertical": 53.566618
@@ -112758,6 +113510,8 @@
         "site-b": 1.192497,
         "attacker-west-branch": 141.049249,
         "attacker-east-branch": 82.123439,
+        "mid-center-crossing": 50.241452,
+        "mid-long-wall": 52.773277,
         "western-vertical": 109.019021,
         "central-vertical": 63.241893,
         "eastern-vertical": 176.370848
@@ -112952,6 +113706,8 @@
         "site-b": 140.230032,
         "attacker-west-branch": 44.702621,
         "attacker-east-branch": 104.436271,
+        "mid-center-crossing": 130.471983,
+        "mid-long-wall": 117.854569,
         "western-vertical": 88.969572,
         "central-vertical": 112.916767,
         "eastern-vertical": 156.321399
@@ -113476,6 +114232,8 @@
         "site-b": 95.064464,
         "attacker-west-branch": 43.95204,
         "attacker-east-branch": 22.446268,
+        "mid-center-crossing": 88.172078,
+        "mid-long-wall": 91.353906,
         "western-vertical": 163.233191,
         "central-vertical": 101.822521,
         "eastern-vertical": 230.585018
@@ -114000,6 +114758,8 @@
         "site-b": 126.516761,
         "attacker-west-branch": 10.298452,
         "attacker-east-branch": 53.861706,
+        "mid-center-crossing": 119.624375,
+        "mid-long-wall": 122.806202,
         "western-vertical": 129.579603,
         "central-vertical": 133.274817,
         "eastern-vertical": 196.93143
@@ -114439,6 +115199,8 @@
         "site-b": 46.351583,
         "attacker-west-branch": 130.916997,
         "attacker-east-branch": 71.991187,
+        "mid-center-crossing": 10.038987,
+        "mid-long-wall": 0.021717,
         "western-vertical": 88.86325,
         "central-vertical": 17.812577,
         "eastern-vertical": 156.215077
@@ -115168,6 +115930,8 @@
         "site-b": 83.725301,
         "attacker-west-branch": 101.367614,
         "attacker-east-branch": 131.553003,
+        "mid-center-crossing": 73.967251,
+        "mid-long-wall": 61.349837,
         "western-vertical": 23.463774,
         "central-vertical": 56.412035,
         "eastern-vertical": 90.815601
@@ -115612,6 +116376,8 @@
         "site-b": 150.530558,
         "attacker-west-branch": 166.953044,
         "attacker-east-branch": 198.35826,
+        "mid-center-crossing": 140.772509,
+        "mid-long-wall": 128.155095,
         "western-vertical": 51.427487,
         "central-vertical": 123.217293,
         "eastern-vertical": 66.566773
@@ -116051,6 +116817,8 @@
         "site-b": 70.693477,
         "attacker-west-branch": 105.318145,
         "attacker-east-branch": 118.536047,
+        "mid-center-crossing": 60.950295,
+        "mid-long-wall": 48.332881,
         "western-vertical": 37.7333,
         "central-vertical": 43.395079,
         "eastern-vertical": 105.085127
@@ -116575,6 +117343,8 @@
         "site-b": 140.074199,
         "attacker-west-branch": 11.535572,
         "attacker-east-branch": 67.419144,
+        "mid-center-crossing": 133.181813,
+        "mid-long-wall": 136.36364,
         "western-vertical": 120.796131,
         "central-vertical": 146.832256,
         "eastern-vertical": 188.147959
@@ -116944,6 +117714,8 @@
         "site-b": 42.287202,
         "attacker-west-branch": 126.852616,
         "attacker-east-branch": 67.926806,
+        "mid-center-crossing": 11.863772,
+        "mid-long-wall": 6.763979,
         "western-vertical": 86.253819,
         "central-vertical": 16.038608,
         "eastern-vertical": 153.605647
@@ -117468,6 +118240,8 @@
         "site-b": 135.209704,
         "attacker-west-branch": 48.350347,
         "attacker-east-branch": 108.083997,
+        "mid-center-crossing": 125.451655,
+        "mid-long-wall": 112.834241,
         "western-vertical": 83.949244,
         "central-vertical": 107.896439,
         "eastern-vertical": 151.301071
@@ -117742,6 +118516,8 @@
         "site-b": 2.88007,
         "attacker-west-branch": 133.975276,
         "attacker-east-branch": 75.049466,
+        "mid-center-crossing": 43.16748,
+        "mid-long-wall": 45.699305,
         "western-vertical": 104.341179,
         "central-vertical": 56.16792,
         "eastern-vertical": 171.693006
@@ -118886,6 +119662,8 @@
         "site-b": 145.822071,
         "attacker-west-branch": 162.244557,
         "attacker-east-branch": 193.649773,
+        "mid-center-crossing": 136.064022,
+        "mid-long-wall": 123.446608,
         "western-vertical": 46.718999,
         "central-vertical": 118.508806,
         "eastern-vertical": 27.810363
@@ -119327,6 +120105,8 @@
         "site-b": 91.611227,
         "attacker-west-branch": 87.106999,
         "attacker-east-branch": 139.438929,
+        "mid-center-crossing": 81.853178,
+        "mid-long-wall": 69.235764,
         "western-vertical": 39.040914,
         "central-vertical": 64.297962,
         "eastern-vertical": 106.392741
@@ -119853,6 +120633,8 @@
         "site-b": 127.378989,
         "attacker-west-branch": 47.571353,
         "attacker-east-branch": 107.305003,
+        "mid-center-crossing": 117.62094,
+        "mid-long-wall": 105.003526,
         "western-vertical": 76.118528,
         "central-vertical": 100.065724,
         "eastern-vertical": 143.470356
@@ -120377,6 +121159,8 @@
         "site-b": 120.19896,
         "attacker-west-branch": 53.720363,
         "attacker-east-branch": 113.454013,
+        "mid-center-crossing": 110.440911,
+        "mid-long-wall": 97.823497,
         "western-vertical": 68.9385,
         "central-vertical": 92.885695,
         "eastern-vertical": 136.290327
@@ -121106,6 +121890,8 @@
         "site-b": 0.989317,
         "attacker-west-branch": 2.000029,
         "attacker-east-branch": 0.010683,
+        "mid-center-crossing": 0.989317,
+        "mid-long-wall": 0.989317,
         "western-vertical": 2.231311,
         "central-vertical": 0.989317,
         "eastern-vertical": 0.010683
@@ -121427,6 +122213,8 @@
         "site-b": 103.808126,
         "attacker-west-branch": 120.230613,
         "attacker-east-branch": 151.635829,
+        "mid-center-crossing": 94.050077,
+        "mid-long-wall": 81.432663,
         "western-vertical": 12.504146,
         "central-vertical": 76.494861,
         "eastern-vertical": 82.277671
@@ -122156,6 +122944,8 @@
         "site-b": 59.619353,
         "attacker-west-branch": 132.587881,
         "attacker-east-branch": 94.254597,
+        "mid-center-crossing": 37.136562,
+        "mid-long-wall": 24.625671,
         "western-vertical": 64.904934,
         "central-vertical": 19.721697,
         "eastern-vertical": 132.256762
@@ -122515,6 +123305,8 @@
         "site-b": 131.00574,
         "attacker-west-branch": 147.428226,
         "attacker-east-branch": 178.833442,
+        "mid-center-crossing": 121.24769,
+        "mid-long-wall": 108.630276,
         "western-vertical": 31.972425,
         "central-vertical": 103.692474,
         "eastern-vertical": 69.12108
@@ -123039,6 +123831,8 @@
         "site-b": 95.725063,
         "attacker-west-branch": 44.003347,
         "attacker-east-branch": 23.106867,
+        "mid-center-crossing": 88.832677,
+        "mid-long-wall": 92.014504,
         "western-vertical": 163.284497,
         "central-vertical": 102.483119,
         "eastern-vertical": 230.636324
@@ -123565,6 +124359,8 @@
         "site-b": 45.414116,
         "attacker-west-branch": 105.25536,
         "attacker-east-branch": 46.32955,
+        "mid-center-crossing": 38.60263,
+        "mid-long-wall": 41.784457,
         "western-vertical": 122.718487,
         "central-vertical": 52.253072,
         "eastern-vertical": 190.070314
@@ -124199,6 +124995,8 @@
         "site-b": 8.346369,
         "attacker-west-branch": 133.170464,
         "attacker-east-branch": 74.244654,
+        "mid-center-crossing": 42.304764,
+        "mid-long-wall": 44.836589,
         "western-vertical": 96.301929,
         "central-vertical": 55.305204,
         "eastern-vertical": 163.653756
@@ -124928,6 +125726,8 @@
         "site-b": 42.150424,
         "attacker-west-branch": 94.657485,
         "attacker-east-branch": 35.731675,
+        "mid-center-crossing": 35.258038,
+        "mid-long-wall": 38.439865,
         "western-vertical": 119.373895,
         "central-vertical": 48.908481,
         "eastern-vertical": 186.725723
@@ -125452,6 +126252,8 @@
         "site-b": 142.204539,
         "attacker-west-branch": 8.345921,
         "attacker-east-branch": 69.549484,
+        "mid-center-crossing": 135.312153,
+        "mid-long-wall": 138.49398,
         "western-vertical": 115.63893,
         "central-vertical": 139.586125,
         "eastern-vertical": 182.990757
@@ -125811,6 +126613,8 @@
         "site-b": 120.671881,
         "attacker-west-branch": 137.094367,
         "attacker-east-branch": 168.499583,
+        "mid-center-crossing": 110.913832,
+        "mid-long-wall": 98.296418,
         "western-vertical": 21.56881,
         "central-vertical": 93.358616,
         "eastern-vertical": 53.27431
@@ -126540,6 +127344,8 @@
         "site-b": 140.067667,
         "attacker-west-branch": 156.490154,
         "attacker-east-branch": 187.895369,
+        "mid-center-crossing": 130.309618,
+        "mid-long-wall": 117.692204,
         "western-vertical": 40.964596,
         "central-vertical": 112.754402,
         "eastern-vertical": 51.412809
@@ -127054,6 +127860,8 @@
         "site-b": 146.163675,
         "attacker-west-branch": 162.586161,
         "attacker-east-branch": 193.991377,
+        "mid-center-crossing": 136.405626,
+        "mid-long-wall": 123.788212,
         "western-vertical": 47.060604,
         "central-vertical": 118.85041,
         "eastern-vertical": 62.171121
@@ -127578,6 +128386,8 @@
         "site-b": 110.870824,
         "attacker-west-branch": 24.874789,
         "attacker-east-branch": 38.216064,
+        "mid-center-crossing": 103.978438,
+        "mid-long-wall": 107.160266,
         "western-vertical": 144.15594,
         "central-vertical": 117.628881,
         "eastern-vertical": 211.507767
@@ -128227,6 +129037,8 @@
         "site-b": 12.530463,
         "attacker-west-branch": 145.594949,
         "attacker-east-branch": 86.669139,
+        "mid-center-crossing": 54.787152,
+        "mid-long-wall": 57.318977,
         "western-vertical": 104.14234,
         "central-vertical": 67.787592,
         "eastern-vertical": 171.494167
@@ -128751,6 +129563,8 @@
         "site-b": 110.316499,
         "attacker-west-branch": 43.59797,
         "attacker-east-branch": 37.129937,
+        "mid-center-crossing": 103.424113,
+        "mid-long-wall": 106.605941,
         "western-vertical": 162.87912,
         "central-vertical": 117.074556,
         "eastern-vertical": 230.230948
@@ -129150,6 +129964,8 @@
         "site-b": 39.765359,
         "attacker-west-branch": 124.330772,
         "attacker-east-branch": 65.404962,
+        "mid-center-crossing": 9.692183,
+        "mid-long-wall": 8.092215,
         "western-vertical": 88.668766,
         "central-vertical": 18.273576,
         "eastern-vertical": 156.020593
@@ -129714,6 +130530,8 @@
         "site-b": 53.92343,
         "attacker-west-branch": 88.032998,
         "attacker-east-branch": 29.107188,
+        "mid-center-crossing": 47.031044,
+        "mid-long-wall": 50.212872,
         "western-vertical": 131.146902,
         "central-vertical": 60.681487,
         "eastern-vertical": 198.498729
@@ -130433,6 +131251,8 @@
         "site-b": 51.480684,
         "attacker-west-branch": 124.803892,
         "attacker-east-branch": 97.422785,
+        "mid-center-crossing": 39.837033,
+        "mid-long-wall": 27.219619,
         "western-vertical": 57.120945,
         "central-vertical": 22.281817,
         "eastern-vertical": 124.472772
@@ -130957,6 +131777,8 @@
         "site-b": 48.648514,
         "attacker-west-branch": 98.420936,
         "attacker-east-branch": 39.495126,
+        "mid-center-crossing": 41.765995,
+        "mid-long-wall": 44.947822,
         "western-vertical": 125.881852,
         "central-vertical": 55.416437,
         "eastern-vertical": 193.233679
@@ -131521,6 +132343,8 @@
         "site-b": 34.755674,
         "attacker-west-branch": 118.214495,
         "attacker-east-branch": 59.288685,
+        "mid-center-crossing": 10.641519,
+        "mid-long-wall": 14.725764,
         "western-vertical": 95.659794,
         "central-vertical": 25.194379,
         "eastern-vertical": 163.011621
@@ -132460,6 +133284,8 @@
         "site-b": 148.713854,
         "attacker-west-branch": 61.746639,
         "attacker-east-branch": 121.480289,
+        "mid-center-crossing": 138.955805,
+        "mid-long-wall": 126.338391,
         "western-vertical": 97.453394,
         "central-vertical": 121.400589,
         "eastern-vertical": 164.805221
@@ -132899,6 +133725,8 @@
         "site-b": 64.630195,
         "attacker-west-branch": 109.414736,
         "attacker-east-branch": 112.457897,
+        "mid-center-crossing": 54.872146,
+        "mid-long-wall": 42.254732,
         "western-vertical": 41.659733,
         "central-vertical": 37.31693,
         "eastern-vertical": 109.011561
@@ -133053,6 +133881,8 @@
         "site-b": 126.253275,
         "attacker-west-branch": 142.675761,
         "attacker-east-branch": 174.080977,
+        "mid-center-crossing": 116.495226,
+        "mid-long-wall": 103.877812,
         "western-vertical": 27.184093,
         "central-vertical": 98.94001,
         "eastern-vertical": 57.172913
@@ -133659,6 +134489,8 @@
         "site-b": 23.134296,
         "attacker-west-branch": 144.060753,
         "attacker-east-branch": 85.134943,
+        "mid-center-crossing": 52.726663,
+        "mid-long-wall": 55.258488,
         "western-vertical": 83.38565,
         "central-vertical": 50.851439,
         "eastern-vertical": 150.737478
@@ -134388,6 +135220,8 @@
         "site-b": 82.820752,
         "attacker-west-branch": 98.814673,
         "attacker-east-branch": 130.648455,
+        "mid-center-crossing": 73.062703,
+        "mid-long-wall": 60.445289,
         "western-vertical": 23.824887,
         "central-vertical": 55.507487,
         "eastern-vertical": 91.176714
@@ -134912,6 +135746,8 @@
         "site-b": 49.974297,
         "attacker-west-branch": 86.663361,
         "attacker-east-branch": 27.737551,
+        "mid-center-crossing": 43.081912,
+        "mid-long-wall": 46.263739,
         "western-vertical": 127.197769,
         "central-vertical": 56.732354,
         "eastern-vertical": 194.549596
@@ -135271,6 +136107,8 @@
         "site-b": 115.145632,
         "attacker-west-branch": 131.568119,
         "attacker-east-branch": 162.973335,
+        "mid-center-crossing": 105.387583,
+        "mid-long-wall": 92.770169,
         "western-vertical": 16.112318,
         "central-vertical": 87.832367,
         "eastern-vertical": 63.395768
@@ -135712,6 +136550,8 @@
         "site-b": 86.940729,
         "attacker-west-branch": 86.973875,
         "attacker-east-branch": 134.768431,
+        "mid-center-crossing": 77.182679,
+        "mid-long-wall": 64.565266,
         "western-vertical": 35.80313,
         "central-vertical": 59.627463,
         "eastern-vertical": 103.154957
@@ -136236,6 +137076,8 @@
         "site-b": 60.778265,
         "attacker-west-branch": 77.399566,
         "attacker-east-branch": 18.473756,
+        "mid-center-crossing": 53.885879,
+        "mid-long-wall": 57.067707,
         "western-vertical": 138.001737,
         "central-vertical": 67.536322,
         "eastern-vertical": 205.353564
@@ -136510,6 +137352,8 @@
         "site-b": 5.500565,
         "attacker-west-branch": 134.325253,
         "attacker-east-branch": 75.399443,
+        "mid-center-crossing": 43.517457,
+        "mid-long-wall": 46.049281,
         "western-vertical": 100.001868,
         "central-vertical": 56.517897,
         "eastern-vertical": 167.353695
@@ -137159,6 +138003,8 @@
         "site-b": 13.067421,
         "attacker-west-branch": 145.066831,
         "attacker-east-branch": 86.141021,
+        "mid-center-crossing": 54.259035,
+        "mid-long-wall": 56.79086,
         "western-vertical": 95.78429,
         "central-vertical": 63.250078,
         "eastern-vertical": 163.136117
@@ -137723,6 +138569,8 @@
         "site-b": 35.22553,
         "attacker-west-branch": 113.380623,
         "attacker-east-branch": 54.454813,
+        "mid-center-crossing": 19.207909,
+        "mid-long-wall": 22.806091,
         "western-vertical": 103.740121,
         "central-vertical": 33.274706,
         "eastern-vertical": 171.091948
@@ -138372,6 +139220,8 @@
         "site-b": 5.852487,
         "attacker-west-branch": 134.570224,
         "attacker-east-branch": 75.644414,
+        "mid-center-crossing": 43.762427,
+        "mid-long-wall": 46.294252,
         "western-vertical": 99.893205,
         "central-vertical": 56.762868,
         "eastern-vertical": 167.245032
@@ -138751,6 +139601,8 @@
         "site-b": 63.418998,
         "attacker-west-branch": 144.636793,
         "attacker-east-branch": 89.058601,
+        "mid-center-crossing": 32.422843,
+        "mid-long-wall": 21.19016,
         "western-vertical": 76.953847,
         "central-vertical": 19.102337,
         "eastern-vertical": 144.305674
@@ -139480,6 +140332,8 @@
         "site-b": 140.419245,
         "attacker-west-branch": 156.841731,
         "attacker-east-branch": 188.246947,
+        "mid-center-crossing": 130.661196,
+        "mid-long-wall": 118.043782,
         "western-vertical": 41.316174,
         "central-vertical": 113.10598,
         "eastern-vertical": 46.641897
@@ -140294,6 +141148,8 @@
         "site-b": 107.672885,
         "attacker-west-branch": 124.095371,
         "attacker-east-branch": 155.500587,
+        "mid-center-crossing": 97.914835,
+        "mid-long-wall": 85.297422,
         "western-vertical": 3.113444,
         "central-vertical": 80.359619,
         "eastern-vertical": 73.753373
@@ -140655,6 +141511,8 @@
         "site-b": 55.882212,
         "attacker-west-branch": 140.447626,
         "attacker-east-branch": 81.521816,
+        "mid-center-crossing": 23.370684,
+        "mid-long-wall": 10.711903,
         "western-vertical": 77.247485,
         "central-vertical": 2.055985,
         "eastern-vertical": 144.599312
@@ -141304,6 +142162,8 @@
         "site-b": 58.252329,
         "attacker-west-branch": 142.817742,
         "attacker-east-branch": 83.891932,
+        "mid-center-crossing": 25.7408,
+        "mid-long-wall": 13.082019,
         "western-vertical": 78.477327,
         "central-vertical": 1.799999,
         "eastern-vertical": 145.829154
@@ -141790,6 +142650,8 @@
         "site-b": 99.218025,
         "attacker-west-branch": 75.071368,
         "attacker-east-branch": 134.805018,
+        "mid-center-crossing": 89.459976,
+        "mid-long-wall": 76.842562,
         "western-vertical": 47.957565,
         "central-vertical": 71.90476,
         "eastern-vertical": 115.309392
@@ -142354,6 +143216,8 @@
         "site-b": 42.709869,
         "attacker-west-branch": 137.528041,
         "attacker-east-branch": 103.726661,
+        "mid-center-crossing": 54.902499,
+        "mid-long-wall": 42.285085,
         "western-vertical": 69.845094,
         "central-vertical": 37.347283,
         "eastern-vertical": 137.196921
@@ -142878,6 +143742,8 @@
         "site-b": 57.693079,
         "attacker-west-branch": 130.383943,
         "attacker-east-branch": 91.52868,
+        "mid-center-crossing": 33.942929,
+        "mid-long-wall": 21.325515,
         "western-vertical": 62.700996,
         "central-vertical": 16.387713,
         "eastern-vertical": 130.052823
@@ -143402,6 +144268,8 @@
         "site-b": 100.8828,
         "attacker-west-branch": 34.862832,
         "attacker-east-branch": 28.228692,
+        "mid-center-crossing": 93.990414,
+        "mid-long-wall": 97.172242,
         "western-vertical": 154.143982,
         "central-vertical": 107.640857,
         "eastern-vertical": 221.495809
@@ -144216,6 +145084,8 @@
         "site-b": 107.347274,
         "attacker-west-branch": 123.76976,
         "attacker-east-branch": 155.174976,
+        "mid-center-crossing": 97.589225,
+        "mid-long-wall": 84.971811,
         "western-vertical": 2.76124,
         "central-vertical": 80.034008,
         "eastern-vertical": 73.800706
@@ -144945,6 +145815,8 @@
         "site-b": 139.437905,
         "attacker-west-branch": 155.860392,
         "attacker-east-branch": 187.265608,
+        "mid-center-crossing": 129.679856,
+        "mid-long-wall": 117.062442,
         "western-vertical": 40.334834,
         "central-vertical": 112.12464,
         "eastern-vertical": 51.58334
@@ -145134,6 +146006,8 @@
         "site-b": 61.039806,
         "attacker-west-branch": 133.837252,
         "attacker-east-branch": 88.562176,
+        "mid-center-crossing": 30.976425,
+        "mid-long-wall": 18.359011,
         "western-vertical": 66.154305,
         "central-vertical": 13.421209,
         "eastern-vertical": 133.506132
@@ -145288,6 +146162,8 @@
         "site-b": 150.706203,
         "attacker-west-branch": 25.070646,
         "attacker-east-branch": 85.117626,
+        "mid-center-crossing": 150.880294,
+        "mid-long-wall": 130.946462,
         "western-vertical": 102.061464,
         "central-vertical": 126.008659,
         "eastern-vertical": 169.413291
@@ -145647,6 +146523,8 @@
         "site-b": 44.967085,
         "attacker-west-branch": 129.532498,
         "attacker-east-branch": 70.606688,
+        "mid-center-crossing": 14.3993,
+        "mid-long-wall": 6.796132,
         "western-vertical": 83.830836,
         "central-vertical": 14.067806,
         "eastern-vertical": 151.182664
@@ -146378,6 +147256,8 @@
         "site-b": 171.613033,
         "attacker-west-branch": 188.035519,
         "attacker-east-branch": 219.440735,
+        "mid-center-crossing": 161.854983,
+        "mid-long-wall": 149.237569,
         "western-vertical": 72.509961,
         "central-vertical": 144.299767,
         "eastern-vertical": 3.163556
@@ -146902,6 +147782,8 @@
         "site-b": 47.06071,
         "attacker-west-branch": 99.396845,
         "attacker-east-branch": 40.471035,
+        "mid-center-crossing": 40.188909,
+        "mid-long-wall": 43.370737,
         "western-vertical": 124.304767,
         "central-vertical": 53.839352,
         "eastern-vertical": 191.656594
@@ -147261,6 +148143,8 @@
         "site-b": 115.529642,
         "attacker-west-branch": 131.952128,
         "attacker-east-branch": 163.357344,
+        "mid-center-crossing": 105.771592,
+        "mid-long-wall": 93.154178,
         "western-vertical": 16.428471,
         "central-vertical": 88.216376,
         "eastern-vertical": 58.066878
@@ -147410,6 +148294,8 @@
         "site-b": 98.662049,
         "attacker-west-branch": 115.084535,
         "attacker-east-branch": 146.489751,
+        "mid-center-crossing": 88.904,
+        "mid-long-wall": 76.286586,
         "western-vertical": 8.84451,
         "central-vertical": 71.348784,
         "eastern-vertical": 76.077354
@@ -147769,6 +148655,8 @@
         "site-b": 130.226792,
         "attacker-west-branch": 146.649278,
         "attacker-east-branch": 178.054494,
+        "mid-center-crossing": 120.468743,
+        "mid-long-wall": 107.851329,
         "western-vertical": 31.193477,
         "central-vertical": 102.913527,
         "eastern-vertical": 68.5309
@@ -147963,6 +148851,8 @@
         "site-b": 131.519486,
         "attacker-west-branch": 4.226067,
         "attacker-east-branch": 58.864432,
+        "mid-center-crossing": 124.6271,
+        "mid-long-wall": 127.808928,
         "western-vertical": 123.575299,
         "central-vertical": 138.277543,
         "eastern-vertical": 190.927126
@@ -148449,6 +149339,8 @@
         "site-b": 101.10238,
         "attacker-west-branch": 73.431099,
         "attacker-east-branch": 133.164749,
+        "mid-center-crossing": 91.344331,
+        "mid-long-wall": 78.726917,
         "western-vertical": 49.84192,
         "central-vertical": 73.789115,
         "eastern-vertical": 117.193747
@@ -148973,6 +149865,8 @@
         "site-b": 47.841888,
         "attacker-west-branch": 92.6578,
         "attacker-east-branch": 33.73199,
+        "mid-center-crossing": 40.949502,
+        "mid-long-wall": 44.131329,
         "western-vertical": 125.065359,
         "central-vertical": 54.599945,
         "eastern-vertical": 192.417187
@@ -149537,6 +150431,8 @@
         "site-b": 24.911559,
         "attacker-west-branch": 115.416947,
         "attacker-east-branch": 56.491137,
+        "mid-center-crossing": 21.185,
+        "mid-long-wall": 23.716824,
         "western-vertical": 104.650854,
         "central-vertical": 34.18544,
         "eastern-vertical": 172.002682
@@ -150268,6 +151164,8 @@
         "site-b": 86.216921,
         "attacker-west-branch": 90.056069,
         "attacker-east-branch": 134.044623,
+        "mid-center-crossing": 76.458872,
+        "mid-long-wall": 63.841458,
         "western-vertical": 33.496784,
         "central-vertical": 58.903656,
         "eastern-vertical": 100.848612
@@ -150752,6 +151650,8 @@
         "site-b": 147.010718,
         "attacker-west-branch": 163.433205,
         "attacker-east-branch": 194.838421,
+        "mid-center-crossing": 137.252669,
+        "mid-long-wall": 124.635255,
         "western-vertical": 47.907647,
         "central-vertical": 119.697453,
         "eastern-vertical": 32.107523
@@ -151318,6 +152218,8 @@
         "site-b": 31.560499,
         "attacker-west-branch": 154.341472,
         "attacker-east-branch": 93.364697,
+        "mid-center-crossing": 60.879531,
+        "mid-long-wall": 59.062116,
         "western-vertical": 86.658526,
         "central-vertical": 54.124314,
         "eastern-vertical": 154.010353
@@ -151514,6 +152416,8 @@
         "site-b": 139.936436,
         "attacker-west-branch": 52.503166,
         "attacker-east-branch": 112.236816,
+        "mid-center-crossing": 130.178387,
+        "mid-long-wall": 117.560973,
         "western-vertical": 88.675975,
         "central-vertical": 112.62317,
         "eastern-vertical": 156.027803
@@ -152080,6 +152984,8 @@
         "site-b": 36.072117,
         "attacker-west-branch": 110.786403,
         "attacker-east-branch": 51.860593,
+        "mid-center-crossing": 31.05921,
+        "mid-long-wall": 33.946218,
         "western-vertical": 114.880248,
         "central-vertical": 44.414833,
         "eastern-vertical": 182.232075
@@ -152604,6 +153510,8 @@
         "site-b": 84.280312,
         "attacker-west-branch": 51.46546,
         "attacker-east-branch": 11.670674,
+        "mid-center-crossing": 77.387926,
+        "mid-long-wall": 80.569754,
         "western-vertical": 161.503784,
         "central-vertical": 91.038369,
         "eastern-vertical": 228.855611
@@ -153333,6 +154241,8 @@
         "site-b": 60.362746,
         "attacker-west-branch": 132.535326,
         "attacker-east-branch": 92.41866,
+        "mid-center-crossing": 34.832909,
+        "mid-long-wall": 22.215495,
         "western-vertical": 64.852379,
         "central-vertical": 17.277693,
         "eastern-vertical": 132.204207
@@ -153487,6 +154397,8 @@
         "site-b": 45.713987,
         "attacker-west-branch": 130.2794,
         "attacker-east-branch": 71.35359,
+        "mid-center-crossing": 9.912696,
+        "mid-long-wall": 0.717957,
         "western-vertical": 88.16701,
         "central-vertical": 17.116337,
         "eastern-vertical": 155.518837
@@ -153666,6 +154578,8 @@
         "site-b": 120.691793,
         "attacker-west-branch": 137.114279,
         "attacker-east-branch": 168.519495,
+        "mid-center-crossing": 110.933744,
+        "mid-long-wall": 98.31633,
         "western-vertical": 21.588722,
         "central-vertical": 93.378528,
         "eastern-vertical": 53.264555
@@ -154190,6 +155104,8 @@
         "site-b": 154.317916,
         "attacker-west-branch": 28.242745,
         "attacker-east-branch": 87.976395,
+        "mid-center-crossing": 144.559867,
+        "mid-long-wall": 131.942453,
         "western-vertical": 103.057456,
         "central-vertical": 127.004651,
         "eastern-vertical": 170.409283
@@ -154346,6 +155262,8 @@
         "site-b": 104.90707,
         "attacker-west-branch": 121.329557,
         "attacker-east-branch": 152.734773,
+        "mid-center-crossing": 95.149021,
+        "mid-long-wall": 82.531607,
         "western-vertical": 13.654402,
         "central-vertical": 77.593805,
         "eastern-vertical": 83.427928
@@ -154910,6 +155828,8 @@
         "site-b": 33.397262,
         "attacker-west-branch": 144.014843,
         "attacker-east-branch": 94.471212,
+        "mid-center-crossing": 61.775876,
+        "mid-long-wall": 48.771888,
         "western-vertical": 76.331897,
         "central-vertical": 43.834086,
         "eastern-vertical": 143.683724
@@ -155186,6 +156106,8 @@
         "site-b": 99.681948,
         "attacker-west-branch": 116.104435,
         "attacker-east-branch": 147.509651,
+        "mid-center-crossing": 89.923899,
+        "mid-long-wall": 77.306485,
         "western-vertical": 11.07599,
         "central-vertical": 72.368683,
         "eastern-vertical": 80.643832
@@ -155837,6 +156759,8 @@
         "site-b": 57.938197,
         "attacker-west-branch": 142.503611,
         "attacker-east-branch": 83.577801,
+        "mid-center-crossing": 25.426669,
+        "mid-long-wall": 12.767888,
         "western-vertical": 78.902248,
         "central-vertical": 0,
         "eastern-vertical": 146.254075

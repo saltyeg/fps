@@ -7,8 +7,8 @@ describe("decoration placement briefs", () => {
 
     expect(briefs.stage).toBe("placement-review");
     expect(briefs.intents).toHaveLength(20);
-    expect(briefs.assetGaps.reduce((sum, gap) => sum + gap.count, 0)).toBe(21);
-    expect(briefs.zones.filter((zone) => !zone.assignPatches)).toHaveLength(2);
+    expect(briefs.assetGaps.reduce((sum, gap) => sum + gap.count, 0)).toBe(23);
+    expect(briefs.zones.filter((zone) => !zone.assignPatches)).toHaveLength(4);
     expect(briefs.exclusions).toHaveLength(4);
   });
 

@@ -9,12 +9,12 @@ describe("decoration candidate plan", () => {
     expect(plan.summary).toMatchObject({
       approvedSourceAssetCount: 10,
       approvedAssetPlacementCount: 20,
-      plannedNewAssetCount: 21,
-      totalPlannedPlacementCount: 41,
-      targetUniqueAssetCount: 31,
+      plannedNewAssetCount: 23,
+      totalPlannedPlacementCount: 43,
+      targetUniqueAssetCount: 33,
       baselineTreatedWallPatchCount: 330,
       attackerAuthoredPlacementCount: 6,
-      navigationRouteCount: 14,
+      navigationRouteCount: 18,
       navPathAssignedWallPatchCount: 330,
     });
     expect(plan.analysisPolicy.maximumStepHeightMeters).toBe(
@@ -22,13 +22,13 @@ describe("decoration candidate plan", () => {
     );
     expect(plan.navigationSourceSha256).not.toBeNull();
     expect(plan.intents).toHaveLength(20);
-    expect(plan.assetGapIntents).toHaveLength(21);
+    expect(plan.assetGapIntents).toHaveLength(23);
     expect(plan.intents.every((intent) => intent.candidates.length > 0)).toBe(true);
     expect(plan.intents.every((intent) => intent.selectedCandidate !== null)).toBe(true);
     expect(plan.assetGapIntents.every((intent) => intent.candidates.length > 0)).toBe(true);
     expect(plan.assetGapIntents.every((intent) => intent.selectedCandidate !== null)).toBe(true);
     const everyIntent = [...plan.intents, ...plan.assetGapIntents];
-    expect(new Set(everyIntent.map((intent) => intent.selectedCandidate?.wallPatchId)).size).toBe(41);
+    expect(new Set(everyIntent.map((intent) => intent.selectedCandidate?.wallPatchId)).size).toBe(43);
     const attackerPlacements = everyIntent.filter(
       (intent) => intent.selectedCandidate?.zoneId === "attacker-spawn",
     );
@@ -37,6 +37,34 @@ describe("decoration candidate plan", () => {
       (intent) => intent.selectedCandidate?.quietSpawnZone === false
         && intent.selectedCandidate.ropeExclusionIds.length === 0,
     )).toBe(true);
+    const midPlacements = everyIntent.filter(
+      (intent) => intent.selectedCandidate?.zoneId === "central-vertical",
+    );
+    expect(midPlacements).toHaveLength(10);
+    const midIdentityPlacements = midPlacements.filter(
+      (intent) => intent.id.startsWith("mid-route-identity-panels-"),
+    );
+    expect(midIdentityPlacements).toHaveLength(2);
+    const midIdentityGap = plan.assetGaps.find(
+      (gap) => gap.id === "mid-route-identity-panels",
+    );
+    expect(midIdentityGap?.minimumWallWidthMeters).toBe(7.5);
+    expect(midIdentityPlacements.every(
+      (intent) => (intent.selectedCandidate?.wallWidthMeters ?? 0)
+        >= (midIdentityGap?.minimumWallWidthMeters ?? Number.POSITIVE_INFINITY),
+    )).toBe(true);
+    expect(Math.max(...midIdentityPlacements.map(
+      (intent) => intent.selectedCandidate?.wallWidthMeters ?? 0,
+    ))).toBeGreaterThanOrEqual(15);
+    const midCoverage = plan.accentCoverageByZone.find(
+      (coverage) => coverage.zoneId === "central-vertical",
+    );
+    expect(midCoverage).toMatchObject({
+      wallPatchCount: 47,
+      selectedPlacementCount: 10,
+    });
+    expect(midCoverage?.maximumPlanarDistanceToPlacementMeters)
+      .toBeLessThanOrEqual(12.5);
     const attackerASign = plan.intents.find(
       (intent) => intent.id === "attacker-west-a-wayfinding",
     )?.selectedCandidate;

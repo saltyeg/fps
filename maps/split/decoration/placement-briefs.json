@@ -32,6 +32,20 @@
       "eligiblePatchZoneIds": ["attacker-spawn"]
     },
     {
+      "id": "mid-center-crossing",
+      "centerMeters": [1.954, 5.775, -25.277],
+      "sourceIds": ["mid-center-coverage"],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": ["central-vertical"]
+    },
+    {
+      "id": "mid-long-wall",
+      "centerMeters": [-0.362904, 5.775, -35.706939],
+      "sourceIds": ["mid-long-wall-coverage"],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": ["central-vertical"]
+    },
+    {
       "id": "western-vertical",
       "centerMeters": [-41.489, 1.237, -36.027],
       "sourceIds": ["rope-18"]
@@ -284,6 +298,16 @@
     }
   ],
   "assetGaps": [
+    {
+      "id": "mid-route-identity-panels",
+      "kind": "signage",
+      "targetZoneIds": ["mid-center-crossing", "mid-long-wall"],
+      "count": 2,
+      "nominalSizeMeters": [4.8, 1.1],
+      "minimumWallWidthMeters": 7.5,
+      "preferredHeight": "above-eye",
+      "brief": "Two unique, low-contrast Mid identity panels for currently empty traversal walls. Keep their silhouettes broad and readable, avoid text-heavy repetition, and do not cross the aiming band."
+    },
     {
       "id": "attacker-service-number-variants",
       "kind": "signage",

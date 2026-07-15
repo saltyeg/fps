@@ -72,6 +72,36 @@
       ]
     },
     {
+      "id": "mid-center-crossing",
+      "centerMeters": [
+        1.954,
+        5.775,
+        -25.277
+      ],
+      "sourceIds": [
+        "mid-center-coverage"
+      ],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": [
+        "central-vertical"
+      ]
+    },
+    {
+      "id": "mid-long-wall",
+      "centerMeters": [
+        -0.362904,
+        5.775,
+        -35.706939
+      ],
+      "sourceIds": [
+        "mid-long-wall-coverage"
+      ],
+      "assignPatches": false,
+      "eligiblePatchZoneIds": [
+        "central-vertical"
+      ]
+    },
+    {
       "id": "western-vertical",
       "centerMeters": [
         -41.489,
@@ -153,13 +183,13 @@
   "summary": {
     "approvedSourceAssetCount": 10,
     "approvedAssetPlacementCount": 20,
-    "plannedNewAssetCount": 21,
-    "totalPlannedPlacementCount": 41,
-    "targetUniqueAssetCount": 31,
+    "plannedNewAssetCount": 23,
+    "totalPlannedPlacementCount": 43,
+    "targetUniqueAssetCount": 33,
     "gameplayFacingWallPatchCount": 330,
     "baselineTreatedWallPatchCount": 330,
     "attackerAuthoredPlacementCount": 6,
-    "navigationRouteCount": 14,
+    "navigationRouteCount": 18,
     "navPathAssignedWallPatchCount": 330
   },
   "baselineWallTreatments": [
@@ -2804,6 +2834,50 @@
       "maximumContrast": 0.08
     }
   ],
+  "accentCoverageByZone": [
+    {
+      "zoneId": "attacker-spawn",
+      "wallPatchCount": 44,
+      "selectedPlacementCount": 6,
+      "maximumPlanarDistanceToPlacementMeters": 28.967637
+    },
+    {
+      "zoneId": "central-vertical",
+      "wallPatchCount": 47,
+      "selectedPlacementCount": 10,
+      "maximumPlanarDistanceToPlacementMeters": 12.086766
+    },
+    {
+      "zoneId": "defender-spawn",
+      "wallPatchCount": 25,
+      "selectedPlacementCount": 2,
+      "maximumPlanarDistanceToPlacementMeters": 27.433163
+    },
+    {
+      "zoneId": "eastern-vertical",
+      "wallPatchCount": 16,
+      "selectedPlacementCount": 6,
+      "maximumPlanarDistanceToPlacementMeters": 11.822053
+    },
+    {
+      "zoneId": "site-a",
+      "wallPatchCount": 59,
+      "selectedPlacementCount": 7,
+      "maximumPlanarDistanceToPlacementMeters": 33.815092
+    },
+    {
+      "zoneId": "site-b",
+      "wallPatchCount": 69,
+      "selectedPlacementCount": 7,
+      "maximumPlanarDistanceToPlacementMeters": 37.953588
+    },
+    {
+      "zoneId": "western-vertical",
+      "wallPatchCount": 70,
+      "selectedPlacementCount": 5,
+      "maximumPlanarDistanceToPlacementMeters": 23.553728
+    }
+  ],
   "intents": [
     {
       "id": "west-faultline-landmark",
@@ -2824,6 +2898,7 @@
         {
           "wallPatchId": "wall-6e265adfc7e6",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 12.115562,
           "localCenterMeters": [
             6.1,
             4.35
@@ -2852,6 +2927,8 @@
             "site-b": 125.697178,
             "attacker-west-branch": 142.119664,
             "attacker-east-branch": 173.52488,
+            "mid-center-crossing": 115.939128,
+            "mid-long-wall": 103.321714,
             "western-vertical": 26.663863,
             "central-vertical": 98.383912,
             "eastern-vertical": 57.889355
@@ -2860,6 +2937,7 @@
         {
           "wallPatchId": "wall-8f375d479257",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 7.201211,
           "localCenterMeters": [
             3.6,
             3.75
@@ -2888,6 +2966,8 @@
             "site-b": 111.42209,
             "attacker-west-branch": 127.844576,
             "attacker-east-branch": 159.249792,
+            "mid-center-crossing": 101.664041,
+            "mid-long-wall": 89.046627,
             "western-vertical": 12.129789,
             "central-vertical": 84.108824,
             "eastern-vertical": 62.609271
@@ -2896,6 +2976,7 @@
         {
           "wallPatchId": "wall-09cb8bd9f1b1",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 7.111198,
           "localCenterMeters": [
             3.6,
             3.75
@@ -2924,6 +3005,8 @@
             "site-b": 113.420814,
             "attacker-west-branch": 129.843301,
             "attacker-east-branch": 161.248517,
+            "mid-center-crossing": 103.662765,
+            "mid-long-wall": 91.045351,
             "western-vertical": 14.3875,
             "central-vertical": 86.107549,
             "eastern-vertical": 65.223735
@@ -2933,6 +3016,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-6e265adfc7e6",
         "zoneId": "western-vertical",
+        "wallWidthMeters": 12.115562,
         "localCenterMeters": [
           6.1,
           4.35
@@ -2961,6 +3045,8 @@
           "site-b": 125.697178,
           "attacker-west-branch": 142.119664,
           "attacker-east-branch": 173.52488,
+          "mid-center-crossing": 115.939128,
+          "mid-long-wall": 103.321714,
           "western-vertical": 26.663863,
           "central-vertical": 98.383912,
           "eastern-vertical": 57.889355
@@ -2986,6 +3072,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.9,
             10.1
@@ -3014,6 +3101,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -3022,6 +3111,7 @@
         {
           "wallPatchId": "wall-9e02e422615d",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.843544,
           "localCenterMeters": [
             3.9,
             4.6
@@ -3050,6 +3140,8 @@
             "site-b": 42.268439,
             "attacker-west-branch": 126.183849,
             "attacker-east-branch": 67.258039,
+            "mid-center-crossing": 4.399903,
+            "mid-long-wall": 15.269916,
             "western-vertical": 97.242158,
             "central-vertical": 26.457739,
             "eastern-vertical": 164.593985
@@ -3058,6 +3150,7 @@
         {
           "wallPatchId": "wall-92ed38dec367",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 5.415329,
           "localCenterMeters": [
             2.7,
             11.7
@@ -3086,6 +3179,8 @@
             "site-b": 62.81817,
             "attacker-west-branch": 138.40242,
             "attacker-east-branch": 92.572489,
+            "mid-center-crossing": 35.936731,
+            "mid-long-wall": 24.240549,
             "western-vertical": 70.719473,
             "central-vertical": 20.359506,
             "eastern-vertical": 138.071301
@@ -3095,6 +3190,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-ea8db15b02c3",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 7.850998,
         "localCenterMeters": [
           3.9,
           10.1
@@ -3123,6 +3219,8 @@
           "site-b": 58.252329,
           "attacker-west-branch": 142.817742,
           "attacker-east-branch": 83.891932,
+          "mid-center-crossing": 25.7408,
+          "mid-long-wall": 13.082019,
           "western-vertical": 78.477327,
           "central-vertical": 1.799999,
           "eastern-vertical": 145.829154
@@ -3148,6 +3246,7 @@
         {
           "wallPatchId": "wall-bc08293a14c8",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 24.59729,
           "localCenterMeters": [
             12.3,
             3.1
@@ -3176,6 +3275,8 @@
             "site-b": 140.074199,
             "attacker-west-branch": 11.535572,
             "attacker-east-branch": 67.419144,
+            "mid-center-crossing": 133.181813,
+            "mid-long-wall": 136.36364,
             "western-vertical": 120.796131,
             "central-vertical": 146.832256,
             "eastern-vertical": 188.147959
@@ -3184,6 +3285,7 @@
         {
           "wallPatchId": "wall-9aef7a020204",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 4.842514,
           "localCenterMeters": [
             2.4,
             3.1
@@ -3212,6 +3314,8 @@
             "site-b": 123.402929,
             "attacker-west-branch": 14.087028,
             "attacker-east-branch": 50.747874,
+            "mid-center-crossing": 116.510543,
+            "mid-long-wall": 119.69237,
             "western-vertical": 133.368178,
             "central-vertical": 130.160986,
             "eastern-vertical": 200.720005
@@ -3220,6 +3324,7 @@
         {
           "wallPatchId": "wall-580698053f97",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 17.220753,
           "localCenterMeters": [
             8.6,
             3.1
@@ -3248,6 +3353,8 @@
             "site-b": 119.238772,
             "attacker-west-branch": 19.617899,
             "attacker-east-branch": 46.43079,
+            "mid-center-crossing": 112.346386,
+            "mid-long-wall": 115.528213,
             "western-vertical": 138.899049,
             "central-vertical": 125.996828,
             "eastern-vertical": 206.250876
@@ -3256,6 +3363,7 @@
         {
           "wallPatchId": "wall-d1805709c431",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 10.289337,
           "localCenterMeters": [
             5.1,
             3.1
@@ -3284,6 +3392,8 @@
             "site-b": 142.204539,
             "attacker-west-branch": 8.345921,
             "attacker-east-branch": 69.549484,
+            "mid-center-crossing": 135.312153,
+            "mid-long-wall": 138.49398,
             "western-vertical": 115.63893,
             "central-vertical": 139.586125,
             "eastern-vertical": 182.990757
@@ -3293,6 +3403,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-bc08293a14c8",
         "zoneId": "attacker-spawn",
+        "wallWidthMeters": 24.59729,
         "localCenterMeters": [
           12.3,
           3.1
@@ -3321,6 +3432,8 @@
           "site-b": 140.074199,
           "attacker-west-branch": 11.535572,
           "attacker-east-branch": 67.419144,
+          "mid-center-crossing": 133.181813,
+          "mid-long-wall": 136.36364,
           "western-vertical": 120.796131,
           "central-vertical": 146.832256,
           "eastern-vertical": 188.147959
@@ -3346,6 +3459,7 @@
         {
           "wallPatchId": "wall-8b32141aa6e6",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 7.133039,
           "localCenterMeters": [
             3.6,
             3.1
@@ -3374,6 +3488,8 @@
             "site-b": 76.721086,
             "attacker-west-branch": 63.405184,
             "attacker-east-branch": 0.328752,
+            "mid-center-crossing": 69.828701,
+            "mid-long-wall": 73.010528,
             "western-vertical": 153.944558,
             "central-vertical": 83.479143,
             "eastern-vertical": 221.296385
@@ -3382,6 +3498,7 @@
         {
           "wallPatchId": "wall-a3ad6800aba3",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 4.007609,
           "localCenterMeters": [
             2,
             3.1
@@ -3410,6 +3527,8 @@
             "site-b": 79.463612,
             "attacker-west-branch": 58.556305,
             "attacker-east-branch": 9.363688,
+            "mid-center-crossing": 72.571226,
+            "mid-long-wall": 75.753054,
             "western-vertical": 156.687084,
             "central-vertical": 86.221669,
             "eastern-vertical": 224.038911
@@ -3418,6 +3537,7 @@
         {
           "wallPatchId": "wall-af56090606c9",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 15.662034,
           "localCenterMeters": [
             7.8,
             3.1
@@ -3446,6 +3566,8 @@
             "site-b": 63.554334,
             "attacker-west-branch": 73.070189,
             "attacker-east-branch": 14.23153,
+            "mid-center-crossing": 56.661948,
+            "mid-long-wall": 59.843775,
             "western-vertical": 140.777805,
             "central-vertical": 70.312391,
             "eastern-vertical": 208.129633
@@ -3454,6 +3576,7 @@
         {
           "wallPatchId": "wall-21e4886152a1",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 5.057434,
           "localCenterMeters": [
             2.5,
             3.1
@@ -3482,6 +3605,8 @@
             "site-b": 78.716964,
             "attacker-west-branch": 63.089399,
             "attacker-east-branch": 12.290526,
+            "mid-center-crossing": 71.824578,
+            "mid-long-wall": 75.006406,
             "western-vertical": 155.940436,
             "central-vertical": 85.475021,
             "eastern-vertical": 223.292263
@@ -3491,6 +3616,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-8b32141aa6e6",
         "zoneId": "attacker-spawn",
+        "wallWidthMeters": 7.133039,
         "localCenterMeters": [
           3.6,
           3.1
@@ -3519,6 +3645,8 @@
           "site-b": 76.721086,
           "attacker-west-branch": 63.405184,
           "attacker-east-branch": 0.328752,
+          "mid-center-crossing": 69.828701,
+          "mid-long-wall": 73.010528,
           "western-vertical": 153.944558,
           "central-vertical": 83.479143,
           "eastern-vertical": 221.296385
@@ -3544,6 +3672,7 @@
         {
           "wallPatchId": "wall-3bafc8c8013a",
           "zoneId": "site-a",
+          "wallWidthMeters": 11.224343,
           "localCenterMeters": [
             5.6,
             0.7
@@ -3572,6 +3701,8 @@
             "site-b": 116.108129,
             "attacker-west-branch": 66.098564,
             "attacker-east-branch": 125.832214,
+            "mid-center-crossing": 106.35008,
+            "mid-long-wall": 93.732666,
             "western-vertical": 64.847669,
             "central-vertical": 88.794864,
             "eastern-vertical": 132.199496
@@ -3580,6 +3711,7 @@
         {
           "wallPatchId": "wall-201d8472fe9c",
           "zoneId": "site-a",
+          "wallWidthMeters": 10.809861,
           "localCenterMeters": [
             5.4,
             0.7
@@ -3610,6 +3742,8 @@
             "site-b": 129.836291,
             "attacker-west-branch": 45.824029,
             "attacker-east-branch": 105.557679,
+            "mid-center-crossing": 120.078241,
+            "mid-long-wall": 107.460827,
             "western-vertical": 78.57583,
             "central-vertical": 102.523025,
             "eastern-vertical": 145.927657
@@ -3618,6 +3752,7 @@
         {
           "wallPatchId": "wall-64948b2b3287",
           "zoneId": "site-a",
+          "wallWidthMeters": 5.413014,
           "localCenterMeters": [
             2.7,
             5.7
@@ -3646,6 +3781,8 @@
             "site-b": 112.69148,
             "attacker-west-branch": 65.773304,
             "attacker-east-branch": 125.506954,
+            "mid-center-crossing": 102.933431,
+            "mid-long-wall": 90.316017,
             "western-vertical": 61.43102,
             "central-vertical": 85.378215,
             "eastern-vertical": 128.782847
@@ -3655,6 +3792,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-3bafc8c8013a",
         "zoneId": "site-a",
+        "wallWidthMeters": 11.224343,
         "localCenterMeters": [
           5.6,
           0.7
@@ -3683,6 +3821,8 @@
           "site-b": 116.108129,
           "attacker-west-branch": 66.098564,
           "attacker-east-branch": 125.832214,
+          "mid-center-crossing": 106.35008,
+          "mid-long-wall": 93.732666,
           "western-vertical": 64.847669,
           "central-vertical": 88.794864,
           "eastern-vertical": 132.199496
@@ -3708,6 +3848,7 @@
         {
           "wallPatchId": "wall-ab3693c4e00c",
           "zoneId": "site-a",
+          "wallWidthMeters": 5.890625,
           "localCenterMeters": [
             2.9,
             3.1
@@ -3738,6 +3879,8 @@
             "site-b": 105.615645,
             "attacker-west-branch": 73.794153,
             "attacker-east-branch": 133.527803,
+            "mid-center-crossing": 95.857595,
+            "mid-long-wall": 83.240181,
             "western-vertical": 54.355184,
             "central-vertical": 78.302379,
             "eastern-vertical": 121.707011
@@ -3746,6 +3889,7 @@
         {
           "wallPatchId": "wall-201d8472fe9c",
           "zoneId": "site-a",
+          "wallWidthMeters": 10.809861,
           "localCenterMeters": [
             5.4,
             3.1
@@ -3776,6 +3920,8 @@
             "site-b": 129.836291,
             "attacker-west-branch": 45.824029,
             "attacker-east-branch": 105.557679,
+            "mid-center-crossing": 120.078241,
+            "mid-long-wall": 107.460827,
             "western-vertical": 78.57583,
             "central-vertical": 102.523025,
             "eastern-vertical": 145.927657
@@ -3784,6 +3930,7 @@
         {
           "wallPatchId": "wall-77c7f71ea1bb",
           "zoneId": "site-a",
+          "wallWidthMeters": 5.794379,
           "localCenterMeters": [
             2.9,
             3.1
@@ -3814,6 +3961,8 @@
             "site-b": 93.055211,
             "attacker-west-branch": 83.670594,
             "attacker-east-branch": 143.404244,
+            "mid-center-crossing": 83.297162,
+            "mid-long-wall": 70.679748,
             "western-vertical": 41.794751,
             "central-vertical": 65.741946,
             "eastern-vertical": 109.146578
@@ -3822,6 +3971,7 @@
         {
           "wallPatchId": "wall-1ca043ab48c8",
           "zoneId": "site-a",
+          "wallWidthMeters": 27.197669,
           "localCenterMeters": [
             13.6,
             3.2
@@ -3852,6 +4002,8 @@
             "site-b": 147.066907,
             "attacker-west-branch": 59.752989,
             "attacker-east-branch": 119.486639,
+            "mid-center-crossing": 137.308858,
+            "mid-long-wall": 124.691444,
             "western-vertical": 95.806447,
             "central-vertical": 119.753642,
             "eastern-vertical": 163.158274
@@ -3861,6 +4013,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-ab3693c4e00c",
         "zoneId": "site-a",
+        "wallWidthMeters": 5.890625,
         "localCenterMeters": [
           2.9,
           3.1
@@ -3891,6 +4044,8 @@
           "site-b": 105.615645,
           "attacker-west-branch": 73.794153,
           "attacker-east-branch": 133.527803,
+          "mid-center-crossing": 95.857595,
+          "mid-long-wall": 83.240181,
           "western-vertical": 54.355184,
           "central-vertical": 78.302379,
           "eastern-vertical": 121.707011
@@ -3916,6 +4071,7 @@
         {
           "wallPatchId": "wall-4c3a22115bb8",
           "zoneId": "site-b",
+          "wallWidthMeters": 11.383219,
           "localCenterMeters": [
             5.7,
             3.1
@@ -3946,6 +4102,8 @@
             "site-b": 16.268849,
             "attacker-west-branch": 146.754445,
             "attacker-east-branch": 89.043228,
+            "mid-center-crossing": 55.459937,
+            "mid-long-wall": 57.991762,
             "western-vertical": 90.486193,
             "central-vertical": 57.951981,
             "eastern-vertical": 157.838021
@@ -3954,6 +4112,7 @@
         {
           "wallPatchId": "wall-0a0eec6592b6",
           "zoneId": "site-b",
+          "wallWidthMeters": 3.631523,
           "localCenterMeters": [
             1.8,
             3.1
@@ -3984,6 +4143,8 @@
             "site-b": 21.060065,
             "attacker-west-branch": 116.334806,
             "attacker-east-branch": 57.408996,
+            "mid-center-crossing": 24.047042,
+            "mid-long-wall": 26.578867,
             "western-vertical": 110.491398,
             "central-vertical": 37.047482,
             "eastern-vertical": 177.843225
@@ -3992,6 +4153,7 @@
         {
           "wallPatchId": "wall-3e8c064e4729",
           "zoneId": "site-b",
+          "wallWidthMeters": 5.697579,
           "localCenterMeters": [
             2.8,
             3.1
@@ -4022,6 +4184,8 @@
             "site-b": 21.692748,
             "attacker-west-branch": 124.229415,
             "attacker-east-branch": 65.303605,
+            "mid-center-crossing": 32.206786,
+            "mid-long-wall": 34.738611,
             "western-vertical": 108.758959,
             "central-vertical": 45.207226,
             "eastern-vertical": 176.110786
@@ -4030,6 +4194,7 @@
         {
           "wallPatchId": "wall-4d52b2d83e7e",
           "zoneId": "site-b",
+          "wallWidthMeters": 3.972511,
           "localCenterMeters": [
             2,
             3.1
@@ -4060,6 +4225,8 @@
             "site-b": 33.287093,
             "attacker-west-branch": 109.132474,
             "attacker-east-branch": 50.206664,
+            "mid-center-crossing": 28.274186,
+            "mid-long-wall": 31.161194,
             "western-vertical": 112.095224,
             "central-vertical": 41.629809,
             "eastern-vertical": 179.447051
@@ -4069,6 +4236,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-4c3a22115bb8",
         "zoneId": "site-b",
+        "wallWidthMeters": 11.383219,
         "localCenterMeters": [
           5.7,
           3.1
@@ -4099,6 +4267,8 @@
           "site-b": 16.268849,
           "attacker-west-branch": 146.754445,
           "attacker-east-branch": 89.043228,
+          "mid-center-crossing": 55.459937,
+          "mid-long-wall": 57.991762,
           "western-vertical": 90.486193,
           "central-vertical": 57.951981,
           "eastern-vertical": 157.838021
@@ -4124,6 +4294,7 @@
         {
           "wallPatchId": "wall-5d4f6e3a84cc",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 5.487305,
           "localCenterMeters": [
             2.7,
             3.1
@@ -4152,6 +4323,8 @@
             "site-b": 171.627762,
             "attacker-west-branch": 188.050249,
             "attacker-east-branch": 219.455465,
+            "mid-center-crossing": 161.869713,
+            "mid-long-wall": 149.252299,
             "western-vertical": 72.524691,
             "central-vertical": 144.314497,
             "eastern-vertical": 3.144133
@@ -4160,6 +4333,7 @@
         {
           "wallPatchId": "wall-7fb49d8ebd5c",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 6.783186,
           "localCenterMeters": [
             2.7,
             3.1
@@ -4188,6 +4362,8 @@
             "site-b": 174.591509,
             "attacker-west-branch": 191.013996,
             "attacker-east-branch": 222.419211,
+            "mid-center-crossing": 164.83346,
+            "mid-long-wall": 152.216046,
             "western-vertical": 75.488438,
             "central-vertical": 147.278244,
             "eastern-vertical": 1.30147
@@ -4196,6 +4372,7 @@
         {
           "wallPatchId": "wall-8e50b76cc3e5",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 25.167778,
           "localCenterMeters": [
             12.6,
             5.5
@@ -4224,6 +4401,8 @@
             "site-b": 159.491162,
             "attacker-west-branch": 175.913648,
             "attacker-east-branch": 207.318864,
+            "mid-center-crossing": 149.733113,
+            "mid-long-wall": 137.115699,
             "western-vertical": 60.388091,
             "central-vertical": 132.177897,
             "eastern-vertical": 15.135453
@@ -4233,6 +4412,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-5d4f6e3a84cc",
         "zoneId": "eastern-vertical",
+        "wallWidthMeters": 5.487305,
         "localCenterMeters": [
           2.7,
           3.1
@@ -4261,6 +4441,8 @@
           "site-b": 171.627762,
           "attacker-west-branch": 188.050249,
           "attacker-east-branch": 219.455465,
+          "mid-center-crossing": 161.869713,
+          "mid-long-wall": 149.252299,
           "western-vertical": 72.524691,
           "central-vertical": 144.314497,
           "eastern-vertical": 3.144133
@@ -4290,6 +4472,7 @@
         {
           "wallPatchId": "wall-f2845c437b30",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 2.409033,
           "localCenterMeters": [
             1.2,
             4.3
@@ -4318,6 +4501,8 @@
             "site-b": 115.529642,
             "attacker-west-branch": 131.952128,
             "attacker-east-branch": 163.357344,
+            "mid-center-crossing": 105.771592,
+            "mid-long-wall": 93.154178,
             "western-vertical": 16.428471,
             "central-vertical": 88.216376,
             "eastern-vertical": 58.066878
@@ -4326,6 +4511,7 @@
         {
           "wallPatchId": "wall-6e265adfc7e6",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 12.115562,
           "localCenterMeters": [
             6.1,
             4.3
@@ -4354,6 +4540,8 @@
             "site-b": 125.697178,
             "attacker-west-branch": 142.119664,
             "attacker-east-branch": 173.52488,
+            "mid-center-crossing": 115.939128,
+            "mid-long-wall": 103.321714,
             "western-vertical": 26.663863,
             "central-vertical": 98.383912,
             "eastern-vertical": 57.889355
@@ -4362,6 +4550,7 @@
         {
           "wallPatchId": "wall-92c52b617ef9",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 5.384044,
           "localCenterMeters": [
             2.7,
             4.3
@@ -4390,6 +4579,8 @@
             "site-b": 119.366381,
             "attacker-west-branch": 135.788868,
             "attacker-east-branch": 167.194084,
+            "mid-center-crossing": 109.608332,
+            "mid-long-wall": 96.990918,
             "western-vertical": 20.333067,
             "central-vertical": 92.053116,
             "eastern-vertical": 60.645305
@@ -4399,6 +4590,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-f2845c437b30",
         "zoneId": "western-vertical",
+        "wallWidthMeters": 2.409033,
         "localCenterMeters": [
           1.2,
           4.3
@@ -4427,6 +4619,8 @@
           "site-b": 115.529642,
           "attacker-west-branch": 131.952128,
           "attacker-east-branch": 163.357344,
+          "mid-center-crossing": 105.771592,
+          "mid-long-wall": 93.154178,
           "western-vertical": 16.428471,
           "central-vertical": 88.216376,
           "eastern-vertical": 58.066878
@@ -4456,6 +4650,7 @@
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.9,
             4.3
@@ -4484,6 +4679,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -4492,6 +4689,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.9,
             10.1
@@ -4520,6 +4718,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -4528,6 +4728,7 @@
         {
           "wallPatchId": "wall-550d26b4cbdd",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 11.786538,
           "localCenterMeters": [
             5.9,
             10.1
@@ -4558,6 +4759,8 @@
             "site-b": 131.87666,
             "attacker-west-branch": 148.299146,
             "attacker-east-branch": 179.704362,
+            "mid-center-crossing": 122.11861,
+            "mid-long-wall": 109.501197,
             "western-vertical": 32.843345,
             "central-vertical": 2.68329,
             "eastern-vertical": 69.305604
@@ -4567,6 +4770,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-78bb4f32d013",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 3.805016,
         "localCenterMeters": [
           1.9,
           4.3
@@ -4595,6 +4799,8 @@
           "site-b": 48.741921,
           "attacker-west-branch": 133.307334,
           "attacker-east-branch": 74.381524,
+          "mid-center-crossing": 18.157615,
+          "mid-long-wall": 8.816248,
           "western-vertical": 80.938265,
           "central-vertical": 12.466271,
           "eastern-vertical": 148.290093
@@ -4624,6 +4830,7 @@
         {
           "wallPatchId": "wall-7fb49d8ebd5c",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 6.783186,
           "localCenterMeters": [
             3.3,
             4.6
@@ -4652,6 +4859,8 @@
             "site-b": 174.591509,
             "attacker-west-branch": 191.013996,
             "attacker-east-branch": 222.419211,
+            "mid-center-crossing": 164.83346,
+            "mid-long-wall": 152.216046,
             "western-vertical": 75.488438,
             "central-vertical": 147.278244,
             "eastern-vertical": 1.30147
@@ -4660,6 +4869,7 @@
         {
           "wallPatchId": "wall-5d4f6e3a84cc",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 5.487305,
           "localCenterMeters": [
             2.7,
             4.6
@@ -4688,6 +4898,8 @@
             "site-b": 171.627762,
             "attacker-west-branch": 188.050249,
             "attacker-east-branch": 219.455465,
+            "mid-center-crossing": 161.869713,
+            "mid-long-wall": 149.252299,
             "western-vertical": 72.524691,
             "central-vertical": 144.314497,
             "eastern-vertical": 3.144133
@@ -4696,6 +4908,7 @@
         {
           "wallPatchId": "wall-efd4f65e66f9",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 9.91317,
           "localCenterMeters": [
             5,
             4.6
@@ -4726,6 +4939,8 @@
             "site-b": 171.613033,
             "attacker-west-branch": 188.035519,
             "attacker-east-branch": 219.440735,
+            "mid-center-crossing": 161.854983,
+            "mid-long-wall": 149.237569,
             "western-vertical": 72.509961,
             "central-vertical": 144.299767,
             "eastern-vertical": 3.163556
@@ -4735,6 +4950,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-7fb49d8ebd5c",
         "zoneId": "eastern-vertical",
+        "wallWidthMeters": 6.783186,
         "localCenterMeters": [
           3.3,
           4.6
@@ -4763,6 +4979,8 @@
           "site-b": 174.591509,
           "attacker-west-branch": 191.013996,
           "attacker-east-branch": 222.419211,
+          "mid-center-crossing": 164.83346,
+          "mid-long-wall": 152.216046,
           "western-vertical": 75.488438,
           "central-vertical": 147.278244,
           "eastern-vertical": 1.30147
@@ -4792,6 +5010,7 @@
         {
           "wallPatchId": "wall-64948b2b3287",
           "zoneId": "site-a",
+          "wallWidthMeters": 5.413014,
           "localCenterMeters": [
             2.75,
             5.5
@@ -4820,6 +5039,8 @@
             "site-b": 112.69148,
             "attacker-west-branch": 65.773304,
             "attacker-east-branch": 125.506954,
+            "mid-center-crossing": 102.933431,
+            "mid-long-wall": 90.316017,
             "western-vertical": 61.43102,
             "central-vertical": 85.378215,
             "eastern-vertical": 128.782847
@@ -4828,6 +5049,7 @@
         {
           "wallPatchId": "wall-3bafc8c8013a",
           "zoneId": "site-a",
+          "wallWidthMeters": 11.224343,
           "localCenterMeters": [
             5.65,
             0.6
@@ -4856,6 +5078,8 @@
             "site-b": 116.108129,
             "attacker-west-branch": 66.098564,
             "attacker-east-branch": 125.832214,
+            "mid-center-crossing": 106.35008,
+            "mid-long-wall": 93.732666,
             "western-vertical": 64.847669,
             "central-vertical": 88.794864,
             "eastern-vertical": 132.199496
@@ -4864,6 +5088,7 @@
         {
           "wallPatchId": "wall-201d8472fe9c",
           "zoneId": "site-a",
+          "wallWidthMeters": 10.809861,
           "localCenterMeters": [
             5.45,
             0.6
@@ -4894,6 +5119,8 @@
             "site-b": 129.836291,
             "attacker-west-branch": 45.824029,
             "attacker-east-branch": 105.557679,
+            "mid-center-crossing": 120.078241,
+            "mid-long-wall": 107.460827,
             "western-vertical": 78.57583,
             "central-vertical": 102.523025,
             "eastern-vertical": 145.927657
@@ -4903,6 +5130,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-64948b2b3287",
         "zoneId": "site-a",
+        "wallWidthMeters": 5.413014,
         "localCenterMeters": [
           2.75,
           5.5
@@ -4931,6 +5159,8 @@
           "site-b": 112.69148,
           "attacker-west-branch": 65.773304,
           "attacker-east-branch": 125.506954,
+          "mid-center-crossing": 102.933431,
+          "mid-long-wall": 90.316017,
           "western-vertical": 61.43102,
           "central-vertical": 85.378215,
           "eastern-vertical": 128.782847
@@ -4960,6 +5190,7 @@
         {
           "wallPatchId": "wall-1e2d99396b2e",
           "zoneId": "site-b",
+          "wallWidthMeters": 7.188096,
           "localCenterMeters": [
             3.55,
             0.6
@@ -4988,6 +5219,8 @@
             "site-b": 11.555364,
             "attacker-west-branch": 144.363287,
             "attacker-east-branch": 85.437477,
+            "mid-center-crossing": 53.55549,
+            "mid-long-wall": 56.087315,
             "western-vertical": 100.881094,
             "central-vertical": 66.55593,
             "eastern-vertical": 168.232921
@@ -4996,6 +5229,7 @@
         {
           "wallPatchId": "wall-8816e87b9e4b",
           "zoneId": "site-b",
+          "wallWidthMeters": 13.007942,
           "localCenterMeters": [
             6.55,
             0.6
@@ -5024,6 +5258,8 @@
             "site-b": 13.73069,
             "attacker-west-branch": 141.770341,
             "attacker-east-branch": 82.844531,
+            "mid-center-crossing": 50.962544,
+            "mid-long-wall": 53.494369,
             "western-vertical": 110.205131,
             "central-vertical": 63.962984,
             "eastern-vertical": 177.556958
@@ -5032,6 +5268,7 @@
         {
           "wallPatchId": "wall-d6f003ef03da",
           "zoneId": "site-b",
+          "wallWidthMeters": 4.218948,
           "localCenterMeters": [
             2.15,
             0.6
@@ -5060,6 +5297,8 @@
             "site-b": 12.530463,
             "attacker-west-branch": 145.594949,
             "attacker-east-branch": 86.669139,
+            "mid-center-crossing": 54.787152,
+            "mid-long-wall": 57.318977,
             "western-vertical": 104.14234,
             "central-vertical": 67.787592,
             "eastern-vertical": 171.494167
@@ -5069,6 +5308,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-1e2d99396b2e",
         "zoneId": "site-b",
+        "wallWidthMeters": 7.188096,
         "localCenterMeters": [
           3.55,
           0.6
@@ -5097,6 +5337,8 @@
           "site-b": 11.555364,
           "attacker-west-branch": 144.363287,
           "attacker-east-branch": 85.437477,
+          "mid-center-crossing": 53.55549,
+          "mid-long-wall": 56.087315,
           "western-vertical": 100.881094,
           "central-vertical": 66.55593,
           "eastern-vertical": 168.232921
@@ -5126,6 +5368,7 @@
         {
           "wallPatchId": "wall-92ed38dec367",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 5.415329,
           "localCenterMeters": [
             2.75,
             8
@@ -5154,6 +5397,8 @@
             "site-b": 62.81817,
             "attacker-west-branch": 138.40242,
             "attacker-east-branch": 92.572489,
+            "mid-center-crossing": 35.936731,
+            "mid-long-wall": 24.240549,
             "western-vertical": 70.719473,
             "central-vertical": 20.359506,
             "eastern-vertical": 138.071301
@@ -5162,6 +5407,7 @@
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.95,
             0.6
@@ -5190,6 +5436,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -5198,6 +5446,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.95,
             6.4
@@ -5226,6 +5475,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -5235,6 +5486,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-92ed38dec367",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 5.415329,
         "localCenterMeters": [
           2.75,
           8
@@ -5263,6 +5515,8 @@
           "site-b": 62.81817,
           "attacker-west-branch": 138.40242,
           "attacker-east-branch": 92.572489,
+          "mid-center-crossing": 35.936731,
+          "mid-long-wall": 24.240549,
           "western-vertical": 70.719473,
           "central-vertical": 20.359506,
           "eastern-vertical": 138.071301
@@ -5292,6 +5546,7 @@
         {
           "wallPatchId": "wall-6f9c858537c3",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 4.366442,
           "localCenterMeters": [
             2.15,
             0.6
@@ -5320,6 +5575,8 @@
             "site-b": 111.619221,
             "attacker-west-branch": 128.041707,
             "attacker-east-branch": 159.446923,
+            "mid-center-crossing": 101.861172,
+            "mid-long-wall": 89.243758,
             "western-vertical": 8.969895,
             "central-vertical": 84.305956,
             "eastern-vertical": 71.140626
@@ -5328,6 +5585,7 @@
         {
           "wallPatchId": "wall-fec7a10f09af",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 6.556522,
           "localCenterMeters": [
             3.25,
             0.6
@@ -5358,6 +5616,8 @@
             "site-b": 99.681948,
             "attacker-west-branch": 116.104435,
             "attacker-east-branch": 147.509651,
+            "mid-center-crossing": 89.923899,
+            "mid-long-wall": 77.306485,
             "western-vertical": 11.07599,
             "central-vertical": 72.368683,
             "eastern-vertical": 80.643832
@@ -5366,6 +5626,7 @@
         {
           "wallPatchId": "wall-48bcfafddc3c",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 13.919435,
           "localCenterMeters": [
             6.95,
             0.6
@@ -5394,6 +5655,8 @@
             "site-b": 97.688791,
             "attacker-west-branch": 114.111277,
             "attacker-east-branch": 145.516493,
+            "mid-center-crossing": 87.930742,
+            "mid-long-wall": 75.313328,
             "western-vertical": 9.637712,
             "central-vertical": 70.375526,
             "eastern-vertical": 76.870556
@@ -5403,6 +5666,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-6f9c858537c3",
         "zoneId": "western-vertical",
+        "wallWidthMeters": 4.366442,
         "localCenterMeters": [
           2.15,
           0.6
@@ -5431,6 +5695,8 @@
           "site-b": 111.619221,
           "attacker-west-branch": 128.041707,
           "attacker-east-branch": 159.446923,
+          "mid-center-crossing": 101.861172,
+          "mid-long-wall": 89.243758,
           "western-vertical": 8.969895,
           "central-vertical": 84.305956,
           "eastern-vertical": 71.140626
@@ -5460,6 +5726,7 @@
         {
           "wallPatchId": "wall-1dbf527d3966",
           "zoneId": "site-a",
+          "wallWidthMeters": 1.650009,
           "localCenterMeters": [
             0.8,
             2.45
@@ -5488,6 +5755,8 @@
             "site-b": 112.04676,
             "attacker-west-branch": 62.777209,
             "attacker-east-branch": 122.510859,
+            "mid-center-crossing": 102.288711,
+            "mid-long-wall": 89.671297,
             "western-vertical": 60.7863,
             "central-vertical": 84.733495,
             "eastern-vertical": 128.138127
@@ -5496,6 +5765,7 @@
         {
           "wallPatchId": "wall-3bafc8c8013a",
           "zoneId": "site-a",
+          "wallWidthMeters": 11.224343,
           "localCenterMeters": [
             5.6,
             2.55
@@ -5524,6 +5794,8 @@
             "site-b": 116.108129,
             "attacker-west-branch": 66.098564,
             "attacker-east-branch": 125.832214,
+            "mid-center-crossing": 106.35008,
+            "mid-long-wall": 93.732666,
             "western-vertical": 64.847669,
             "central-vertical": 88.794864,
             "eastern-vertical": 132.199496
@@ -5532,6 +5804,7 @@
         {
           "wallPatchId": "wall-5a56e1a3a56b",
           "zoneId": "site-a",
+          "wallWidthMeters": 8.992145,
           "localCenterMeters": [
             4.5,
             3.35
@@ -5560,6 +5833,8 @@
             "site-b": 118.839184,
             "attacker-west-branch": 60.73249,
             "attacker-east-branch": 120.46614,
+            "mid-center-crossing": 109.081135,
+            "mid-long-wall": 96.463721,
             "western-vertical": 67.578724,
             "central-vertical": 91.525919,
             "eastern-vertical": 134.930551
@@ -5569,6 +5844,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-1dbf527d3966",
         "zoneId": "site-a",
+        "wallWidthMeters": 1.650009,
         "localCenterMeters": [
           0.8,
           2.45
@@ -5597,6 +5873,8 @@
           "site-b": 112.04676,
           "attacker-west-branch": 62.777209,
           "attacker-east-branch": 122.510859,
+          "mid-center-crossing": 102.288711,
+          "mid-long-wall": 89.671297,
           "western-vertical": 60.7863,
           "central-vertical": 84.733495,
           "eastern-vertical": 128.138127
@@ -5626,6 +5904,7 @@
         {
           "wallPatchId": "wall-c1315ea8f80f",
           "zoneId": "site-b",
+          "wallWidthMeters": 1.814987,
           "localCenterMeters": [
             0.9,
             2.55
@@ -5654,6 +5933,8 @@
             "site-b": 2.88007,
             "attacker-west-branch": 133.975276,
             "attacker-east-branch": 75.049466,
+            "mid-center-crossing": 43.16748,
+            "mid-long-wall": 45.699305,
             "western-vertical": 104.341179,
             "central-vertical": 56.16792,
             "eastern-vertical": 171.693006
@@ -5662,6 +5943,7 @@
         {
           "wallPatchId": "wall-1e2d99396b2e",
           "zoneId": "site-b",
+          "wallWidthMeters": 7.188096,
           "localCenterMeters": [
             3.6,
             2.55
@@ -5690,6 +5972,8 @@
             "site-b": 11.555364,
             "attacker-west-branch": 144.363287,
             "attacker-east-branch": 85.437477,
+            "mid-center-crossing": 53.55549,
+            "mid-long-wall": 56.087315,
             "western-vertical": 100.881094,
             "central-vertical": 66.55593,
             "eastern-vertical": 168.232921
@@ -5698,6 +5982,7 @@
         {
           "wallPatchId": "wall-8816e87b9e4b",
           "zoneId": "site-b",
+          "wallWidthMeters": 13.007942,
           "localCenterMeters": [
             6.5,
             2.55
@@ -5726,6 +6011,8 @@
             "site-b": 13.73069,
             "attacker-west-branch": 141.770341,
             "attacker-east-branch": 82.844531,
+            "mid-center-crossing": 50.962544,
+            "mid-long-wall": 53.494369,
             "western-vertical": 110.205131,
             "central-vertical": 63.962984,
             "eastern-vertical": 177.556958
@@ -5735,6 +6022,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-c1315ea8f80f",
         "zoneId": "site-b",
+        "wallWidthMeters": 1.814987,
         "localCenterMeters": [
           0.9,
           2.55
@@ -5763,6 +6051,8 @@
           "site-b": 2.88007,
           "attacker-west-branch": 133.975276,
           "attacker-east-branch": 75.049466,
+          "mid-center-crossing": 43.16748,
+          "mid-long-wall": 45.699305,
           "western-vertical": 104.341179,
           "central-vertical": 56.16792,
           "eastern-vertical": 171.693006
@@ -5792,6 +6082,7 @@
         {
           "wallPatchId": "wall-636b8ca3ac31",
           "zoneId": "defender-spawn",
+          "wallWidthMeters": 19.4944,
           "localCenterMeters": [
             9.7,
             0.65
@@ -5820,6 +6111,8 @@
             "site-b": 72.980527,
             "attacker-west-branch": 116.424415,
             "attacker-east-branch": 121.546527,
+            "mid-center-crossing": 63.960776,
+            "mid-long-wall": 51.343362,
             "western-vertical": 48.83957,
             "central-vertical": 46.40556,
             "eastern-vertical": 116.191397
@@ -5828,6 +6121,7 @@
         {
           "wallPatchId": "wall-55f5daf29f8e",
           "zoneId": "defender-spawn",
+          "wallWidthMeters": 15.886236,
           "localCenterMeters": [
             7.9,
             0.65
@@ -5856,6 +6150,8 @@
             "site-b": 70.663835,
             "attacker-west-branch": 120.41015,
             "attacker-east-branch": 119.229835,
+            "mid-center-crossing": 61.644084,
+            "mid-long-wall": 49.02667,
             "western-vertical": 52.825305,
             "central-vertical": 44.088868,
             "eastern-vertical": 120.177133
@@ -5864,6 +6160,7 @@
         {
           "wallPatchId": "wall-4c58ee0580eb",
           "zoneId": "defender-spawn",
+          "wallWidthMeters": 9.552353,
           "localCenterMeters": [
             4.8,
             0.65
@@ -5892,6 +6189,8 @@
             "site-b": 78.68463,
             "attacker-west-branch": 126.063586,
             "attacker-east-branch": 127.250629,
+            "mid-center-crossing": 69.664878,
+            "mid-long-wall": 57.047464,
             "western-vertical": 58.478741,
             "central-vertical": 52.109662,
             "eastern-vertical": 125.830568
@@ -5901,6 +6200,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-636b8ca3ac31",
         "zoneId": "defender-spawn",
+        "wallWidthMeters": 19.4944,
         "localCenterMeters": [
           9.7,
           0.65
@@ -5929,6 +6229,8 @@
           "site-b": 72.980527,
           "attacker-west-branch": 116.424415,
           "attacker-east-branch": 121.546527,
+          "mid-center-crossing": 63.960776,
+          "mid-long-wall": 51.343362,
           "western-vertical": 48.83957,
           "central-vertical": 46.40556,
           "eastern-vertical": 116.191397
@@ -5958,6 +6260,7 @@
         {
           "wallPatchId": "wall-efb3fba09211",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 2.131465,
           "localCenterMeters": [
             1.05,
             2.7
@@ -5986,6 +6289,8 @@
             "site-b": 44.967085,
             "attacker-west-branch": 129.532498,
             "attacker-east-branch": 70.606688,
+            "mid-center-crossing": 14.3993,
+            "mid-long-wall": 6.796132,
             "western-vertical": 83.830836,
             "central-vertical": 14.067806,
             "eastern-vertical": 151.182664
@@ -5994,6 +6299,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.95,
             8.5
@@ -6022,6 +6328,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -6030,6 +6338,7 @@
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.95,
             2.7
@@ -6058,6 +6367,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -6067,6 +6378,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-efb3fba09211",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 2.131465,
         "localCenterMeters": [
           1.05,
           2.7
@@ -6095,6 +6407,8 @@
           "site-b": 44.967085,
           "attacker-west-branch": 129.532498,
           "attacker-east-branch": 70.606688,
+          "mid-center-crossing": 14.3993,
+          "mid-long-wall": 6.796132,
           "western-vertical": 83.830836,
           "central-vertical": 14.067806,
           "eastern-vertical": 151.182664
@@ -6124,6 +6438,7 @@
         {
           "wallPatchId": "wall-5a56e1a3a56b",
           "zoneId": "site-a",
+          "wallWidthMeters": 8.992145,
           "localCenterMeters": [
             4.45,
             3.5
@@ -6152,6 +6467,8 @@
             "site-b": 118.839184,
             "attacker-west-branch": 60.73249,
             "attacker-east-branch": 120.46614,
+            "mid-center-crossing": 109.081135,
+            "mid-long-wall": 96.463721,
             "western-vertical": 67.578724,
             "central-vertical": 91.525919,
             "eastern-vertical": 134.930551
@@ -6160,6 +6477,7 @@
         {
           "wallPatchId": "wall-3bafc8c8013a",
           "zoneId": "site-a",
+          "wallWidthMeters": 11.224343,
           "localCenterMeters": [
             5.65,
             2.7
@@ -6188,6 +6506,8 @@
             "site-b": 116.108129,
             "attacker-west-branch": 66.098564,
             "attacker-east-branch": 125.832214,
+            "mid-center-crossing": 106.35008,
+            "mid-long-wall": 93.732666,
             "western-vertical": 64.847669,
             "central-vertical": 88.794864,
             "eastern-vertical": 132.199496
@@ -6196,6 +6516,7 @@
         {
           "wallPatchId": "wall-a71865abfff5",
           "zoneId": "site-a",
+          "wallWidthMeters": 3.391309,
           "localCenterMeters": [
             1.65,
             2.7
@@ -6224,6 +6545,8 @@
             "site-b": 107.351883,
             "attacker-west-branch": 66.589595,
             "attacker-east-branch": 126.323245,
+            "mid-center-crossing": 97.593833,
+            "mid-long-wall": 84.976419,
             "western-vertical": 56.091422,
             "central-vertical": 80.038617,
             "eastern-vertical": 123.443249
@@ -6233,6 +6556,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-5a56e1a3a56b",
         "zoneId": "site-a",
+        "wallWidthMeters": 8.992145,
         "localCenterMeters": [
           4.45,
           3.5
@@ -6261,6 +6585,8 @@
           "site-b": 118.839184,
           "attacker-west-branch": 60.73249,
           "attacker-east-branch": 120.46614,
+          "mid-center-crossing": 109.081135,
+          "mid-long-wall": 96.463721,
           "western-vertical": 67.578724,
           "central-vertical": 91.525919,
           "eastern-vertical": 134.930551
@@ -6269,6 +6595,350 @@
     }
   ],
   "assetGapIntents": [
+    {
+      "id": "mid-route-identity-panels-1",
+      "assetGapId": "mid-route-identity-panels",
+      "kind": "signage",
+      "targetZoneId": "mid-center-crossing",
+      "clusterId": "mid-center-crossing",
+      "sizeMeters": [
+        4.8,
+        1.1
+      ],
+      "preferredHeight": "above-eye",
+      "minimumWallWidthMeters": 7.5,
+      "rationale": "Two unique, low-contrast Mid identity panels for currently empty traversal walls. Keep their silhouettes broad and readable, avoid text-heavy repetition, and do not cross the aiming band.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-9e02e422615d",
+          "zoneId": "central-vertical",
+          "wallWidthMeters": 7.843544,
+          "localCenterMeters": [
+            3.9,
+            3.05
+          ],
+          "worldCenterMeters": [
+            6.672418,
+            5.525,
+            -24.467741
+          ],
+          "sizeMeters": [
+            4.8,
+            1.1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.6
+          ],
+          "score": 0.211096,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [],
+          "routeDistancesMeters": {
+            "attacker-spawn": 95.722052,
+            "defender-spawn": 62.185051,
+            "site-a": 105.899963,
+            "site-b": 42.268439,
+            "attacker-west-branch": 126.183849,
+            "attacker-east-branch": 67.258039,
+            "mid-center-crossing": 4.399903,
+            "mid-long-wall": 15.269916,
+            "western-vertical": 97.242158,
+            "central-vertical": 26.457739,
+            "eastern-vertical": 164.593985
+          }
+        },
+        {
+          "wallPatchId": "wall-b81af3b680f2",
+          "zoneId": "central-vertical",
+          "wallWidthMeters": 16.05057,
+          "localCenterMeters": [
+            8,
+            3.85
+          ],
+          "worldCenterMeters": [
+            -0.352889,
+            6.325,
+            -35.681661
+          ],
+          "sizeMeters": [
+            4.8,
+            1.1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.536943,
+            3.636943
+          ],
+          "score": 0.283349,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [],
+          "routeDistancesMeters": {
+            "attacker-spawn": 100.455199,
+            "defender-spawn": 53.806143,
+            "site-a": 97.521055,
+            "site-b": 46.351583,
+            "attacker-west-branch": 130.916997,
+            "attacker-east-branch": 71.991187,
+            "mid-center-crossing": 10.038987,
+            "mid-long-wall": 0.021717,
+            "western-vertical": 88.86325,
+            "central-vertical": 17.812577,
+            "eastern-vertical": 156.215077
+          }
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
+          "localCenterMeters": [
+            3.9,
+            8.85
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            6.375,
+            -48.354526
+          ],
+          "sizeMeters": [
+            4.8,
+            1.1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.525,
+            3.625
+          ],
+          "score": 0.371342,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [],
+          "routeDistancesMeters": {
+            "attacker-spawn": 112.355945,
+            "defender-spawn": 43.42022,
+            "site-a": 87.135132,
+            "site-b": 58.252329,
+            "attacker-west-branch": 142.817742,
+            "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
+            "western-vertical": 78.477327,
+            "central-vertical": 1.799999,
+            "eastern-vertical": 145.829154
+          }
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-9e02e422615d",
+        "zoneId": "central-vertical",
+        "wallWidthMeters": 7.843544,
+        "localCenterMeters": [
+          3.9,
+          3.05
+        ],
+        "worldCenterMeters": [
+          6.672418,
+          5.525,
+          -24.467741
+        ],
+        "sizeMeters": [
+          4.8,
+          1.1
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          3.6
+        ],
+        "score": 0.211096,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": [],
+        "routeDistancesMeters": {
+          "attacker-spawn": 95.722052,
+          "defender-spawn": 62.185051,
+          "site-a": 105.899963,
+          "site-b": 42.268439,
+          "attacker-west-branch": 126.183849,
+          "attacker-east-branch": 67.258039,
+          "mid-center-crossing": 4.399903,
+          "mid-long-wall": 15.269916,
+          "western-vertical": 97.242158,
+          "central-vertical": 26.457739,
+          "eastern-vertical": 164.593985
+        }
+      }
+    },
+    {
+      "id": "mid-route-identity-panels-2",
+      "assetGapId": "mid-route-identity-panels",
+      "kind": "signage",
+      "targetZoneId": "mid-long-wall",
+      "clusterId": "central-vertical",
+      "sizeMeters": [
+        4.8,
+        1.1
+      ],
+      "preferredHeight": "above-eye",
+      "minimumWallWidthMeters": 7.5,
+      "rationale": "Two unique, low-contrast Mid identity panels for currently empty traversal walls. Keep their silhouettes broad and readable, avoid text-heavy repetition, and do not cross the aiming band.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-b81af3b680f2",
+          "zoneId": "central-vertical",
+          "wallWidthMeters": 16.05057,
+          "localCenterMeters": [
+            8,
+            3.85
+          ],
+          "worldCenterMeters": [
+            -0.352889,
+            6.325,
+            -35.681661
+          ],
+          "sizeMeters": [
+            4.8,
+            1.1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.536943,
+            3.636943
+          ],
+          "score": 0.026433,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [],
+          "routeDistancesMeters": {
+            "attacker-spawn": 100.455199,
+            "defender-spawn": 53.806143,
+            "site-a": 97.521055,
+            "site-b": 46.351583,
+            "attacker-west-branch": 130.916997,
+            "attacker-east-branch": 71.991187,
+            "mid-center-crossing": 10.038987,
+            "mid-long-wall": 0.021717,
+            "western-vertical": 88.86325,
+            "central-vertical": 17.812577,
+            "eastern-vertical": 156.215077
+          }
+        },
+        {
+          "wallPatchId": "wall-9e02e422615d",
+          "zoneId": "central-vertical",
+          "wallWidthMeters": 7.843544,
+          "localCenterMeters": [
+            3.9,
+            3.05
+          ],
+          "worldCenterMeters": [
+            6.672418,
+            5.525,
+            -24.467741
+          ],
+          "sizeMeters": [
+            4.8,
+            1.1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.6
+          ],
+          "score": 0.184448,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [],
+          "routeDistancesMeters": {
+            "attacker-spawn": 95.722052,
+            "defender-spawn": 62.185051,
+            "site-a": 105.899963,
+            "site-b": 42.268439,
+            "attacker-west-branch": 126.183849,
+            "attacker-east-branch": 67.258039,
+            "mid-center-crossing": 4.399903,
+            "mid-long-wall": 15.269916,
+            "western-vertical": 97.242158,
+            "central-vertical": 26.457739,
+            "eastern-vertical": 164.593985
+          }
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
+          "localCenterMeters": [
+            3.9,
+            8.85
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            6.375,
+            -48.354526
+          ],
+          "sizeMeters": [
+            4.8,
+            1.1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.525,
+            3.625
+          ],
+          "score": 0.245935,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [],
+          "routeDistancesMeters": {
+            "attacker-spawn": 112.355945,
+            "defender-spawn": 43.42022,
+            "site-a": 87.135132,
+            "site-b": 58.252329,
+            "attacker-west-branch": 142.817742,
+            "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
+            "western-vertical": 78.477327,
+            "central-vertical": 1.799999,
+            "eastern-vertical": 145.829154
+          }
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-b81af3b680f2",
+        "zoneId": "central-vertical",
+        "wallWidthMeters": 16.05057,
+        "localCenterMeters": [
+          8,
+          3.85
+        ],
+        "worldCenterMeters": [
+          -0.352889,
+          6.325,
+          -35.681661
+        ],
+        "sizeMeters": [
+          4.8,
+          1.1
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.536943,
+          3.636943
+        ],
+        "score": 0.026433,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": [],
+        "routeDistancesMeters": {
+          "attacker-spawn": 100.455199,
+          "defender-spawn": 53.806143,
+          "site-a": 97.521055,
+          "site-b": 46.351583,
+          "attacker-west-branch": 130.916997,
+          "attacker-east-branch": 71.991187,
+          "mid-center-crossing": 10.038987,
+          "mid-long-wall": 0.021717,
+          "western-vertical": 88.86325,
+          "central-vertical": 17.812577,
+          "eastern-vertical": 156.215077
+        }
+      }
+    },
     {
       "id": "attacker-service-number-variants-1",
       "assetGapId": "attacker-service-number-variants",
@@ -6285,6 +6955,7 @@
         {
           "wallPatchId": "wall-d1805709c431",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 10.289337,
           "localCenterMeters": [
             5.1,
             3.1
@@ -6313,6 +6984,8 @@
             "site-b": 142.204539,
             "attacker-west-branch": 8.345921,
             "attacker-east-branch": 69.549484,
+            "mid-center-crossing": 135.312153,
+            "mid-long-wall": 138.49398,
             "western-vertical": 115.63893,
             "central-vertical": 139.586125,
             "eastern-vertical": 182.990757
@@ -6321,6 +6994,7 @@
         {
           "wallPatchId": "wall-bc08293a14c8",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 24.59729,
           "localCenterMeters": [
             12.3,
             3.1
@@ -6349,6 +7023,8 @@
             "site-b": 140.074199,
             "attacker-west-branch": 11.535572,
             "attacker-east-branch": 67.419144,
+            "mid-center-crossing": 133.181813,
+            "mid-long-wall": 136.36364,
             "western-vertical": 120.796131,
             "central-vertical": 146.832256,
             "eastern-vertical": 188.147959
@@ -6357,6 +7033,7 @@
         {
           "wallPatchId": "wall-9aef7a020204",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 4.842514,
           "localCenterMeters": [
             2.4,
             3.1
@@ -6385,6 +7062,8 @@
             "site-b": 123.402929,
             "attacker-west-branch": 14.087028,
             "attacker-east-branch": 50.747874,
+            "mid-center-crossing": 116.510543,
+            "mid-long-wall": 119.69237,
             "western-vertical": 133.368178,
             "central-vertical": 130.160986,
             "eastern-vertical": 200.720005
@@ -6394,6 +7073,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-d1805709c431",
         "zoneId": "attacker-spawn",
+        "wallWidthMeters": 10.289337,
         "localCenterMeters": [
           5.1,
           3.1
@@ -6422,6 +7102,8 @@
           "site-b": 142.204539,
           "attacker-west-branch": 8.345921,
           "attacker-east-branch": 69.549484,
+          "mid-center-crossing": 135.312153,
+          "mid-long-wall": 138.49398,
           "western-vertical": 115.63893,
           "central-vertical": 139.586125,
           "eastern-vertical": 182.990757
@@ -6444,6 +7126,7 @@
         {
           "wallPatchId": "wall-a3ad6800aba3",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 4.007609,
           "localCenterMeters": [
             2,
             3.1
@@ -6472,6 +7155,8 @@
             "site-b": 79.463612,
             "attacker-west-branch": 58.556305,
             "attacker-east-branch": 9.363688,
+            "mid-center-crossing": 72.571226,
+            "mid-long-wall": 75.753054,
             "western-vertical": 156.687084,
             "central-vertical": 86.221669,
             "eastern-vertical": 224.038911
@@ -6480,6 +7165,7 @@
         {
           "wallPatchId": "wall-8b32141aa6e6",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 7.133039,
           "localCenterMeters": [
             3.6,
             3.1
@@ -6508,6 +7194,8 @@
             "site-b": 76.721086,
             "attacker-west-branch": 63.405184,
             "attacker-east-branch": 0.328752,
+            "mid-center-crossing": 69.828701,
+            "mid-long-wall": 73.010528,
             "western-vertical": 153.944558,
             "central-vertical": 83.479143,
             "eastern-vertical": 221.296385
@@ -6516,6 +7204,7 @@
         {
           "wallPatchId": "wall-af56090606c9",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 15.662034,
           "localCenterMeters": [
             7.8,
             3.1
@@ -6544,6 +7233,8 @@
             "site-b": 63.554334,
             "attacker-west-branch": 73.070189,
             "attacker-east-branch": 14.23153,
+            "mid-center-crossing": 56.661948,
+            "mid-long-wall": 59.843775,
             "western-vertical": 140.777805,
             "central-vertical": 70.312391,
             "eastern-vertical": 208.129633
@@ -6553,6 +7244,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-a3ad6800aba3",
         "zoneId": "attacker-spawn",
+        "wallWidthMeters": 4.007609,
         "localCenterMeters": [
           2,
           3.1
@@ -6581,6 +7273,8 @@
           "site-b": 79.463612,
           "attacker-west-branch": 58.556305,
           "attacker-east-branch": 9.363688,
+          "mid-center-crossing": 72.571226,
+          "mid-long-wall": 75.753054,
           "western-vertical": 156.687084,
           "central-vertical": 86.221669,
           "eastern-vertical": 224.038911
@@ -6603,6 +7297,7 @@
         {
           "wallPatchId": "wall-2e4cdd94dd00",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 10.113251,
           "localCenterMeters": [
             5.1,
             0.7
@@ -6631,6 +7326,8 @@
             "site-b": 132.666524,
             "attacker-west-branch": 11.669916,
             "attacker-east-branch": 60.01147,
+            "mid-center-crossing": 125.774138,
+            "mid-long-wall": 128.955966,
             "western-vertical": 129.008836,
             "central-vertical": 139.424581,
             "eastern-vertical": 196.360663
@@ -6639,6 +7336,7 @@
         {
           "wallPatchId": "wall-bc08293a14c8",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 24.59729,
           "localCenterMeters": [
             12.3,
             0.7
@@ -6667,6 +7365,8 @@
             "site-b": 140.074199,
             "attacker-west-branch": 11.535572,
             "attacker-east-branch": 67.419144,
+            "mid-center-crossing": 133.181813,
+            "mid-long-wall": 136.36364,
             "western-vertical": 120.796131,
             "central-vertical": 146.832256,
             "eastern-vertical": 188.147959
@@ -6675,6 +7375,7 @@
         {
           "wallPatchId": "wall-580698053f97",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 17.220753,
           "localCenterMeters": [
             8.6,
             0.7
@@ -6703,6 +7404,8 @@
             "site-b": 119.238772,
             "attacker-west-branch": 19.617899,
             "attacker-east-branch": 46.43079,
+            "mid-center-crossing": 112.346386,
+            "mid-long-wall": 115.528213,
             "western-vertical": 138.899049,
             "central-vertical": 125.996828,
             "eastern-vertical": 206.250876
@@ -6712,6 +7415,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-2e4cdd94dd00",
         "zoneId": "attacker-spawn",
+        "wallWidthMeters": 10.113251,
         "localCenterMeters": [
           5.1,
           0.7
@@ -6740,6 +7444,8 @@
           "site-b": 132.666524,
           "attacker-west-branch": 11.669916,
           "attacker-east-branch": 60.01147,
+          "mid-center-crossing": 125.774138,
+          "mid-long-wall": 128.955966,
           "western-vertical": 129.008836,
           "central-vertical": 139.424581,
           "eastern-vertical": 196.360663
@@ -6762,6 +7468,7 @@
         {
           "wallPatchId": "wall-501d6220e838",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 20.45577,
           "localCenterMeters": [
             10.2,
             0.7
@@ -6790,6 +7497,8 @@
             "site-b": 84.492683,
             "attacker-west-branch": 53.830157,
             "attacker-east-branch": 10.019801,
+            "mid-center-crossing": 77.600297,
+            "mid-long-wall": 80.782124,
             "western-vertical": 161.716154,
             "central-vertical": 91.250739,
             "eastern-vertical": 229.067981
@@ -6798,6 +7507,7 @@
         {
           "wallPatchId": "wall-8b32141aa6e6",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 7.133039,
           "localCenterMeters": [
             3.6,
             0.7
@@ -6826,6 +7536,8 @@
             "site-b": 76.721086,
             "attacker-west-branch": 63.405184,
             "attacker-east-branch": 0.328752,
+            "mid-center-crossing": 69.828701,
+            "mid-long-wall": 73.010528,
             "western-vertical": 153.944558,
             "central-vertical": 83.479143,
             "eastern-vertical": 221.296385
@@ -6834,6 +7546,7 @@
         {
           "wallPatchId": "wall-af56090606c9",
           "zoneId": "attacker-spawn",
+          "wallWidthMeters": 15.662034,
           "localCenterMeters": [
             7.8,
             0.7
@@ -6862,6 +7575,8 @@
             "site-b": 63.554334,
             "attacker-west-branch": 73.070189,
             "attacker-east-branch": 14.23153,
+            "mid-center-crossing": 56.661948,
+            "mid-long-wall": 59.843775,
             "western-vertical": 140.777805,
             "central-vertical": 70.312391,
             "eastern-vertical": 208.129633
@@ -6871,6 +7586,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-501d6220e838",
         "zoneId": "attacker-spawn",
+        "wallWidthMeters": 20.45577,
         "localCenterMeters": [
           10.2,
           0.7
@@ -6899,6 +7615,8 @@
           "site-b": 84.492683,
           "attacker-west-branch": 53.830157,
           "attacker-east-branch": 10.019801,
+          "mid-center-crossing": 77.600297,
+          "mid-long-wall": 80.782124,
           "western-vertical": 161.716154,
           "central-vertical": 91.250739,
           "eastern-vertical": 229.067981
@@ -6921,6 +7639,7 @@
         {
           "wallPatchId": "wall-8e50b76cc3e5",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 25.167778,
           "localCenterMeters": [
             12.55,
             6.8
@@ -6949,6 +7668,8 @@
             "site-b": 159.491162,
             "attacker-west-branch": 175.913648,
             "attacker-east-branch": 207.318864,
+            "mid-center-crossing": 149.733113,
+            "mid-long-wall": 137.115699,
             "western-vertical": 60.388091,
             "central-vertical": 132.177897,
             "eastern-vertical": 15.135453
@@ -6957,6 +7678,7 @@
         {
           "wallPatchId": "wall-5d4f6e3a84cc",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 5.487305,
           "localCenterMeters": [
             2.75,
             4.4
@@ -6985,6 +7707,8 @@
             "site-b": 171.627762,
             "attacker-west-branch": 188.050249,
             "attacker-east-branch": 219.455465,
+            "mid-center-crossing": 161.869713,
+            "mid-long-wall": 149.252299,
             "western-vertical": 72.524691,
             "central-vertical": 144.314497,
             "eastern-vertical": 3.144133
@@ -6993,6 +7717,7 @@
         {
           "wallPatchId": "wall-7fb49d8ebd5c",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 6.783186,
           "localCenterMeters": [
             3.35,
             5.4
@@ -7021,6 +7746,8 @@
             "site-b": 174.591509,
             "attacker-west-branch": 191.013996,
             "attacker-east-branch": 222.419211,
+            "mid-center-crossing": 164.83346,
+            "mid-long-wall": 152.216046,
             "western-vertical": 75.488438,
             "central-vertical": 147.278244,
             "eastern-vertical": 1.30147
@@ -7030,6 +7757,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-8e50b76cc3e5",
         "zoneId": "eastern-vertical",
+        "wallWidthMeters": 25.167778,
         "localCenterMeters": [
           12.55,
           6.8
@@ -7058,6 +7786,8 @@
           "site-b": 159.491162,
           "attacker-west-branch": 175.913648,
           "attacker-east-branch": 207.318864,
+          "mid-center-crossing": 149.733113,
+          "mid-long-wall": 137.115699,
           "western-vertical": 60.388091,
           "central-vertical": 132.177897,
           "eastern-vertical": 15.135453
@@ -7080,6 +7810,7 @@
         {
           "wallPatchId": "wall-55f5daf29f8e",
           "zoneId": "defender-spawn",
+          "wallWidthMeters": 15.886236,
           "localCenterMeters": [
             7.9,
             2.9
@@ -7108,6 +7839,8 @@
             "site-b": 70.663835,
             "attacker-west-branch": 120.41015,
             "attacker-east-branch": 119.229835,
+            "mid-center-crossing": 61.644084,
+            "mid-long-wall": 49.02667,
             "western-vertical": 52.825305,
             "central-vertical": 44.088868,
             "eastern-vertical": 120.177133
@@ -7116,6 +7849,7 @@
         {
           "wallPatchId": "wall-636b8ca3ac31",
           "zoneId": "defender-spawn",
+          "wallWidthMeters": 19.4944,
           "localCenterMeters": [
             9.7,
             2.9
@@ -7144,6 +7878,8 @@
             "site-b": 72.980527,
             "attacker-west-branch": 116.424415,
             "attacker-east-branch": 121.546527,
+            "mid-center-crossing": 63.960776,
+            "mid-long-wall": 51.343362,
             "western-vertical": 48.83957,
             "central-vertical": 46.40556,
             "eastern-vertical": 116.191397
@@ -7152,6 +7888,7 @@
         {
           "wallPatchId": "wall-4c58ee0580eb",
           "zoneId": "defender-spawn",
+          "wallWidthMeters": 9.552353,
           "localCenterMeters": [
             4.8,
             2.9
@@ -7180,6 +7917,8 @@
             "site-b": 78.68463,
             "attacker-west-branch": 126.063586,
             "attacker-east-branch": 127.250629,
+            "mid-center-crossing": 69.664878,
+            "mid-long-wall": 57.047464,
             "western-vertical": 58.478741,
             "central-vertical": 52.109662,
             "eastern-vertical": 125.830568
@@ -7189,6 +7928,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-55f5daf29f8e",
         "zoneId": "defender-spawn",
+        "wallWidthMeters": 15.886236,
         "localCenterMeters": [
           7.9,
           2.9
@@ -7217,6 +7957,8 @@
           "site-b": 70.663835,
           "attacker-west-branch": 120.41015,
           "attacker-east-branch": 119.229835,
+          "mid-center-crossing": 61.644084,
+          "mid-long-wall": 49.02667,
           "western-vertical": 52.825305,
           "central-vertical": 44.088868,
           "eastern-vertical": 120.177133
@@ -7239,6 +7981,7 @@
         {
           "wallPatchId": "wall-8816e87b9e4b",
           "zoneId": "site-b",
+          "wallWidthMeters": 13.007942,
           "localCenterMeters": [
             6.5,
             0.7
@@ -7267,6 +8010,8 @@
             "site-b": 13.73069,
             "attacker-west-branch": 141.770341,
             "attacker-east-branch": 82.844531,
+            "mid-center-crossing": 50.962544,
+            "mid-long-wall": 53.494369,
             "western-vertical": 110.205131,
             "central-vertical": 63.962984,
             "eastern-vertical": 177.556958
@@ -7275,6 +8020,7 @@
         {
           "wallPatchId": "wall-1e2d99396b2e",
           "zoneId": "site-b",
+          "wallWidthMeters": 7.188096,
           "localCenterMeters": [
             3.6,
             0.7
@@ -7303,6 +8049,8 @@
             "site-b": 11.555364,
             "attacker-west-branch": 144.363287,
             "attacker-east-branch": 85.437477,
+            "mid-center-crossing": 53.55549,
+            "mid-long-wall": 56.087315,
             "western-vertical": 100.881094,
             "central-vertical": 66.55593,
             "eastern-vertical": 168.232921
@@ -7311,6 +8059,7 @@
         {
           "wallPatchId": "wall-52efb55d7c67",
           "zoneId": "site-b",
+          "wallWidthMeters": 8.550799,
           "localCenterMeters": [
             4.3,
             1.1
@@ -7339,6 +8088,8 @@
             "site-b": 10.521018,
             "attacker-west-branch": 126.60885,
             "attacker-east-branch": 67.68304,
+            "mid-center-crossing": 35.801053,
+            "mid-long-wall": 38.332878,
             "western-vertical": 105.393648,
             "central-vertical": 48.801493,
             "eastern-vertical": 172.745475
@@ -7348,6 +8099,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-8816e87b9e4b",
         "zoneId": "site-b",
+        "wallWidthMeters": 13.007942,
         "localCenterMeters": [
           6.5,
           0.7
@@ -7376,6 +8128,8 @@
           "site-b": 13.73069,
           "attacker-west-branch": 141.770341,
           "attacker-east-branch": 82.844531,
+          "mid-center-crossing": 50.962544,
+          "mid-long-wall": 53.494369,
           "western-vertical": 110.205131,
           "central-vertical": 63.962984,
           "eastern-vertical": 177.556958
@@ -7398,6 +8152,7 @@
         {
           "wallPatchId": "wall-82a9c28a3a97",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 11.863062,
           "localCenterMeters": [
             7,
             2.4
@@ -7426,6 +8181,8 @@
             "site-b": 159.598067,
             "attacker-west-branch": 176.020553,
             "attacker-east-branch": 207.425769,
+            "mid-center-crossing": 149.840018,
+            "mid-long-wall": 137.222604,
             "western-vertical": 60.494996,
             "central-vertical": 132.284802,
             "eastern-vertical": 13.969665
@@ -7434,6 +8191,7 @@
         {
           "wallPatchId": "wall-5d4f6e3a84cc",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 5.487305,
           "localCenterMeters": [
             2.7,
             0.7
@@ -7462,6 +8220,8 @@
             "site-b": 171.627762,
             "attacker-west-branch": 188.050249,
             "attacker-east-branch": 219.455465,
+            "mid-center-crossing": 161.869713,
+            "mid-long-wall": 149.252299,
             "western-vertical": 72.524691,
             "central-vertical": 144.314497,
             "eastern-vertical": 3.144133
@@ -7470,6 +8230,7 @@
         {
           "wallPatchId": "wall-8e50b76cc3e5",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 25.167778,
           "localCenterMeters": [
             11.4,
             3.1
@@ -7498,6 +8259,8 @@
             "site-b": 159.491162,
             "attacker-west-branch": 175.913648,
             "attacker-east-branch": 207.318864,
+            "mid-center-crossing": 149.733113,
+            "mid-long-wall": 137.115699,
             "western-vertical": 60.388091,
             "central-vertical": 132.177897,
             "eastern-vertical": 15.135453
@@ -7507,6 +8270,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-82a9c28a3a97",
         "zoneId": "eastern-vertical",
+        "wallWidthMeters": 11.863062,
         "localCenterMeters": [
           7,
           2.4
@@ -7535,6 +8299,8 @@
           "site-b": 159.598067,
           "attacker-west-branch": 176.020553,
           "attacker-east-branch": 207.425769,
+          "mid-center-crossing": 149.840018,
+          "mid-long-wall": 137.222604,
           "western-vertical": 60.494996,
           "central-vertical": 132.284802,
           "eastern-vertical": 13.969665
@@ -7557,6 +8323,7 @@
         {
           "wallPatchId": "wall-2b6437cd467e",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 2.736758,
           "localCenterMeters": [
             1.4,
             3.1
@@ -7585,6 +8352,8 @@
             "site-b": 54.461719,
             "attacker-west-branch": 139.027132,
             "attacker-east-branch": 80.101322,
+            "mid-center-crossing": 23.465564,
+            "mid-long-wall": 12.28556,
             "western-vertical": 75.56616,
             "central-vertical": 11.441555,
             "eastern-vertical": 142.917988
@@ -7593,6 +8362,7 @@
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.9,
             3.1
@@ -7621,6 +8391,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -7629,6 +8401,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.9,
             8.9
@@ -7657,6 +8430,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -7666,6 +8441,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-2b6437cd467e",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 2.736758,
         "localCenterMeters": [
           1.4,
           3.1
@@ -7694,6 +8470,8 @@
           "site-b": 54.461719,
           "attacker-west-branch": 139.027132,
           "attacker-east-branch": 80.101322,
+          "mid-center-crossing": 23.465564,
+          "mid-long-wall": 12.28556,
           "western-vertical": 75.56616,
           "central-vertical": 11.441555,
           "eastern-vertical": 142.917988
@@ -7714,44 +8492,48 @@
       "rationale": "Service Access 05–07 variants with distinct secondary linework and exact typography.",
       "candidates": [
         {
-          "wallPatchId": "wall-bd5c35212816",
+          "wallPatchId": "wall-ca2a32eb5524",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 12.2688,
           "localCenterMeters": [
-            1.3,
-            3.4
+            6.1,
+            10.5
           ],
           "worldCenterMeters": [
-            7.988596,
-            6.434863,
-            -36.297534
+            5.653368,
+            6.375,
+            -63.080893
           ],
           "sizeMeters": [
             2.4,
             1.2
           ],
           "heightAboveFloorIntervalMeters": [
-            2.534863,
-            3.734863
+            2.475,
+            3.675
           ],
-          "score": 0.201044,
+          "score": 0.350202,
           "quietSpawnZone": false,
           "ropeExclusionIds": [],
           "siteReviewIds": [],
           "routeDistancesMeters": {
-            "attacker-spawn": 96.390818,
-            "defender-spawn": 51.196713,
-            "site-a": 94.911625,
-            "site-b": 42.287202,
-            "attacker-west-branch": 126.852616,
-            "attacker-east-branch": 67.926806,
-            "western-vertical": 86.253819,
-            "central-vertical": 16.038608,
-            "eastern-vertical": 153.605647
+            "attacker-spawn": 122.71861,
+            "defender-spawn": 29.847828,
+            "site-a": 73.56274,
+            "site-b": 59.619353,
+            "attacker-west-branch": 132.587881,
+            "attacker-east-branch": 94.254597,
+            "mid-center-crossing": 37.136562,
+            "mid-long-wall": 24.625671,
+            "western-vertical": 64.904934,
+            "central-vertical": 19.721697,
+            "eastern-vertical": 132.256762
           }
         },
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.9,
             3.1
@@ -7780,6 +8562,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -7788,6 +8572,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.9,
             8.9
@@ -7816,6 +8601,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -7823,39 +8610,42 @@
         }
       ],
       "selectedCandidate": {
-        "wallPatchId": "wall-bd5c35212816",
+        "wallPatchId": "wall-ca2a32eb5524",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 12.2688,
         "localCenterMeters": [
-          1.3,
-          3.4
+          6.1,
+          10.5
         ],
         "worldCenterMeters": [
-          7.988596,
-          6.434863,
-          -36.297534
+          5.653368,
+          6.375,
+          -63.080893
         ],
         "sizeMeters": [
           2.4,
           1.2
         ],
         "heightAboveFloorIntervalMeters": [
-          2.534863,
-          3.734863
+          2.475,
+          3.675
         ],
-        "score": 0.201044,
+        "score": 0.350202,
         "quietSpawnZone": false,
         "ropeExclusionIds": [],
         "siteReviewIds": [],
         "routeDistancesMeters": {
-          "attacker-spawn": 96.390818,
-          "defender-spawn": 51.196713,
-          "site-a": 94.911625,
-          "site-b": 42.287202,
-          "attacker-west-branch": 126.852616,
-          "attacker-east-branch": 67.926806,
-          "western-vertical": 86.253819,
-          "central-vertical": 16.038608,
-          "eastern-vertical": 153.605647
+          "attacker-spawn": 122.71861,
+          "defender-spawn": 29.847828,
+          "site-a": 73.56274,
+          "site-b": 59.619353,
+          "attacker-west-branch": 132.587881,
+          "attacker-east-branch": 94.254597,
+          "mid-center-crossing": 37.136562,
+          "mid-long-wall": 24.625671,
+          "western-vertical": 64.904934,
+          "central-vertical": 19.721697,
+          "eastern-vertical": 132.256762
         }
       }
     },
@@ -7875,6 +8665,7 @@
         {
           "wallPatchId": "wall-e8e3aac5fec0",
           "zoneId": "site-b",
+          "wallWidthMeters": 3.488907,
           "localCenterMeters": [
             1.7,
             3.2
@@ -7903,6 +8694,8 @@
             "site-b": 5.852487,
             "attacker-west-branch": 134.570224,
             "attacker-east-branch": 75.644414,
+            "mid-center-crossing": 43.762427,
+            "mid-long-wall": 46.294252,
             "western-vertical": 99.893205,
             "central-vertical": 56.762868,
             "eastern-vertical": 167.245032
@@ -7911,6 +8704,7 @@
         {
           "wallPatchId": "wall-1e2d99396b2e",
           "zoneId": "site-b",
+          "wallWidthMeters": 7.188096,
           "localCenterMeters": [
             3.6,
             3.1
@@ -7939,6 +8733,8 @@
             "site-b": 11.555364,
             "attacker-west-branch": 144.363287,
             "attacker-east-branch": 85.437477,
+            "mid-center-crossing": 53.55549,
+            "mid-long-wall": 56.087315,
             "western-vertical": 100.881094,
             "central-vertical": 66.55593,
             "eastern-vertical": 168.232921
@@ -7947,6 +8743,7 @@
         {
           "wallPatchId": "wall-8816e87b9e4b",
           "zoneId": "site-b",
+          "wallWidthMeters": 13.007942,
           "localCenterMeters": [
             6.5,
             3.1
@@ -7975,6 +8772,8 @@
             "site-b": 13.73069,
             "attacker-west-branch": 141.770341,
             "attacker-east-branch": 82.844531,
+            "mid-center-crossing": 50.962544,
+            "mid-long-wall": 53.494369,
             "western-vertical": 110.205131,
             "central-vertical": 63.962984,
             "eastern-vertical": 177.556958
@@ -7984,6 +8783,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-e8e3aac5fec0",
         "zoneId": "site-b",
+        "wallWidthMeters": 3.488907,
         "localCenterMeters": [
           1.7,
           3.2
@@ -8012,6 +8812,8 @@
           "site-b": 5.852487,
           "attacker-west-branch": 134.570224,
           "attacker-east-branch": 75.644414,
+          "mid-center-crossing": 43.762427,
+          "mid-long-wall": 46.294252,
           "western-vertical": 99.893205,
           "central-vertical": 56.762868,
           "eastern-vertical": 167.245032
@@ -8034,6 +8836,7 @@
         {
           "wallPatchId": "wall-a71865abfff5",
           "zoneId": "site-a",
+          "wallWidthMeters": 3.391309,
           "localCenterMeters": [
             1.7,
             3.4
@@ -8062,6 +8865,8 @@
             "site-b": 107.351883,
             "attacker-west-branch": 66.589595,
             "attacker-east-branch": 126.323245,
+            "mid-center-crossing": 97.593833,
+            "mid-long-wall": 84.976419,
             "western-vertical": 56.091422,
             "central-vertical": 80.038617,
             "eastern-vertical": 123.443249
@@ -8070,6 +8875,7 @@
         {
           "wallPatchId": "wall-3bafc8c8013a",
           "zoneId": "site-a",
+          "wallWidthMeters": 11.224343,
           "localCenterMeters": [
             5.6,
             3.4
@@ -8098,6 +8904,8 @@
             "site-b": 116.108129,
             "attacker-west-branch": 66.098564,
             "attacker-east-branch": 125.832214,
+            "mid-center-crossing": 106.35008,
+            "mid-long-wall": 93.732666,
             "western-vertical": 64.847669,
             "central-vertical": 88.794864,
             "eastern-vertical": 132.199496
@@ -8106,6 +8914,7 @@
         {
           "wallPatchId": "wall-5a56e1a3a56b",
           "zoneId": "site-a",
+          "wallWidthMeters": 8.992145,
           "localCenterMeters": [
             4.5,
             4.2
@@ -8134,6 +8943,8 @@
             "site-b": 118.839184,
             "attacker-west-branch": 60.73249,
             "attacker-east-branch": 120.46614,
+            "mid-center-crossing": 109.081135,
+            "mid-long-wall": 96.463721,
             "western-vertical": 67.578724,
             "central-vertical": 91.525919,
             "eastern-vertical": 134.930551
@@ -8143,6 +8954,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-a71865abfff5",
         "zoneId": "site-a",
+        "wallWidthMeters": 3.391309,
         "localCenterMeters": [
           1.7,
           3.4
@@ -8171,6 +8983,8 @@
           "site-b": 107.351883,
           "attacker-west-branch": 66.589595,
           "attacker-east-branch": 126.323245,
+          "mid-center-crossing": 97.593833,
+          "mid-long-wall": 84.976419,
           "western-vertical": 56.091422,
           "central-vertical": 80.038617,
           "eastern-vertical": 123.443249
@@ -8193,6 +9007,7 @@
         {
           "wallPatchId": "wall-52efb55d7c67",
           "zoneId": "site-b",
+          "wallWidthMeters": 8.550799,
           "localCenterMeters": [
             4.3,
             3.7
@@ -8221,6 +9036,8 @@
             "site-b": 10.521018,
             "attacker-west-branch": 126.60885,
             "attacker-east-branch": 67.68304,
+            "mid-center-crossing": 35.801053,
+            "mid-long-wall": 38.332878,
             "western-vertical": 105.393648,
             "central-vertical": 48.801493,
             "eastern-vertical": 172.745475
@@ -8229,6 +9046,7 @@
         {
           "wallPatchId": "wall-1e2d99396b2e",
           "zoneId": "site-b",
+          "wallWidthMeters": 7.188096,
           "localCenterMeters": [
             3.6,
             3.4
@@ -8257,6 +9075,8 @@
             "site-b": 11.555364,
             "attacker-west-branch": 144.363287,
             "attacker-east-branch": 85.437477,
+            "mid-center-crossing": 53.55549,
+            "mid-long-wall": 56.087315,
             "western-vertical": 100.881094,
             "central-vertical": 66.55593,
             "eastern-vertical": 168.232921
@@ -8265,6 +9085,7 @@
         {
           "wallPatchId": "wall-8816e87b9e4b",
           "zoneId": "site-b",
+          "wallWidthMeters": 13.007942,
           "localCenterMeters": [
             6.5,
             3.4
@@ -8293,6 +9114,8 @@
             "site-b": 13.73069,
             "attacker-west-branch": 141.770341,
             "attacker-east-branch": 82.844531,
+            "mid-center-crossing": 50.962544,
+            "mid-long-wall": 53.494369,
             "western-vertical": 110.205131,
             "central-vertical": 63.962984,
             "eastern-vertical": 177.556958
@@ -8302,6 +9125,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-52efb55d7c67",
         "zoneId": "site-b",
+        "wallWidthMeters": 8.550799,
         "localCenterMeters": [
           4.3,
           3.7
@@ -8330,6 +9154,8 @@
           "site-b": 10.521018,
           "attacker-west-branch": 126.60885,
           "attacker-east-branch": 67.68304,
+          "mid-center-crossing": 35.801053,
+          "mid-long-wall": 38.332878,
           "western-vertical": 105.393648,
           "central-vertical": 48.801493,
           "eastern-vertical": 172.745475
@@ -8352,6 +9178,7 @@
         {
           "wallPatchId": "wall-5c3053fdc9c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 2.381432,
           "localCenterMeters": [
             1.2,
             3.4
@@ -8380,6 +9207,8 @@
             "site-b": 51.702154,
             "attacker-west-branch": 136.267567,
             "attacker-east-branch": 77.341757,
+            "mid-center-crossing": 18.575597,
+            "mid-long-wall": 5.52765,
             "western-vertical": 79.610027,
             "central-vertical": 1.535797,
             "eastern-vertical": 146.961854
@@ -8388,6 +9217,7 @@
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.9,
             3.4
@@ -8416,6 +9246,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -8424,6 +9256,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.9,
             9.2
@@ -8452,6 +9285,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -8461,6 +9296,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-5c3053fdc9c3",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 2.381432,
         "localCenterMeters": [
           1.2,
           3.4
@@ -8489,6 +9325,8 @@
           "site-b": 51.702154,
           "attacker-west-branch": 136.267567,
           "attacker-east-branch": 77.341757,
+          "mid-center-crossing": 18.575597,
+          "mid-long-wall": 5.52765,
           "western-vertical": 79.610027,
           "central-vertical": 1.535797,
           "eastern-vertical": 146.961854
@@ -8511,6 +9349,7 @@
         {
           "wallPatchId": "wall-27d14c3af649",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 3.447647,
           "localCenterMeters": [
             1.7,
             3.8
@@ -8539,6 +9378,8 @@
             "site-b": 151.936067,
             "attacker-west-branch": 168.358554,
             "attacker-east-branch": 199.76377,
+            "mid-center-crossing": 142.178018,
+            "mid-long-wall": 129.560604,
             "western-vertical": 52.832996,
             "central-vertical": 124.622802,
             "eastern-vertical": 21.631372
@@ -8547,6 +9388,7 @@
         {
           "wallPatchId": "wall-5d4f6e3a84cc",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 5.487305,
           "localCenterMeters": [
             2.7,
             3.4
@@ -8575,6 +9417,8 @@
             "site-b": 171.627762,
             "attacker-west-branch": 188.050249,
             "attacker-east-branch": 219.455465,
+            "mid-center-crossing": 161.869713,
+            "mid-long-wall": 149.252299,
             "western-vertical": 72.524691,
             "central-vertical": 144.314497,
             "eastern-vertical": 3.144133
@@ -8583,6 +9427,7 @@
         {
           "wallPatchId": "wall-7fb49d8ebd5c",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 6.783186,
           "localCenterMeters": [
             3.2,
             3.4
@@ -8611,6 +9456,8 @@
             "site-b": 174.591509,
             "attacker-west-branch": 191.013996,
             "attacker-east-branch": 222.419211,
+            "mid-center-crossing": 164.83346,
+            "mid-long-wall": 152.216046,
             "western-vertical": 75.488438,
             "central-vertical": 147.278244,
             "eastern-vertical": 1.30147
@@ -8620,6 +9467,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-27d14c3af649",
         "zoneId": "eastern-vertical",
+        "wallWidthMeters": 3.447647,
         "localCenterMeters": [
           1.7,
           3.8
@@ -8648,6 +9496,8 @@
           "site-b": 151.936067,
           "attacker-west-branch": 168.358554,
           "attacker-east-branch": 199.76377,
+          "mid-center-crossing": 142.178018,
+          "mid-long-wall": 129.560604,
           "western-vertical": 52.832996,
           "central-vertical": 124.622802,
           "eastern-vertical": 21.631372
@@ -8670,6 +9520,7 @@
         {
           "wallPatchId": "wall-48bcfafddc3c",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 13.919435,
           "localCenterMeters": [
             6.95,
             3.6
@@ -8698,6 +9549,8 @@
             "site-b": 97.688791,
             "attacker-west-branch": 114.111277,
             "attacker-east-branch": 145.516493,
+            "mid-center-crossing": 87.930742,
+            "mid-long-wall": 75.313328,
             "western-vertical": 9.637712,
             "central-vertical": 70.375526,
             "eastern-vertical": 76.870556
@@ -8706,6 +9559,7 @@
         {
           "wallPatchId": "wall-6f9c858537c3",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 4.366442,
           "localCenterMeters": [
             2.15,
             3.6
@@ -8734,6 +9588,8 @@
             "site-b": 111.619221,
             "attacker-west-branch": 128.041707,
             "attacker-east-branch": 159.446923,
+            "mid-center-crossing": 101.861172,
+            "mid-long-wall": 89.243758,
             "western-vertical": 8.969895,
             "central-vertical": 84.305956,
             "eastern-vertical": 71.140626
@@ -8742,6 +9598,7 @@
         {
           "wallPatchId": "wall-fec7a10f09af",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 6.556522,
           "localCenterMeters": [
             3.25,
             3.6
@@ -8772,6 +9629,8 @@
             "site-b": 99.681948,
             "attacker-west-branch": 116.104435,
             "attacker-east-branch": 147.509651,
+            "mid-center-crossing": 89.923899,
+            "mid-long-wall": 77.306485,
             "western-vertical": 11.07599,
             "central-vertical": 72.368683,
             "eastern-vertical": 80.643832
@@ -8781,6 +9640,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-48bcfafddc3c",
         "zoneId": "western-vertical",
+        "wallWidthMeters": 13.919435,
         "localCenterMeters": [
           6.95,
           3.6
@@ -8809,6 +9669,8 @@
           "site-b": 97.688791,
           "attacker-west-branch": 114.111277,
           "attacker-east-branch": 145.516493,
+          "mid-center-crossing": 87.930742,
+          "mid-long-wall": 75.313328,
           "western-vertical": 9.637712,
           "central-vertical": 70.375526,
           "eastern-vertical": 76.870556
@@ -8829,44 +9691,48 @@
       "rationale": "Two long, low-relief silhouettes that visually motivate runoff without marking ropes.",
       "candidates": [
         {
-          "wallPatchId": "wall-ca2a32eb5524",
+          "wallPatchId": "wall-a4c3c561d344",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 5.025087,
           "localCenterMeters": [
-            6.15,
-            11
+            2.55,
+            8.1
           ],
           "worldCenterMeters": [
-            5.703368,
-            6.875,
-            -63.08087
+            14.372362,
+            6.45,
+            -57.650887
           ],
           "sizeMeters": [
             3.5,
             0.8
           ],
           "heightAboveFloorIntervalMeters": [
-            3.175,
-            3.975
+            3.1625,
+            3.9625
           ],
-          "score": 0.34875,
+          "score": 0.397972,
           "quietSpawnZone": false,
           "ropeExclusionIds": [],
           "siteReviewIds": [],
           "routeDistancesMeters": {
-            "attacker-spawn": 122.71861,
-            "defender-spawn": 29.847828,
-            "site-a": 73.56274,
-            "site-b": 59.619353,
-            "attacker-west-branch": 132.587881,
-            "attacker-east-branch": 94.254597,
-            "western-vertical": 64.904934,
-            "central-vertical": 19.721697,
-            "eastern-vertical": 132.256762
+            "attacker-spawn": 119.296146,
+            "defender-spawn": 42.109687,
+            "site-a": 85.824599,
+            "site-b": 65.19253,
+            "attacker-west-branch": 144.84974,
+            "attacker-east-branch": 90.832133,
+            "mid-center-crossing": 34.196375,
+            "mid-long-wall": 22.956879,
+            "western-vertical": 77.166793,
+            "central-vertical": 20.562274,
+            "eastern-vertical": 144.51862
           }
         },
         {
           "wallPatchId": "wall-78bb4f32d013",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 3.805016,
           "localCenterMeters": [
             1.95,
             3.6
@@ -8895,6 +9761,8 @@
             "site-b": 48.741921,
             "attacker-west-branch": 133.307334,
             "attacker-east-branch": 74.381524,
+            "mid-center-crossing": 18.157615,
+            "mid-long-wall": 8.816248,
             "western-vertical": 80.938265,
             "central-vertical": 12.466271,
             "eastern-vertical": 148.290093
@@ -8903,6 +9771,7 @@
         {
           "wallPatchId": "wall-ea8db15b02c3",
           "zoneId": "central-vertical",
+          "wallWidthMeters": 7.850998,
           "localCenterMeters": [
             3.95,
             9.4
@@ -8931,6 +9800,8 @@
             "site-b": 58.252329,
             "attacker-west-branch": 142.817742,
             "attacker-east-branch": 83.891932,
+            "mid-center-crossing": 25.7408,
+            "mid-long-wall": 13.082019,
             "western-vertical": 78.477327,
             "central-vertical": 1.799999,
             "eastern-vertical": 145.829154
@@ -8938,39 +9809,42 @@
         }
       ],
       "selectedCandidate": {
-        "wallPatchId": "wall-ca2a32eb5524",
+        "wallPatchId": "wall-a4c3c561d344",
         "zoneId": "central-vertical",
+        "wallWidthMeters": 5.025087,
         "localCenterMeters": [
-          6.15,
-          11
+          2.55,
+          8.1
         ],
         "worldCenterMeters": [
-          5.703368,
-          6.875,
-          -63.08087
+          14.372362,
+          6.45,
+          -57.650887
         ],
         "sizeMeters": [
           3.5,
           0.8
         ],
         "heightAboveFloorIntervalMeters": [
-          3.175,
-          3.975
+          3.1625,
+          3.9625
         ],
-        "score": 0.34875,
+        "score": 0.397972,
         "quietSpawnZone": false,
         "ropeExclusionIds": [],
         "siteReviewIds": [],
         "routeDistancesMeters": {
-          "attacker-spawn": 122.71861,
-          "defender-spawn": 29.847828,
-          "site-a": 73.56274,
-          "site-b": 59.619353,
-          "attacker-west-branch": 132.587881,
-          "attacker-east-branch": 94.254597,
-          "western-vertical": 64.904934,
-          "central-vertical": 19.721697,
-          "eastern-vertical": 132.256762
+          "attacker-spawn": 119.296146,
+          "defender-spawn": 42.109687,
+          "site-a": 85.824599,
+          "site-b": 65.19253,
+          "attacker-west-branch": 144.84974,
+          "attacker-east-branch": 90.832133,
+          "mid-center-crossing": 34.196375,
+          "mid-long-wall": 22.956879,
+          "western-vertical": 77.166793,
+          "central-vertical": 20.562274,
+          "eastern-vertical": 144.51862
         }
       }
     },
@@ -8990,6 +9864,7 @@
         {
           "wallPatchId": "wall-7febc84ad193",
           "zoneId": "site-a",
+          "wallWidthMeters": 15.862572,
           "localCenterMeters": [
             7.95,
             4.3
@@ -9018,6 +9893,8 @@
             "site-b": 99.071259,
             "attacker-west-branch": 77.682516,
             "attacker-east-branch": 137.416166,
+            "mid-center-crossing": 89.31321,
+            "mid-long-wall": 76.695796,
             "western-vertical": 47.810798,
             "central-vertical": 71.757994,
             "eastern-vertical": 115.162626
@@ -9026,6 +9903,7 @@
         {
           "wallPatchId": "wall-3bafc8c8013a",
           "zoneId": "site-a",
+          "wallWidthMeters": 11.224343,
           "localCenterMeters": [
             5.65,
             4.1
@@ -9054,6 +9932,8 @@
             "site-b": 116.108129,
             "attacker-west-branch": 66.098564,
             "attacker-east-branch": 125.832214,
+            "mid-center-crossing": 106.35008,
+            "mid-long-wall": 93.732666,
             "western-vertical": 64.847669,
             "central-vertical": 88.794864,
             "eastern-vertical": 132.199496
@@ -9062,6 +9942,7 @@
         {
           "wallPatchId": "wall-5a56e1a3a56b",
           "zoneId": "site-a",
+          "wallWidthMeters": 8.992145,
           "localCenterMeters": [
             4.45,
             4.9
@@ -9090,6 +9971,8 @@
             "site-b": 118.839184,
             "attacker-west-branch": 60.73249,
             "attacker-east-branch": 120.46614,
+            "mid-center-crossing": 109.081135,
+            "mid-long-wall": 96.463721,
             "western-vertical": 67.578724,
             "central-vertical": 91.525919,
             "eastern-vertical": 134.930551
@@ -9099,6 +9982,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-7febc84ad193",
         "zoneId": "site-a",
+        "wallWidthMeters": 15.862572,
         "localCenterMeters": [
           7.95,
           4.3
@@ -9127,6 +10011,8 @@
           "site-b": 99.071259,
           "attacker-west-branch": 77.682516,
           "attacker-east-branch": 137.416166,
+          "mid-center-crossing": 89.31321,
+          "mid-long-wall": 76.695796,
           "western-vertical": 47.810798,
           "central-vertical": 71.757994,
           "eastern-vertical": 115.162626
@@ -9149,6 +10035,7 @@
         {
           "wallPatchId": "wall-cda08afc890f",
           "zoneId": "site-b",
+          "wallWidthMeters": 3.62832,
           "localCenterMeters": [
             1.85,
             4.4
@@ -9177,6 +10064,8 @@
             "site-b": 8.346369,
             "attacker-west-branch": 133.170464,
             "attacker-east-branch": 74.244654,
+            "mid-center-crossing": 42.304764,
+            "mid-long-wall": 44.836589,
             "western-vertical": 96.301929,
             "central-vertical": 55.305204,
             "eastern-vertical": 163.653756
@@ -9185,6 +10074,7 @@
         {
           "wallPatchId": "wall-1e2d99396b2e",
           "zoneId": "site-b",
+          "wallWidthMeters": 7.188096,
           "localCenterMeters": [
             3.55,
             4.1
@@ -9213,6 +10103,8 @@
             "site-b": 11.555364,
             "attacker-west-branch": 144.363287,
             "attacker-east-branch": 85.437477,
+            "mid-center-crossing": 53.55549,
+            "mid-long-wall": 56.087315,
             "western-vertical": 100.881094,
             "central-vertical": 66.55593,
             "eastern-vertical": 168.232921
@@ -9221,6 +10113,7 @@
         {
           "wallPatchId": "wall-e8e3aac5fec0",
           "zoneId": "site-b",
+          "wallWidthMeters": 3.488907,
           "localCenterMeters": [
             1.75,
             4.2
@@ -9249,6 +10142,8 @@
             "site-b": 5.852487,
             "attacker-west-branch": 134.570224,
             "attacker-east-branch": 75.644414,
+            "mid-center-crossing": 43.762427,
+            "mid-long-wall": 46.294252,
             "western-vertical": 99.893205,
             "central-vertical": 56.762868,
             "eastern-vertical": 167.245032
@@ -9258,6 +10153,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-cda08afc890f",
         "zoneId": "site-b",
+        "wallWidthMeters": 3.62832,
         "localCenterMeters": [
           1.85,
           4.4
@@ -9286,6 +10182,8 @@
           "site-b": 8.346369,
           "attacker-west-branch": 133.170464,
           "attacker-east-branch": 74.244654,
+          "mid-center-crossing": 42.304764,
+          "mid-long-wall": 44.836589,
           "western-vertical": 96.301929,
           "central-vertical": 55.305204,
           "eastern-vertical": 163.653756
@@ -9308,6 +10206,7 @@
         {
           "wallPatchId": "wall-e68c3bda4a4c",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 3.850357,
           "localCenterMeters": [
             1.95,
             4.8
@@ -9336,6 +10235,8 @@
             "site-b": 115.145632,
             "attacker-west-branch": 131.568119,
             "attacker-east-branch": 162.973335,
+            "mid-center-crossing": 105.387583,
+            "mid-long-wall": 92.770169,
             "western-vertical": 16.112318,
             "central-vertical": 87.832367,
             "eastern-vertical": 63.395768
@@ -9344,6 +10245,7 @@
         {
           "wallPatchId": "wall-8f375d479257",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 7.201211,
           "localCenterMeters": [
             3.65,
             4
@@ -9372,6 +10274,8 @@
             "site-b": 111.42209,
             "attacker-west-branch": 127.844576,
             "attacker-east-branch": 159.249792,
+            "mid-center-crossing": 101.664041,
+            "mid-long-wall": 89.046627,
             "western-vertical": 12.129789,
             "central-vertical": 84.108824,
             "eastern-vertical": 62.609271
@@ -9380,6 +10284,7 @@
         {
           "wallPatchId": "wall-6e265adfc7e6",
           "zoneId": "western-vertical",
+          "wallWidthMeters": 12.115562,
           "localCenterMeters": [
             6.05,
             4.1
@@ -9408,6 +10313,8 @@
             "site-b": 125.697178,
             "attacker-west-branch": 142.119664,
             "attacker-east-branch": 173.52488,
+            "mid-center-crossing": 115.939128,
+            "mid-long-wall": 103.321714,
             "western-vertical": 26.663863,
             "central-vertical": 98.383912,
             "eastern-vertical": 57.889355
@@ -9417,6 +10324,7 @@
       "selectedCandidate": {
         "wallPatchId": "wall-e68c3bda4a4c",
         "zoneId": "western-vertical",
+        "wallWidthMeters": 3.850357,
         "localCenterMeters": [
           1.95,
           4.8
@@ -9445,6 +10353,8 @@
           "site-b": 115.145632,
           "attacker-west-branch": 131.568119,
           "attacker-east-branch": 162.973335,
+          "mid-center-crossing": 105.387583,
+          "mid-long-wall": 92.770169,
           "western-vertical": 16.112318,
           "central-vertical": 87.832367,
           "eastern-vertical": 63.395768
@@ -9465,44 +10375,48 @@
       "rationale": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam.",
       "candidates": [
         {
-          "wallPatchId": "wall-fa80063c5c78",
+          "wallPatchId": "wall-c241bfeca65b",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 11.648566,
           "localCenterMeters": [
-            1.65,
-            4.1
+            4.35,
+            9.1
           ],
           "worldCenterMeters": [
-            -2.525354,
-            4.925,
-            -20.122652
+            -4.193853,
+            4.975,
+            -12.83411
           ],
           "sizeMeters": [
             2.5,
             1.8
           ],
           "heightAboveFloorIntervalMeters": [
-            3.2,
-            5
+            3.25,
+            5.05
           ],
-          "score": 0.483411,
+          "score": 0.502121,
           "quietSpawnZone": false,
           "ropeExclusionIds": [],
           "siteReviewIds": [],
           "routeDistancesMeters": {
-            "attacker-spawn": 200.612356,
-            "defender-spawn": 89.250123,
-            "site-a": 104.408064,
-            "site-b": 147.010718,
-            "attacker-west-branch": 163.433205,
-            "attacker-east-branch": 194.838421,
-            "western-vertical": 47.907647,
-            "central-vertical": 119.697453,
-            "eastern-vertical": 32.107523
+            "attacker-spawn": 199.423708,
+            "defender-spawn": 88.061476,
+            "site-a": 103.219416,
+            "site-b": 145.822071,
+            "attacker-west-branch": 162.244557,
+            "attacker-east-branch": 193.649773,
+            "mid-center-crossing": 136.064022,
+            "mid-long-wall": 123.446608,
+            "western-vertical": 46.718999,
+            "central-vertical": 118.508806,
+            "eastern-vertical": 27.810363
           }
         },
         {
           "wallPatchId": "wall-5d4f6e3a84cc",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 5.487305,
           "localCenterMeters": [
             2.75,
             4.1
@@ -9531,6 +10445,8 @@
             "site-b": 171.627762,
             "attacker-west-branch": 188.050249,
             "attacker-east-branch": 219.455465,
+            "mid-center-crossing": 161.869713,
+            "mid-long-wall": 149.252299,
             "western-vertical": 72.524691,
             "central-vertical": 144.314497,
             "eastern-vertical": 3.144133
@@ -9539,6 +10455,7 @@
         {
           "wallPatchId": "wall-7fb49d8ebd5c",
           "zoneId": "eastern-vertical",
+          "wallWidthMeters": 6.783186,
           "localCenterMeters": [
             3.35,
             5.1
@@ -9567,6 +10484,8 @@
             "site-b": 174.591509,
             "attacker-west-branch": 191.013996,
             "attacker-east-branch": 222.419211,
+            "mid-center-crossing": 164.83346,
+            "mid-long-wall": 152.216046,
             "western-vertical": 75.488438,
             "central-vertical": 147.278244,
             "eastern-vertical": 1.30147
@@ -9574,44 +10493,63 @@
         }
       ],
       "selectedCandidate": {
-        "wallPatchId": "wall-fa80063c5c78",
+        "wallPatchId": "wall-c241bfeca65b",
         "zoneId": "eastern-vertical",
+        "wallWidthMeters": 11.648566,
         "localCenterMeters": [
-          1.65,
-          4.1
+          4.35,
+          9.1
         ],
         "worldCenterMeters": [
-          -2.525354,
-          4.925,
-          -20.122652
+          -4.193853,
+          4.975,
+          -12.83411
         ],
         "sizeMeters": [
           2.5,
           1.8
         ],
         "heightAboveFloorIntervalMeters": [
-          3.2,
-          5
+          3.25,
+          5.05
         ],
-        "score": 0.483411,
+        "score": 0.502121,
         "quietSpawnZone": false,
         "ropeExclusionIds": [],
         "siteReviewIds": [],
         "routeDistancesMeters": {
-          "attacker-spawn": 200.612356,
-          "defender-spawn": 89.250123,
-          "site-a": 104.408064,
-          "site-b": 147.010718,
-          "attacker-west-branch": 163.433205,
-          "attacker-east-branch": 194.838421,
-          "western-vertical": 47.907647,
-          "central-vertical": 119.697453,
-          "eastern-vertical": 32.107523
+          "attacker-spawn": 199.423708,
+          "defender-spawn": 88.061476,
+          "site-a": 103.219416,
+          "site-b": 145.822071,
+          "attacker-west-branch": 162.244557,
+          "attacker-east-branch": 193.649773,
+          "mid-center-crossing": 136.064022,
+          "mid-long-wall": 123.446608,
+          "western-vertical": 46.718999,
+          "central-vertical": 118.508806,
+          "eastern-vertical": 27.810363
         }
       }
     }
   ],
   "assetGaps": [
+    {
+      "id": "mid-route-identity-panels",
+      "kind": "signage",
+      "targetZoneIds": [
+        "mid-center-crossing",
+        "mid-long-wall"
+      ],
+      "count": 2,
+      "nominalSizeMeters": [
+        4.8,
+        1.1
+      ],
+      "minimumWallWidthMeters": 7.5,
+      "preferredHeight": "above-eye",
+      "brief": "Two unique, low-contrast Mid identity panels for currently empty traversal walls. Keep their silhouettes broad and readable, avoid text-heavy repetition, and do not cross the aiming band."
+    },
     {
       "id": "attacker-service-number-variants",
       "kind": "signage",

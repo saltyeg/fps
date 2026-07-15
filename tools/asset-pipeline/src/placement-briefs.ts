@@ -28,6 +28,7 @@ export type PlacementIntent = Readonly<{
   target: PlacementTarget;
   preferredHeight: PlacementHeight;
   sizeMeters?: readonly [number, number];
+  minimumWallWidthMeters?: number;
   candidateCount: number;
   allowQuietSpawn: boolean;
   allowRopeExclusion: boolean;
@@ -40,6 +41,7 @@ export type DecorationAssetGap = Readonly<{
   targetZoneIds: readonly string[];
   count: number;
   nominalSizeMeters: readonly [number, number];
+  minimumWallWidthMeters?: number;
   preferredHeight: PlacementHeight;
   brief: string;
 }>;
@@ -139,12 +141,16 @@ const placementIntent = (value: unknown, index: number): PlacementIntent => {
   const sizeMeters = value.sizeMeters === undefined
     ? undefined
     : positivePair(value.sizeMeters, `${field}.sizeMeters`);
+  const minimumWallWidthMeters = value.minimumWallWidthMeters === undefined
+    ? undefined
+    : positive(value.minimumWallWidthMeters, `${field}.minimumWallWidthMeters`);
   return {
     id: string(value.id, `${field}.id`),
     assetId: string(value.assetId, `${field}.assetId`),
     target: placementTarget(value.target, `${field}.target`),
     preferredHeight: value.preferredHeight as PlacementHeight,
     ...(sizeMeters ? { sizeMeters } : {}),
+    ...(minimumWallWidthMeters ? { minimumWallWidthMeters } : {}),
     candidateCount: positiveInteger(value.candidateCount, `${field}.candidateCount`),
     allowQuietSpawn: boolean(value.allowQuietSpawn, `${field}.allowQuietSpawn`),
     allowRopeExclusion: boolean(value.allowRopeExclusion, `${field}.allowRopeExclusion`),
@@ -187,12 +193,16 @@ const assetGap = (value: unknown, index: number): DecorationAssetGap => {
   if (!(["low", "mid", "above-eye", "high"] as const).includes(
     value.preferredHeight as PlacementHeight,
   )) throw new Error(`${field}.preferredHeight is invalid`);
+  const minimumWallWidthMeters = value.minimumWallWidthMeters === undefined
+    ? undefined
+    : positive(value.minimumWallWidthMeters, `${field}.minimumWallWidthMeters`);
   return {
     id: string(value.id, `${field}.id`),
     kind: value.kind as DecorationAssetKind,
     targetZoneIds: strings(value.targetZoneIds, `${field}.targetZoneIds`),
     count: positiveInteger(value.count, `${field}.count`),
     nominalSizeMeters: positivePair(value.nominalSizeMeters, `${field}.nominalSizeMeters`),
+    ...(minimumWallWidthMeters ? { minimumWallWidthMeters } : {}),
     preferredHeight: value.preferredHeight as PlacementHeight,
     brief: string(value.brief, `${field}.brief`),
   };
