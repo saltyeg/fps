@@ -306,14 +306,55 @@ camera.fov = (70.53 * Math.PI) / 180;
 camera.inputs.clear();
 scene.activeCamera = camera;
 
-const viewmodelMaterial = new StandardMaterial("viewmodel-material", scene);
-viewmodelMaterial.diffuseColor = new Color3(0.16, 0.21, 0.24);
-viewmodelMaterial.emissiveColor = new Color3(0.055, 0.075, 0.085);
-viewmodelMaterial.disableLighting = true;
-const viewmodelAccentMaterial = new StandardMaterial("viewmodel-accent-material", scene);
-viewmodelAccentMaterial.diffuseColor = new Color3(0.08, 0.1, 0.12);
-viewmodelAccentMaterial.emissiveColor = new Color3(0.025, 0.035, 0.04);
-viewmodelAccentMaterial.disableLighting = true;
+const polishedViewmodelMaterial = (
+  name: string,
+  color: Color3,
+  metallic: number,
+  roughness: number,
+): PBRMaterial => {
+  const result = new PBRMaterial(name, scene);
+  result.albedoColor = color;
+  result.metallic = metallic;
+  result.roughness = roughness;
+  result.clearCoat.isEnabled = true;
+  result.clearCoat.intensity = 0.65;
+  result.clearCoat.roughness = Math.max(0.04, roughness * 0.55);
+  return result;
+};
+const viewmodelMaterial = polishedViewmodelMaterial(
+  "viewmodel-gunmetal",
+  new Color3(0.19, 0.25, 0.28),
+  0.78,
+  0.18,
+);
+const viewmodelAccentMaterial = polishedViewmodelMaterial(
+  "viewmodel-dark-metal",
+  new Color3(0.065, 0.085, 0.1),
+  0.88,
+  0.12,
+);
+const knifeBladeMaterial = polishedViewmodelMaterial(
+  "viewmodel-knife-polished-steel",
+  new Color3(0.56, 0.66, 0.69),
+  0.35,
+  0.08,
+);
+knifeBladeMaterial.clearCoat.intensity = 1;
+knifeBladeMaterial.emissiveColor = new Color3(0.018, 0.024, 0.026);
+const knifeGripMaterial = polishedViewmodelMaterial(
+  "viewmodel-knife-grip",
+  new Color3(0.075, 0.09, 0.105),
+  0.55,
+  0.22,
+);
+const spikeBodyMaterial = new PBRMaterial("viewmodel-spike-body", scene);
+spikeBodyMaterial.albedoColor = new Color3(0.075, 0.095, 0.105);
+spikeBodyMaterial.metallic = 0.12;
+spikeBodyMaterial.roughness = 0.58;
+const spikePanelMaterial = new PBRMaterial("viewmodel-spike-panel", scene);
+spikePanelMaterial.albedoColor = new Color3(0.16, 0.22, 0.23);
+spikePanelMaterial.metallic = 0.2;
+spikePanelMaterial.roughness = 0.46;
 
 // The weapon is camera-space presentation, not a world entity. Rendering it in
 // a late group with a fresh depth buffer prevents walls from clipping through
@@ -337,11 +378,12 @@ const viewmodelPart = (
   position: Readonly<{ x: number; y: number; z: number }>,
   accent = false,
   parent = gunViewmodelRoot,
+  materialOverride?: PBRMaterial,
 ) => {
   const mesh = MeshBuilder.CreateBox(name, size, scene);
   mesh.parent = parent;
   mesh.position.set(position.x, position.y, position.z);
-  mesh.material = accent ? viewmodelAccentMaterial : viewmodelMaterial;
+  mesh.material = materialOverride ?? (accent ? viewmodelAccentMaterial : viewmodelMaterial);
   mesh.renderingGroupId = 1;
   mesh.alwaysSelectAsActiveMesh = true;
   mesh.isPickable = false;
@@ -358,6 +400,7 @@ const knifeBlade = viewmodelPart(
   { x: 0, y: 0, z: -0.22 },
   false,
   knifeViewmodelRoot,
+  knifeBladeMaterial,
 );
 knifeBlade.scaling.z = 1.15;
 viewmodelPart(
@@ -366,6 +409,7 @@ viewmodelPart(
   { x: 0, y: -0.01, z: 0.14 },
   true,
   knifeViewmodelRoot,
+  knifeGripMaterial,
 );
 viewmodelPart(
   "viewmodel-spike-core",
@@ -373,6 +417,7 @@ viewmodelPart(
   { x: 0, y: 0, z: 0 },
   true,
   spikeViewmodelRoot,
+  spikeBodyMaterial,
 );
 viewmodelPart(
   "viewmodel-spike-panel",
@@ -380,6 +425,7 @@ viewmodelPart(
   { x: 0, y: 0.01, z: -0.19 },
   false,
   spikeViewmodelRoot,
+  spikePanelMaterial,
 );
 const muzzleFlashMaterial = new StandardMaterial("muzzle-flash-material", scene);
 muzzleFlashMaterial.diffuseColor = new Color3(1, 0.54, 0.12);
