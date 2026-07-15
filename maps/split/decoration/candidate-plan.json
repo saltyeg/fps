@@ -1,0 +1,4396 @@
+{
+  "schemaVersion": 1,
+  "mapName": "split",
+  "stage": "placement-review",
+  "coordinateSystem": "right-handed-y-up",
+  "linearUnit": "meter",
+  "wallSourceSha256": "8ae5601e838ca7966b08b6c1ac4815e145931be5875ddd0475dfcd14309f24af",
+  "collisionHeightfieldSourceSha256": "4353a1a7cbc222e89adee25c142d4b3e92417023f0a316ff71868c1637141759",
+  "authoringSourceSha256": "5c41bdd42a4134bd5eab1fb67a10035bd2f0de5e85de1a250a0b1afed89fce25",
+  "navigationSourceSha256": "0f30bb327ba5106ba64df483ecbf31b16cfb807f028d8d8c01b17377bdfe4617",
+  "densityRules": {
+    "quietSpawnRadiusMeters": 10,
+    "ropeExclusionPaddingMeters": 0.75,
+    "minimumRepeatSpacingMeters": 8,
+    "decorationClusterSpacingMeters": [
+      12,
+      18
+    ],
+    "aimBandMetersAboveFloor": [
+      1.1,
+      2.1
+    ],
+    "siteReviewRingMeters": [
+      4,
+      12
+    ],
+    "surfaceEdgeClearanceMeters": 0.1
+  },
+  "zones": [
+    {
+      "id": "western-vertical",
+      "centerMeters": [
+        -41.489,
+        1.237,
+        -36.027
+      ],
+      "sourceIds": [
+        "rope-18"
+      ]
+    },
+    {
+      "id": "central-vertical",
+      "centerMeters": [
+        -5.547,
+        -2.475,
+        -42.553
+      ],
+      "sourceIds": [
+        "rope-15",
+        "rope-16"
+      ]
+    },
+    {
+      "id": "eastern-vertical",
+      "centerMeters": [
+        20.515,
+        -4.125,
+        -16.604
+      ],
+      "sourceIds": [
+        "rope-17"
+      ]
+    }
+  ],
+  "summary": {
+    "approvedSourceAssetCount": 10,
+    "approvedAssetPlacementCount": 18,
+    "plannedNewAssetCount": 17,
+    "totalPlannedPlacementCount": 35,
+    "targetUniqueAssetCount": 27,
+    "gameplayFacingWallPatchCount": 330
+  },
+  "intents": [
+    {
+      "id": "west-faultline-landmark",
+      "assetId": "faultline-mural",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "western-vertical"
+        ]
+      },
+      "preferredHeight": "high",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One western landmark beyond the rope exclusion volume, positioned above common head silhouettes.",
+      "clusterId": "western-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-6e265adfc7e6",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            6.1,
+            4.35
+          ],
+          "worldCenterMeters": [
+            -13.819959,
+            7.65,
+            -30.239806
+          ],
+          "sizeMeters": [
+            5.4,
+            2.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.25,
+            5.45
+          ],
+          "score": 0.308863,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8f375d479257",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            3.6,
+            3.75
+          ],
+          "worldCenterMeters": [
+            -29.422522,
+            7.875,
+            -30.414125
+          ],
+          "sizeMeters": [
+            5.4,
+            2.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.65,
+            4.85
+          ],
+          "score": 0.334187,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-09cb8bd9f1b1",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            3.6,
+            3.75
+          ],
+          "worldCenterMeters": [
+            -28.067542,
+            7.875,
+            -38.45785
+          ],
+          "sizeMeters": [
+            5.4,
+            2.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.65,
+            4.85
+          ],
+          "score": 0.401802,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-6e265adfc7e6",
+        "zoneId": "western-vertical",
+        "localCenterMeters": [
+          6.1,
+          4.35
+        ],
+        "worldCenterMeters": [
+          -13.819959,
+          7.65,
+          -30.239806
+        ],
+        "sizeMeters": [
+          5.4,
+          2.2
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.25,
+          5.45
+        ],
+        "score": 0.308863,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "central-confluence-landmark",
+      "assetId": "confluence-mural",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "central-vertical"
+        ]
+      },
+      "preferredHeight": "high",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "A single central junction landmark, separated from the ropes themselves.",
+      "clusterId": "central-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.9,
+            10.1
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            7.625,
+            -48.354536
+          ],
+          "sizeMeters": [
+            4.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.925,
+            5.725
+          ],
+          "score": 0.148316,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-9e02e422615d",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.9,
+            4.6
+          ],
+          "worldCenterMeters": [
+            6.672418,
+            7.075,
+            -24.467741
+          ],
+          "sizeMeters": [
+            4.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            6
+          ],
+          "score": 0.290188,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-92ed38dec367",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            2.7,
+            11.7
+          ],
+          "worldCenterMeters": [
+            11.812202,
+            7.575,
+            -60.39169
+          ],
+          "sizeMeters": [
+            4.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.875,
+            5.675
+          ],
+          "score": 0.299887,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-ea8db15b02c3",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          3.9,
+          10.1
+        ],
+        "worldCenterMeters": [
+          -3.897748,
+          7.625,
+          -48.354536
+        ],
+        "sizeMeters": [
+          4.2,
+          2.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.925,
+          5.725
+        ],
+        "score": 0.148316,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-a-safety-threshold",
+      "assetId": "hazard-band",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "site-a"
+        ]
+      },
+      "preferredHeight": "low",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "The only use of the approved long band, on a plausible low maintenance threshold near A.",
+      "clusterId": "site-a",
+      "candidates": [
+        {
+          "wallPatchId": "wall-3bafc8c8013a",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.6,
+            0.7
+          ],
+          "worldCenterMeters": [
+            -60.171077,
+            1.525,
+            -56.607066
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.425,
+            0.975
+          ],
+          "score": 0.110038,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-201d8472fe9c",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.4,
+            0.7
+          ],
+          "worldCenterMeters": [
+            -57.774913,
+            0.7,
+            -36.696043
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.425,
+            0.975
+          ],
+          "score": 0.168716,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        },
+        {
+          "wallPatchId": "wall-64948b2b3287",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            2.7,
+            5.7
+          ],
+          "worldCenterMeters": [
+            -48.072272,
+            1.575,
+            -56.639157
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.475,
+            1.025
+          ],
+          "score": 0.255927,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-3bafc8c8013a",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          5.6,
+          0.7
+        ],
+        "worldCenterMeters": [
+          -60.171077,
+          1.525,
+          -56.607066
+        ],
+        "sizeMeters": [
+          5,
+          0.55
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.425,
+          0.975
+        ],
+        "score": 0.110038,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-a-route-sign",
+      "assetId": "site-a-wayfinding",
+      "target": {
+        "kind": "site-review",
+        "siteIds": [
+          "site-a-7"
+        ]
+      },
+      "preferredHeight": "above-eye",
+      "candidateCount": 4,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One A sign on a wall four to twelve meters outside the authored plant polygon; arrow truthfulness remains a first-person review item.",
+      "clusterId": "site-a",
+      "candidates": [
+        {
+          "wallPatchId": "wall-ab3693c4e00c",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            2.9,
+            3.1
+          ],
+          "worldCenterMeters": [
+            -55.511877,
+            3.925,
+            -65.74491
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.54,
+            3.66
+          ],
+          "score": 0.359934,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        },
+        {
+          "wallPatchId": "wall-201d8472fe9c",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.4,
+            3.1
+          ],
+          "worldCenterMeters": [
+            -57.774913,
+            3.1,
+            -36.696041
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.54,
+            3.66
+          ],
+          "score": 0.169686,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        },
+        {
+          "wallPatchId": "wall-77c7f71ea1bb",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            2.9,
+            3.1
+          ],
+          "worldCenterMeters": [
+            -39.189301,
+            4.75,
+            -65.835516
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.54,
+            3.66
+          ],
+          "score": 0.296644,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        },
+        {
+          "wallPatchId": "wall-1ca043ab48c8",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            13.6,
+            3.2
+          ],
+          "worldCenterMeters": [
+            -73.719977,
+            3.2,
+            -50.236984
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.64,
+            3.76
+          ],
+          "score": 0.384575,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-ab3693c4e00c",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          2.9,
+          3.1
+        ],
+        "worldCenterMeters": [
+          -55.511877,
+          3.925,
+          -65.74491
+        ],
+        "sizeMeters": [
+          3.2,
+          1.12
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.54,
+          3.66
+        ],
+        "score": 0.359934,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": [
+          "site-a-7"
+        ]
+      }
+    },
+    {
+      "id": "site-b-route-sign",
+      "assetId": "site-b-wayfinding",
+      "target": {
+        "kind": "site-review",
+        "siteIds": [
+          "site-b-8"
+        ]
+      },
+      "preferredHeight": "above-eye",
+      "candidateCount": 4,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One B sign on a wall four to twelve meters outside the authored plant polygon; arrow truthfulness remains a first-person review item.",
+      "clusterId": "site-b",
+      "candidates": [
+        {
+          "wallPatchId": "wall-4c3a22115bb8",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            5.7,
+            3.1
+          ],
+          "worldCenterMeters": [
+            29.489139,
+            0.625,
+            -66.424474
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.515894,
+            3.635894
+          ],
+          "score": 0.182011,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-b-8"
+          ]
+        },
+        {
+          "wallPatchId": "wall-0a0eec6592b6",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            1.8,
+            3.1
+          ],
+          "worldCenterMeters": [
+            19.336332,
+            2.275,
+            -38.786572
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.54,
+            3.66
+          ],
+          "score": 0.261415,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-b-8"
+          ]
+        },
+        {
+          "wallPatchId": "wall-3e8c064e4729",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            2.8,
+            3.1
+          ],
+          "worldCenterMeters": [
+            16.524087,
+            1.45,
+            -40.627516
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.54,
+            3.66
+          ],
+          "score": 0.329791,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-b-8"
+          ]
+        },
+        {
+          "wallPatchId": "wall-4d52b2d83e7e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            2,
+            3.1
+          ],
+          "worldCenterMeters": [
+            26.39951,
+            2.275,
+            -33.894981
+          ],
+          "sizeMeters": [
+            3.2,
+            1.12
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.54,
+            3.66
+          ],
+          "score": 0.44264,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-b-8"
+          ]
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-4c3a22115bb8",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          5.7,
+          3.1
+        ],
+        "worldCenterMeters": [
+          29.489139,
+          0.625,
+          -66.424474
+        ],
+        "sizeMeters": [
+          3.2,
+          1.12
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.515894,
+          3.635894
+        ],
+        "score": 0.182011,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": [
+          "site-b-8"
+        ]
+      }
+    },
+    {
+      "id": "east-service-access",
+      "assetId": "service-access-stencil",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "eastern-vertical"
+        ]
+      },
+      "preferredHeight": "above-eye",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "A single service label near a believable recess in the eastern vertical zone, never on the rope.",
+      "clusterId": "eastern-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-5d4f6e3a84cc",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.7,
+            3.1
+          ],
+          "worldCenterMeters": [
+            17.000942,
+            -1.025,
+            -15.620596
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.044974,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-7fb49d8ebd5c",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.7,
+            3.1
+          ],
+          "worldCenterMeters": [
+            19.696332,
+            -1.025,
+            -18.391063
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.149337,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8e50b76cc3e5",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            12.6,
+            5.5
+          ],
+          "worldCenterMeters": [
+            8.376509,
+            1.375,
+            -8.494093
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.542171,
+            3.742171
+          ],
+          "score": 0.289919,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-5d4f6e3a84cc",
+        "zoneId": "eastern-vertical",
+        "localCenterMeters": [
+          2.7,
+          3.1
+        ],
+        "worldCenterMeters": [
+          17.000942,
+          -1.025,
+          -15.620596
+        ],
+        "sizeMeters": [
+          2.4,
+          1.2
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          3.7
+        ],
+        "score": 0.044974,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "west-rain-streaks",
+      "assetId": "rain-streaks",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "western-vertical"
+        ]
+      },
+      "preferredHeight": "high",
+      "sizeMeters": [
+        1.2,
+        2.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "Low-opacity gravity-aligned runoff; an overhead ledge must be confirmed visually.",
+      "clusterId": "western-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-f2845c437b30",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            1.2,
+            4.3
+          ],
+          "worldCenterMeters": [
+            -24.923974,
+            7.6,
+            -30.407844
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.57,
+            5.37
+          ],
+          "score": 0.433103,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-6e265adfc7e6",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            6.1,
+            4.3
+          ],
+          "worldCenterMeters": [
+            -13.819959,
+            7.6,
+            -30.239806
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.9,
+            5.7
+          ],
+          "score": 0.362351,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-92c52b617ef9",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            2.7,
+            4.3
+          ],
+          "worldCenterMeters": [
+            -21.007276,
+            7.6,
+            -36.31507
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.9,
+            5.7
+          ],
+          "score": 0.447062,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-f2845c437b30",
+        "zoneId": "western-vertical",
+        "localCenterMeters": [
+          1.2,
+          4.3
+        ],
+        "worldCenterMeters": [
+          -24.923974,
+          7.6,
+          -30.407844
+        ],
+        "sizeMeters": [
+          1.2,
+          2.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.57,
+          5.37
+        ],
+        "score": 0.433103,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "central-rain-streaks",
+      "assetId": "rain-streaks",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "central-vertical"
+        ]
+      },
+      "preferredHeight": "high",
+      "sizeMeters": [
+        1.2,
+        2.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A distinct cropped runoff group; an overhead ledge must be confirmed visually.",
+      "clusterId": "central-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.9,
+            4.3
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            7.6,
+            -42.508882
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.9,
+            5.7
+          ],
+          "score": 0.171448,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.9,
+            10.1
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            7.625,
+            -48.354536
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.925,
+            5.725
+          ],
+          "score": 0.157717,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-550d26b4cbdd",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            5.9,
+            10.1
+          ],
+          "worldCenterMeters": [
+            -9.154618,
+            7.625,
+            -37.695388
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.925,
+            5.725
+          ],
+          "score": 0.192195,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [
+            "rope-15"
+          ],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-78bb4f32d013",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          1.9,
+          4.3
+        ],
+        "worldCenterMeters": [
+          9.47716,
+          7.6,
+          -42.508882
+        ],
+        "sizeMeters": [
+          1.2,
+          2.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.9,
+          5.7
+        ],
+        "score": 0.171448,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "east-rain-streaks",
+      "assetId": "rain-streaks",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "eastern-vertical"
+        ]
+      },
+      "preferredHeight": "high",
+      "sizeMeters": [
+        1.2,
+        2.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A third non-repeating crop of the runoff source; an overhead ledge must be confirmed visually.",
+      "clusterId": "eastern-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-7fb49d8ebd5c",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            3.3,
+            4.6
+          ],
+          "worldCenterMeters": [
+            20.29633,
+            0.475,
+            -18.389369
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            6
+          ],
+          "score": 0.060384,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5d4f6e3a84cc",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.7,
+            4.6
+          ],
+          "worldCenterMeters": [
+            17.000942,
+            0.475,
+            -15.620596
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            6
+          ],
+          "score": 0.044444,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-efd4f65e66f9",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            5,
+            4.6
+          ],
+          "worldCenterMeters": [
+            20.966509,
+            0.475,
+            -13.397263
+          ],
+          "sizeMeters": [
+            1.2,
+            2.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            6
+          ],
+          "score": 0.282132,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [
+            "rope-17"
+          ],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-7fb49d8ebd5c",
+        "zoneId": "eastern-vertical",
+        "localCenterMeters": [
+          3.3,
+          4.6
+        ],
+        "worldCenterMeters": [
+          20.29633,
+          0.475,
+          -18.389369
+        ],
+        "sizeMeters": [
+          1.2,
+          2.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.2,
+          6
+        ],
+        "score": 0.060384,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-a-ground-grime",
+      "assetId": "ground-grime",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "site-a"
+        ]
+      },
+      "preferredHeight": "low",
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "Floor-following grime kept below knee height near A.",
+      "clusterId": "site-a",
+      "candidates": [
+        {
+          "wallPatchId": "wall-64948b2b3287",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            2.75,
+            5.5
+          ],
+          "worldCenterMeters": [
+            -48.022272,
+            1.375,
+            -56.639038
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.15,
+            0.95
+          ],
+          "score": 0.264578,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-3bafc8c8013a",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.65,
+            0.6
+          ],
+          "worldCenterMeters": [
+            -60.121077,
+            1.425,
+            -56.607076
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.109251,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-201d8472fe9c",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.45,
+            0.6
+          ],
+          "worldCenterMeters": [
+            -57.824913,
+            0.6,
+            -36.696032
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.169634,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-64948b2b3287",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          2.75,
+          5.5
+        ],
+        "worldCenterMeters": [
+          -48.022272,
+          1.375,
+          -56.639038
+        ],
+        "sizeMeters": [
+          3.5,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.15,
+          0.95
+        ],
+        "score": 0.264578,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-b-ground-grime",
+      "assetId": "ground-grime",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "site-b"
+        ]
+      },
+      "preferredHeight": "low",
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "Floor-following grime kept below knee height near B.",
+      "clusterId": "site-b",
+      "candidates": [
+        {
+          "wallPatchId": "wall-1e2d99396b2e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            3.55,
+            0.6
+          ],
+          "worldCenterMeters": [
+            38.725045,
+            -1.875,
+            -61.967359
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.12773,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8816e87b9e4b",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            6.55,
+            0.6
+          ],
+          "worldCenterMeters": [
+            41.871806,
+            -1.875,
+            -49.62236
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.146415,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-d6f003ef03da",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            2.15,
+            0.6
+          ],
+          "worldCenterMeters": [
+            42.353144,
+            -1.875,
+            -59.827249
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.211869,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-1e2d99396b2e",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          3.55,
+          0.6
+        ],
+        "worldCenterMeters": [
+          38.725045,
+          -1.875,
+          -61.967359
+        ],
+        "sizeMeters": [
+          3.5,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.2,
+          1
+        ],
+        "score": 0.12773,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "central-ground-grime",
+      "assetId": "ground-grime",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "central-vertical"
+        ]
+      },
+      "preferredHeight": "low",
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A broad, differently cropped deposit in the central vertical zone.",
+      "clusterId": "central-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-92ed38dec367",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            2.75,
+            8
+          ],
+          "worldCenterMeters": [
+            11.812204,
+            3.875,
+            -60.34169
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.175,
+            0.975
+          ],
+          "score": 0.294441,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.95,
+            0.6
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            3.9,
+            -42.458882
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.133361,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.95,
+            6.4
+          ],
+          "worldCenterMeters": [
+            -3.847748,
+            3.925,
+            -48.354625
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.225,
+            1.025
+          ],
+          "score": 0.136572,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-92ed38dec367",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          2.75,
+          8
+        ],
+        "worldCenterMeters": [
+          11.812204,
+          3.875,
+          -60.34169
+        ],
+        "sizeMeters": [
+          3.5,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.175,
+          0.975
+        ],
+        "score": 0.294441,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "west-ground-grime",
+      "assetId": "ground-grime",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "western-vertical"
+        ]
+      },
+      "preferredHeight": "low",
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A smaller crop near a western floor/wall junction.",
+      "clusterId": "western-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-6f9c858537c3",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            2.15,
+            0.6
+          ],
+          "worldCenterMeters": [
+            -36.23743,
+            5.55,
+            -27.60622
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.10215,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-fec7a10f09af",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            3.25,
+            0.6
+          ],
+          "worldCenterMeters": [
+            -41.398806,
+            5.55,
+            -45.402522
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.11613,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        },
+        {
+          "wallPatchId": "wall-48bcfafddc3c",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            6.95,
+            0.6
+          ],
+          "worldCenterMeters": [
+            -33.340314,
+            5.55,
+            -41.613686
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.2,
+            1
+          ],
+          "score": 0.135713,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-6f9c858537c3",
+        "zoneId": "western-vertical",
+        "localCenterMeters": [
+          2.15,
+          0.6
+        ],
+        "worldCenterMeters": [
+          -36.23743,
+          5.55,
+          -27.60622
+        ],
+        "sizeMeters": [
+          3.5,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.2,
+          1
+        ],
+        "score": 0.10215,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-a-chipped-paint",
+      "assetId": "chipped-paint",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "site-a"
+        ]
+      },
+      "preferredHeight": "mid",
+      "sizeMeters": [
+        1,
+        0.7
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "One isolated chip family around believable handling height near A.",
+      "clusterId": "site-a",
+      "candidates": [
+        {
+          "wallPatchId": "wall-1dbf527d3966",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            0.8,
+            2.45
+          ],
+          "worldCenterMeters": [
+            -49.51,
+            3.275,
+            -54.194995
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.1,
+            2.8
+          ],
+          "score": 0.11287,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-3bafc8c8013a",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.6,
+            2.55
+          ],
+          "worldCenterMeters": [
+            -60.171077,
+            3.375,
+            -56.607087
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            2.9
+          ],
+          "score": 0.108779,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5a56e1a3a56b",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            4.5,
+            3.35
+          ],
+          "worldCenterMeters": [
+            -59.310773,
+            3.35,
+            -48.118712
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.175,
+            2.875
+          ],
+          "score": 0.146445,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-1dbf527d3966",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          0.8,
+          2.45
+        ],
+        "worldCenterMeters": [
+          -49.51,
+          3.275,
+          -54.194995
+        ],
+        "sizeMeters": [
+          1,
+          0.7
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.1,
+          2.8
+        ],
+        "score": 0.11287,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-b-chipped-paint",
+      "assetId": "chipped-paint",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "site-b"
+        ]
+      },
+      "preferredHeight": "mid",
+      "sizeMeters": [
+        1,
+        0.7
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A different isolated chip family near B.",
+      "clusterId": "site-b",
+      "candidates": [
+        {
+          "wallPatchId": "wall-c1315ea8f80f",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            0.9,
+            2.55
+          ],
+          "worldCenterMeters": [
+            31.255728,
+            0.075,
+            -54.74029
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            2.9
+          ],
+          "score": 0.114037,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-1e2d99396b2e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            3.6,
+            2.55
+          ],
+          "worldCenterMeters": [
+            38.775045,
+            0.075,
+            -61.967338
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            2.9
+          ],
+          "score": 0.124453,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8816e87b9e4b",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            6.5,
+            2.55
+          ],
+          "worldCenterMeters": [
+            41.8718,
+            0.075,
+            -49.67236
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            2.9
+          ],
+          "score": 0.1443,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-c1315ea8f80f",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          0.9,
+          2.55
+        ],
+        "worldCenterMeters": [
+          31.255728,
+          0.075,
+          -54.74029
+        ],
+        "sizeMeters": [
+          1,
+          0.7
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.2,
+          2.9
+        ],
+        "score": 0.114037,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "defender-spawn-chipped-paint",
+      "assetId": "chipped-paint",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "defender-spawn"
+        ]
+      },
+      "preferredHeight": "low",
+      "sizeMeters": [
+        1,
+        0.7
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": true,
+      "allowRopeExclusion": true,
+      "rationale": "The only decoration allowed in the defender quiet zone: one subtle, low-contrast crop.",
+      "clusterId": "defender-spawn",
+      "candidates": [
+        {
+          "wallPatchId": "wall-636b8ca3ac31",
+          "zoneId": "defender-spawn",
+          "localCenterMeters": [
+            9.7,
+            0.65
+          ],
+          "worldCenterMeters": [
+            -22.608789,
+            2.3,
+            -76.063723
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.3,
+            1
+          ],
+          "score": 0.039633,
+          "quietSpawnZone": true,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-55f5daf29f8e",
+          "zoneId": "defender-spawn",
+          "localCenterMeters": [
+            7.9,
+            0.65
+          ],
+          "worldCenterMeters": [
+            -13.076528,
+            2.3,
+            -77.958097
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.3,
+            1
+          ],
+          "score": 0.083179,
+          "quietSpawnZone": true,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-4c58ee0580eb",
+          "zoneId": "defender-spawn",
+          "localCenterMeters": [
+            4.8,
+            0.65
+          ],
+          "worldCenterMeters": [
+            -17.819347,
+            2.3,
+            -85.848124
+          ],
+          "sizeMeters": [
+            1,
+            0.7
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.3,
+            1
+          ],
+          "score": 0.107222,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-636b8ca3ac31",
+        "zoneId": "defender-spawn",
+        "localCenterMeters": [
+          9.7,
+          0.65
+        ],
+        "worldCenterMeters": [
+          -22.608789,
+          2.3,
+          -76.063723
+        ],
+        "sizeMeters": [
+          1,
+          0.7
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.3,
+          1
+        ],
+        "score": 0.039633,
+        "quietSpawnZone": true,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "central-plaster-repair",
+      "assetId": "plaster-repair",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "central-vertical"
+        ]
+      },
+      "preferredHeight": "mid",
+      "sizeMeters": [
+        1.5,
+        1
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One broad quiet-wall repair outside the rope exclusion volumes.",
+      "clusterId": "central-vertical",
+      "candidates": [
+        {
+          "wallPatchId": "wall-efb3fba09211",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.05,
+            2.7
+          ],
+          "worldCenterMeters": [
+            8.47046,
+            6,
+            -38.570694
+          ],
+          "sizeMeters": [
+            1.5,
+            1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            3.2
+          ],
+          "score": 0.159443,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.95,
+            8.5
+          ],
+          "worldCenterMeters": [
+            -3.847748,
+            6.025,
+            -48.354642
+          ],
+          "sizeMeters": [
+            1.5,
+            1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.225,
+            3.225
+          ],
+          "score": 0.138027,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.95,
+            2.7
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            6,
+            -42.458882
+          ],
+          "sizeMeters": [
+            1.5,
+            1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            3.2
+          ],
+          "score": 0.138094,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-efb3fba09211",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          1.05,
+          2.7
+        ],
+        "worldCenterMeters": [
+          8.47046,
+          6,
+          -38.570694
+        ],
+        "sizeMeters": [
+          1.5,
+          1
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.2,
+          3.2
+        ],
+        "score": 0.159443,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "site-a-plaster-repair",
+      "assetId": "plaster-repair",
+      "target": {
+        "kind": "zones",
+        "zoneIds": [
+          "site-a"
+        ]
+      },
+      "preferredHeight": "mid",
+      "sizeMeters": [
+        1.5,
+        1
+      ],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "A differently cropped repair on a broad low-information wall near A.",
+      "clusterId": "site-a",
+      "candidates": [
+        {
+          "wallPatchId": "wall-5a56e1a3a56b",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            4.45,
+            3.5
+          ],
+          "worldCenterMeters": [
+            -59.260773,
+            3.5,
+            -48.118748
+          ],
+          "sizeMeters": [
+            1.5,
+            1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.175,
+            3.175
+          ],
+          "score": 0.150232,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-3bafc8c8013a",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.65,
+            2.7
+          ],
+          "worldCenterMeters": [
+            -60.121077,
+            3.525,
+            -56.607099
+          ],
+          "sizeMeters": [
+            1.5,
+            1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            3.2
+          ],
+          "score": 0.110374,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-a71865abfff5",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            1.65,
+            2.7
+          ],
+          "worldCenterMeters": [
+            -50.959609,
+            3.525,
+            -58.570865
+          ],
+          "sizeMeters": [
+            1.5,
+            1
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.2,
+            3.2
+          ],
+          "score": 0.165006,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-5a56e1a3a56b",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          4.45,
+          3.5
+        ],
+        "worldCenterMeters": [
+          -59.260773,
+          3.5,
+          -48.118748
+        ],
+        "sizeMeters": [
+          1.5,
+          1
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.175,
+          3.175
+        ],
+        "score": 0.150232,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    }
+  ],
+  "assetGapIntents": [
+    {
+      "id": "east-landmark-1",
+      "assetGapId": "east-landmark",
+      "kind": "mural",
+      "targetZoneId": "eastern-vertical",
+      "clusterId": "eastern-vertical",
+      "sizeMeters": [
+        4.5,
+        2.4
+      ],
+      "preferredHeight": "high",
+      "rationale": "A unique eastern landmark in the approved industrial-transit language, with no duplicate Faultline or Confluence silhouette.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-8e50b76cc3e5",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            12.55,
+            6.8
+          ],
+          "worldCenterMeters": [
+            8.426509,
+            2.675,
+            -8.494093
+          ],
+          "sizeMeters": [
+            4.5,
+            2.4
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.242171,
+            5.642171
+          ],
+          "score": 0.288295,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5d4f6e3a84cc",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.75,
+            4.4
+          ],
+          "worldCenterMeters": [
+            17.001063,
+            0.275,
+            -15.670596
+          ],
+          "sizeMeters": [
+            4.5,
+            2.4
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            5.6
+          ],
+          "score": 0.029428,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-7fb49d8ebd5c",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            3.35,
+            5.4
+          ],
+          "worldCenterMeters": [
+            20.346329,
+            1.275,
+            -18.389228
+          ],
+          "sizeMeters": [
+            4.5,
+            2.4
+          ],
+          "heightAboveFloorIntervalMeters": [
+            4.2,
+            6.6
+          ],
+          "score": 0.121034,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-8e50b76cc3e5",
+        "zoneId": "eastern-vertical",
+        "localCenterMeters": [
+          12.55,
+          6.8
+        ],
+        "worldCenterMeters": [
+          8.426509,
+          2.675,
+          -8.494093
+        ],
+        "sizeMeters": [
+          4.5,
+          2.4
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.242171,
+          5.642171
+        ],
+        "score": 0.288295,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "defender-institutional-mark-1",
+      "assetGapId": "defender-institutional-mark",
+      "kind": "signage",
+      "targetZoneId": "defender-spawn",
+      "clusterId": "defender-spawn",
+      "sizeMeters": [
+        2.6,
+        0.8
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "A low-contrast institutional identity panel, not directional wayfinding.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-55f5daf29f8e",
+          "zoneId": "defender-spawn",
+          "localCenterMeters": [
+            7.9,
+            2.9
+          ],
+          "worldCenterMeters": [
+            -13.076479,
+            4.55,
+            -77.958097
+          ],
+          "sizeMeters": [
+            2.6,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.3
+          ],
+          "score": 0.082239,
+          "quietSpawnZone": true,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-636b8ca3ac31",
+          "zoneId": "defender-spawn",
+          "localCenterMeters": [
+            9.7,
+            2.9
+          ],
+          "worldCenterMeters": [
+            -22.608791,
+            4.55,
+            -76.063723
+          ],
+          "sizeMeters": [
+            2.6,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.3
+          ],
+          "score": 0.038867,
+          "quietSpawnZone": true,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-4c58ee0580eb",
+          "zoneId": "defender-spawn",
+          "localCenterMeters": [
+            4.8,
+            2.9
+          ],
+          "worldCenterMeters": [
+            -17.819347,
+            4.55,
+            -85.848124
+          ],
+          "sizeMeters": [
+            2.6,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.3
+          ],
+          "score": 0.105666,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-55f5daf29f8e",
+        "zoneId": "defender-spawn",
+        "localCenterMeters": [
+          7.9,
+          2.9
+        ],
+        "worldCenterMeters": [
+          -13.076479,
+          4.55,
+          -77.958097
+        ],
+        "sizeMeters": [
+          2.6,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          3.3
+        ],
+        "score": 0.082239,
+        "quietSpawnZone": true,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "additional-safety-bands-1",
+      "assetGapId": "additional-safety-bands",
+      "kind": "surface-detail",
+      "targetZoneId": "site-b",
+      "clusterId": "site-b",
+      "sizeMeters": [
+        5,
+        0.55
+      ],
+      "preferredHeight": "low",
+      "rationale": "Two separately generated continuous bands so the approved strip is never visibly repeated.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-8816e87b9e4b",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            6.5,
+            0.7
+          ],
+          "worldCenterMeters": [
+            41.871798,
+            -1.775,
+            -49.67236
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.425,
+            0.975
+          ],
+          "score": 0.145373,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-1e2d99396b2e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            3.6,
+            0.7
+          ],
+          "worldCenterMeters": [
+            38.775045,
+            -1.775,
+            -61.967342
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.425,
+            0.975
+          ],
+          "score": 0.124642,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-52efb55d7c67",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            4.3,
+            1.1
+          ],
+          "worldCenterMeters": [
+            28.04503,
+            -1.375,
+            -44.63754
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.548539,
+            1.098539
+          ],
+          "score": 0.19235,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-8816e87b9e4b",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          6.5,
+          0.7
+        ],
+        "worldCenterMeters": [
+          41.871798,
+          -1.775,
+          -49.67236
+        ],
+        "sizeMeters": [
+          5,
+          0.55
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.425,
+          0.975
+        ],
+        "score": 0.145373,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "additional-safety-bands-2",
+      "assetGapId": "additional-safety-bands",
+      "kind": "surface-detail",
+      "targetZoneId": "eastern-vertical",
+      "clusterId": "eastern-vertical",
+      "sizeMeters": [
+        5,
+        0.55
+      ],
+      "preferredHeight": "low",
+      "rationale": "Two separately generated continuous bands so the approved strip is never visibly repeated.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-82a9c28a3a97",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            7,
+            2.4
+          ],
+          "worldCenterMeters": [
+            10.051227,
+            -1.152321,
+            -12.718358
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.508467,
+            1.058467
+          ],
+          "score": 0.534481,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5d4f6e3a84cc",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.7,
+            0.7
+          ],
+          "worldCenterMeters": [
+            17.000942,
+            -3.425,
+            -15.620596
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.425,
+            0.975
+          ],
+          "score": 0.047011,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8e50b76cc3e5",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            11.4,
+            3.1
+          ],
+          "worldCenterMeters": [
+            9.576509,
+            -1.025,
+            -8.494093
+          ],
+          "sizeMeters": [
+            5,
+            0.55
+          ],
+          "heightAboveFloorIntervalMeters": [
+            0.467171,
+            1.017171
+          ],
+          "score": 0.334463,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-82a9c28a3a97",
+        "zoneId": "eastern-vertical",
+        "localCenterMeters": [
+          7,
+          2.4
+        ],
+        "worldCenterMeters": [
+          10.051227,
+          -1.152321,
+          -12.718358
+        ],
+        "sizeMeters": [
+          5,
+          0.55
+        ],
+        "heightAboveFloorIntervalMeters": [
+          0.508467,
+          1.058467
+        ],
+        "score": 0.534481,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "service-number-variants-1",
+      "assetGapId": "service-number-variants",
+      "kind": "signage",
+      "targetZoneId": "central-vertical",
+      "clusterId": "central-vertical",
+      "sizeMeters": [
+        2.4,
+        1.2
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Service Access 05–07 variants with distinct secondary linework and exact typography.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-2b6437cd467e",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.4,
+            3.1
+          ],
+          "worldCenterMeters": [
+            9.086255,
+            6.4,
+            -47.896732
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.181631,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.9,
+            3.1
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            6.4,
+            -42.508882
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.121248,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.9,
+            8.9
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            6.425,
+            -48.354526
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.525,
+            3.725
+          ],
+          "score": 0.136609,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-2b6437cd467e",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          1.4,
+          3.1
+        ],
+        "worldCenterMeters": [
+          9.086255,
+          6.4,
+          -47.896732
+        ],
+        "sizeMeters": [
+          2.4,
+          1.2
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          3.7
+        ],
+        "score": 0.181631,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "service-number-variants-2",
+      "assetGapId": "service-number-variants",
+      "kind": "signage",
+      "targetZoneId": "central-vertical",
+      "clusterId": "central-vertical",
+      "sizeMeters": [
+        2.4,
+        1.2
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Service Access 05–07 variants with distinct secondary linework and exact typography.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-bd5c35212816",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.3,
+            3.4
+          ],
+          "worldCenterMeters": [
+            7.988596,
+            6.434863,
+            -36.297534
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.534863,
+            3.734863
+          ],
+          "score": 0.201044,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.9,
+            3.1
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            6.4,
+            -42.508882
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.121248,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.9,
+            8.9
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            6.425,
+            -48.354526
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.525,
+            3.725
+          ],
+          "score": 0.136609,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-bd5c35212816",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          1.3,
+          3.4
+        ],
+        "worldCenterMeters": [
+          7.988596,
+          6.434863,
+          -36.297534
+        ],
+        "sizeMeters": [
+          2.4,
+          1.2
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.534863,
+          3.734863
+        ],
+        "score": 0.201044,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "service-number-variants-3",
+      "assetGapId": "service-number-variants",
+      "kind": "signage",
+      "targetZoneId": "site-b",
+      "clusterId": "site-b",
+      "sizeMeters": [
+        2.4,
+        1.2
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Service Access 05–07 variants with distinct secondary linework and exact typography.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-e8e3aac5fec0",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            1.7,
+            3.2
+          ],
+          "worldCenterMeters": [
+            29.724092,
+            0.725,
+            -56.536148
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.516315,
+            3.716315
+          ],
+          "score": 0.156164,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-1e2d99396b2e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            3.6,
+            3.1
+          ],
+          "worldCenterMeters": [
+            38.775045,
+            0.625,
+            -61.967337
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.122353,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8816e87b9e4b",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            6.5,
+            3.1
+          ],
+          "worldCenterMeters": [
+            41.8718,
+            0.625,
+            -49.67236
+          ],
+          "sizeMeters": [
+            2.4,
+            1.2
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            3.7
+          ],
+          "score": 0.14314,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-e8e3aac5fec0",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          1.7,
+          3.2
+        ],
+        "worldCenterMeters": [
+          29.724092,
+          0.725,
+          -56.536148
+        ],
+        "sizeMeters": [
+          2.4,
+          1.2
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.516315,
+          3.716315
+        ],
+        "score": 0.156164,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "utility-hardware-decals-1",
+      "assetGapId": "utility-hardware-decals",
+      "kind": "surface-detail",
+      "targetZoneId": "site-a",
+      "clusterId": "site-a",
+      "sizeMeters": [
+        1.4,
+        1.8
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Flat access hatches, vent faces, inspection panels, and conduit terminations that imply plausible wall infrastructure.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-a71865abfff5",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            1.7,
+            3.4
+          ],
+          "worldCenterMeters": [
+            -50.959471,
+            4.225,
+            -58.520865
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.149909,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-3bafc8c8013a",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.6,
+            3.4
+          ],
+          "worldCenterMeters": [
+            -60.171077,
+            4.225,
+            -56.607096
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.107207,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5a56e1a3a56b",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            4.5,
+            4.2
+          ],
+          "worldCenterMeters": [
+            -59.310773,
+            4.2,
+            -48.118707
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.475,
+            4.275
+          ],
+          "score": 0.144398,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-a71865abfff5",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          1.7,
+          3.4
+        ],
+        "worldCenterMeters": [
+          -50.959471,
+          4.225,
+          -58.520865
+        ],
+        "sizeMeters": [
+          1.4,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          4.3
+        ],
+        "score": 0.149909,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "utility-hardware-decals-2",
+      "assetGapId": "utility-hardware-decals",
+      "kind": "surface-detail",
+      "targetZoneId": "site-b",
+      "clusterId": "site-b",
+      "sizeMeters": [
+        1.4,
+        1.8
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Flat access hatches, vent faces, inspection panels, and conduit terminations that imply plausible wall infrastructure.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-52efb55d7c67",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            4.3,
+            3.7
+          ],
+          "worldCenterMeters": [
+            28.04503,
+            1.225,
+            -44.637535
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.523539,
+            4.323539
+          ],
+          "score": 0.186051,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-1e2d99396b2e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            3.6,
+            3.4
+          ],
+          "worldCenterMeters": [
+            38.775045,
+            0.925,
+            -61.967337
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.122699,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8816e87b9e4b",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            6.5,
+            3.4
+          ],
+          "worldCenterMeters": [
+            41.8718,
+            0.925,
+            -49.67236
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.143331,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-52efb55d7c67",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          4.3,
+          3.7
+        ],
+        "worldCenterMeters": [
+          28.04503,
+          1.225,
+          -44.637535
+        ],
+        "sizeMeters": [
+          1.4,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.523539,
+          4.323539
+        ],
+        "score": 0.186051,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "utility-hardware-decals-3",
+      "assetGapId": "utility-hardware-decals",
+      "kind": "surface-detail",
+      "targetZoneId": "central-vertical",
+      "clusterId": "central-vertical",
+      "sizeMeters": [
+        1.4,
+        1.8
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Flat access hatches, vent faces, inspection panels, and conduit terminations that imply plausible wall infrastructure.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-5c3053fdc9c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.2,
+            3.4
+          ],
+          "worldCenterMeters": [
+            0.830333,
+            6.7,
+            -44.406847
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.148417,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.9,
+            3.4
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            6.7,
+            -42.508882
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.122559,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.9,
+            9.2
+          ],
+          "worldCenterMeters": [
+            -3.897748,
+            6.725,
+            -48.354529
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.525,
+            4.325
+          ],
+          "score": 0.137012,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-5c3053fdc9c3",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          1.2,
+          3.4
+        ],
+        "worldCenterMeters": [
+          0.830333,
+          6.7,
+          -44.406847
+        ],
+        "sizeMeters": [
+          1.4,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          4.3
+        ],
+        "score": 0.148417,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "utility-hardware-decals-4",
+      "assetGapId": "utility-hardware-decals",
+      "kind": "surface-detail",
+      "targetZoneId": "eastern-vertical",
+      "clusterId": "eastern-vertical",
+      "sizeMeters": [
+        1.4,
+        1.8
+      ],
+      "preferredHeight": "above-eye",
+      "rationale": "Flat access hatches, vent faces, inspection panels, and conduit terminations that imply plausible wall infrastructure.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-7ef9fdf225ac",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            3.9,
+            3.4
+          ],
+          "worldCenterMeters": [
+            3.304124,
+            3.4,
+            -6.784435
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.37876,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5d4f6e3a84cc",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.7,
+            3.4
+          ],
+          "worldCenterMeters": [
+            17.000942,
+            -0.725,
+            -15.620596
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.045371,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-7fb49d8ebd5c",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            3.2,
+            3.4
+          ],
+          "worldCenterMeters": [
+            20.19633,
+            -0.725,
+            -18.389652
+          ],
+          "sizeMeters": [
+            1.4,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            2.5,
+            4.3
+          ],
+          "score": 0.076,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-7ef9fdf225ac",
+        "zoneId": "eastern-vertical",
+        "localCenterMeters": [
+          3.9,
+          3.4
+        ],
+        "worldCenterMeters": [
+          3.304124,
+          3.4,
+          -6.784435
+        ],
+        "sizeMeters": [
+          1.4,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          2.5,
+          4.3
+        ],
+        "score": 0.37876,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "drainage-and-conduit-runs-1",
+      "assetGapId": "drainage-and-conduit-runs",
+      "kind": "surface-detail",
+      "targetZoneId": "western-vertical",
+      "clusterId": "western-vertical",
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "preferredHeight": "high",
+      "rationale": "Two long, low-relief silhouettes that visually motivate runoff without marking ropes.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-48bcfafddc3c",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            6.95,
+            3.6
+          ],
+          "worldCenterMeters": [
+            -33.340353,
+            8.55,
+            -41.613686
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            4
+          ],
+          "score": 0.135713,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-6f9c858537c3",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            2.15,
+            3.6
+          ],
+          "worldCenterMeters": [
+            -36.237511,
+            8.55,
+            -27.606304
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            4
+          ],
+          "score": 0.10215,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-fec7a10f09af",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            3.25,
+            3.6
+          ],
+          "worldCenterMeters": [
+            -41.398806,
+            8.55,
+            -45.402543
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            4
+          ],
+          "score": 0.11613,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": [
+            "site-a-7"
+          ]
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-48bcfafddc3c",
+        "zoneId": "western-vertical",
+        "localCenterMeters": [
+          6.95,
+          3.6
+        ],
+        "worldCenterMeters": [
+          -33.340353,
+          8.55,
+          -41.613686
+        ],
+        "sizeMeters": [
+          3.5,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.2,
+          4
+        ],
+        "score": 0.135713,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "drainage-and-conduit-runs-2",
+      "assetGapId": "drainage-and-conduit-runs",
+      "kind": "surface-detail",
+      "targetZoneId": "central-vertical",
+      "clusterId": "central-vertical",
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "preferredHeight": "high",
+      "rationale": "Two long, low-relief silhouettes that visually motivate runoff without marking ropes.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-ca2a32eb5524",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            6.15,
+            11
+          ],
+          "worldCenterMeters": [
+            5.703368,
+            6.875,
+            -63.08087
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.175,
+            3.975
+          ],
+          "score": 0.34875,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-78bb4f32d013",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            1.95,
+            3.6
+          ],
+          "worldCenterMeters": [
+            9.47716,
+            6.9,
+            -42.458882
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            4
+          ],
+          "score": 0.133361,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-ea8db15b02c3",
+          "zoneId": "central-vertical",
+          "localCenterMeters": [
+            3.95,
+            9.4
+          ],
+          "worldCenterMeters": [
+            -3.847748,
+            6.925,
+            -48.354649
+          ],
+          "sizeMeters": [
+            3.5,
+            0.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.225,
+            4.025
+          ],
+          "score": 0.136572,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-ca2a32eb5524",
+        "zoneId": "central-vertical",
+        "localCenterMeters": [
+          6.15,
+          11
+        ],
+        "worldCenterMeters": [
+          5.703368,
+          6.875,
+          -63.08087
+        ],
+        "sizeMeters": [
+          3.5,
+          0.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.175,
+          3.975
+        ],
+        "score": 0.34875,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "weathering-variation-pack-1",
+      "assetGapId": "weathering-variation-pack",
+      "kind": "weathering-mask",
+      "targetZoneId": "site-a",
+      "clusterId": "site-a",
+      "sizeMeters": [
+        2.5,
+        1.8
+      ],
+      "preferredHeight": "high",
+      "rationale": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-7febc84ad193",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            7.95,
+            4.3
+          ],
+          "worldCenterMeters": [
+            -47.31518,
+            5.125,
+            -68.76737
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.19375,
+            4.99375
+          ],
+          "score": 0.220912,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-3bafc8c8013a",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            5.65,
+            4.1
+          ],
+          "worldCenterMeters": [
+            -60.121077,
+            4.925,
+            -56.607114
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            5
+          ],
+          "score": 0.107782,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5a56e1a3a56b",
+          "zoneId": "site-a",
+          "localCenterMeters": [
+            4.45,
+            4.9
+          ],
+          "worldCenterMeters": [
+            -59.260773,
+            4.9,
+            -48.118741
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.175,
+            4.975
+          ],
+          "score": 0.146859,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-7febc84ad193",
+        "zoneId": "site-a",
+        "localCenterMeters": [
+          7.95,
+          4.3
+        ],
+        "worldCenterMeters": [
+          -47.31518,
+          5.125,
+          -68.76737
+        ],
+        "sizeMeters": [
+          2.5,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.19375,
+          4.99375
+        ],
+        "score": 0.220912,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "weathering-variation-pack-2",
+      "assetGapId": "weathering-variation-pack",
+      "kind": "weathering-mask",
+      "targetZoneId": "site-b",
+      "clusterId": "site-b",
+      "sizeMeters": [
+        2.5,
+        1.8
+      ],
+      "preferredHeight": "high",
+      "rationale": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-cda08afc890f",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            1.85,
+            4.4
+          ],
+          "worldCenterMeters": [
+            26.245712,
+            2.19989,
+            -56.524443
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.171158,
+            4.971158
+          ],
+          "score": 0.200016,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-1e2d99396b2e",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            3.55,
+            4.1
+          ],
+          "worldCenterMeters": [
+            38.725045,
+            1.625,
+            -61.967352
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            5
+          ],
+          "score": 0.126091,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-e8e3aac5fec0",
+          "zoneId": "site-b",
+          "localCenterMeters": [
+            1.75,
+            4.2
+          ],
+          "worldCenterMeters": [
+            29.774091,
+            1.725,
+            -56.536503
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.216315,
+            5.016315
+          ],
+          "score": 0.141772,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-cda08afc890f",
+        "zoneId": "site-b",
+        "localCenterMeters": [
+          1.85,
+          4.4
+        ],
+        "worldCenterMeters": [
+          26.245712,
+          2.19989,
+          -56.524443
+        ],
+        "sizeMeters": [
+          2.5,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.171158,
+          4.971158
+        ],
+        "score": 0.200016,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "weathering-variation-pack-3",
+      "assetGapId": "weathering-variation-pack",
+      "kind": "weathering-mask",
+      "targetZoneId": "western-vertical",
+      "clusterId": "western-vertical",
+      "sizeMeters": [
+        2.5,
+        1.8
+      ],
+      "preferredHeight": "high",
+      "rationale": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-e68c3bda4a4c",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            1.95,
+            4.8
+          ],
+          "worldCenterMeters": [
+            -24.566525,
+            8.1,
+            -36.51785
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.075,
+            4.875
+          ],
+          "score": 0.19599,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-8f375d479257",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            3.65,
+            4
+          ],
+          "worldCenterMeters": [
+            -29.472522,
+            8.125,
+            -30.414058
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.1,
+            4.9
+          ],
+          "score": 0.267392,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-6e265adfc7e6",
+          "zoneId": "western-vertical",
+          "localCenterMeters": [
+            6.05,
+            4.1
+          ],
+          "worldCenterMeters": [
+            -13.819959,
+            7.4,
+            -30.289806
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            5
+          ],
+          "score": 0.306196,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-e68c3bda4a4c",
+        "zoneId": "western-vertical",
+        "localCenterMeters": [
+          1.95,
+          4.8
+        ],
+        "worldCenterMeters": [
+          -24.566525,
+          8.1,
+          -36.51785
+        ],
+        "sizeMeters": [
+          2.5,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.075,
+          4.875
+        ],
+        "score": 0.19599,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    },
+    {
+      "id": "weathering-variation-pack-4",
+      "assetGapId": "weathering-variation-pack",
+      "kind": "weathering-mask",
+      "targetZoneId": "eastern-vertical",
+      "clusterId": "eastern-vertical",
+      "sizeMeters": [
+        2.5,
+        1.8
+      ],
+      "preferredHeight": "high",
+      "rationale": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam.",
+      "candidates": [
+        {
+          "wallPatchId": "wall-27d14c3af649",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            1.75,
+            4.5
+          ],
+          "worldCenterMeters": [
+            1.612725,
+            4.240324,
+            -12.723709
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.196489,
+            4.996489
+          ],
+          "score": 0.482251,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-5d4f6e3a84cc",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            2.75,
+            4.1
+          ],
+          "worldCenterMeters": [
+            17.001063,
+            -0.025,
+            -15.670596
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            3.2,
+            5
+          ],
+          "score": 0.036386,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        },
+        {
+          "wallPatchId": "wall-7fb49d8ebd5c",
+          "zoneId": "eastern-vertical",
+          "localCenterMeters": [
+            3.35,
+            5.1
+          ],
+          "worldCenterMeters": [
+            20.346329,
+            0.975,
+            -18.389228
+          ],
+          "sizeMeters": [
+            2.5,
+            1.8
+          ],
+          "heightAboveFloorIntervalMeters": [
+            4.2,
+            6
+          ],
+          "score": 0.127585,
+          "quietSpawnZone": false,
+          "ropeExclusionIds": [],
+          "siteReviewIds": []
+        }
+      ],
+      "selectedCandidate": {
+        "wallPatchId": "wall-27d14c3af649",
+        "zoneId": "eastern-vertical",
+        "localCenterMeters": [
+          1.75,
+          4.5
+        ],
+        "worldCenterMeters": [
+          1.612725,
+          4.240324,
+          -12.723709
+        ],
+        "sizeMeters": [
+          2.5,
+          1.8
+        ],
+        "heightAboveFloorIntervalMeters": [
+          3.196489,
+          4.996489
+        ],
+        "score": 0.482251,
+        "quietSpawnZone": false,
+        "ropeExclusionIds": [],
+        "siteReviewIds": []
+      }
+    }
+  ],
+  "assetGaps": [
+    {
+      "id": "east-landmark",
+      "kind": "mural",
+      "targetZoneIds": [
+        "eastern-vertical"
+      ],
+      "count": 1,
+      "nominalSizeMeters": [
+        4.5,
+        2.4
+      ],
+      "preferredHeight": "high",
+      "brief": "A unique eastern landmark in the approved industrial-transit language, with no duplicate Faultline or Confluence silhouette."
+    },
+    {
+      "id": "defender-institutional-mark",
+      "kind": "signage",
+      "targetZoneIds": [
+        "defender-spawn"
+      ],
+      "count": 1,
+      "nominalSizeMeters": [
+        2.6,
+        0.8
+      ],
+      "preferredHeight": "above-eye",
+      "brief": "A low-contrast institutional identity panel, not directional wayfinding."
+    },
+    {
+      "id": "additional-safety-bands",
+      "kind": "surface-detail",
+      "targetZoneIds": [
+        "site-b",
+        "eastern-vertical"
+      ],
+      "count": 2,
+      "nominalSizeMeters": [
+        5,
+        0.55
+      ],
+      "preferredHeight": "low",
+      "brief": "Two separately generated continuous bands so the approved strip is never visibly repeated."
+    },
+    {
+      "id": "service-number-variants",
+      "kind": "signage",
+      "targetZoneIds": [
+        "central-vertical",
+        "central-vertical",
+        "site-b"
+      ],
+      "count": 3,
+      "nominalSizeMeters": [
+        2.4,
+        1.2
+      ],
+      "preferredHeight": "above-eye",
+      "brief": "Service Access 05–07 variants with distinct secondary linework and exact typography."
+    },
+    {
+      "id": "utility-hardware-decals",
+      "kind": "surface-detail",
+      "targetZoneIds": [
+        "site-a",
+        "site-b",
+        "central-vertical",
+        "eastern-vertical"
+      ],
+      "count": 4,
+      "nominalSizeMeters": [
+        1.4,
+        1.8
+      ],
+      "preferredHeight": "above-eye",
+      "brief": "Flat access hatches, vent faces, inspection panels, and conduit terminations that imply plausible wall infrastructure."
+    },
+    {
+      "id": "drainage-and-conduit-runs",
+      "kind": "surface-detail",
+      "targetZoneIds": [
+        "western-vertical",
+        "central-vertical"
+      ],
+      "count": 2,
+      "nominalSizeMeters": [
+        3.5,
+        0.8
+      ],
+      "preferredHeight": "high",
+      "brief": "Two long, low-relief silhouettes that visually motivate runoff without marking ropes."
+    },
+    {
+      "id": "weathering-variation-pack",
+      "kind": "weathering-mask",
+      "targetZoneIds": [
+        "site-a",
+        "site-b",
+        "western-vertical",
+        "eastern-vertical"
+      ],
+      "count": 4,
+      "nominalSizeMeters": [
+        2.5,
+        1.8
+      ],
+      "preferredHeight": "high",
+      "brief": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam."
+    }
+  ]
+}

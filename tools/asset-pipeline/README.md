@@ -64,6 +64,23 @@ Only after that approval does the pipeline advance to wall-patch analysis and
 placement review. Decoration never changes collision or navmesh artifacts, and
 the production GLB/lightmap bake remains a separate final approval step.
 
+Once the style assets are approved, create the geometry-backed placement review:
+
+```sh
+pnpm plan:decoration -- --map-dir maps/split
+open maps/split/decoration/placement-review.html
+```
+
+The planner reads stable `collision.glb`, welds the disconnected STL triangle
+soup, preserves doorway/concavity occupancy, and rejects wall faces that do not
+border spawn-reachable `collision.bin` floor cells. Its candidate plan uses
+`nav.bin` routes for area context and enforces spawn quiet zones, semantic rope
+clearance, asset dimensions, the protected aim band, repeat distance, and
+decoration-cluster spacing. It writes review JSON/HTML only and never mutates
+render, collision, navmesh, or lightmap artifacts. Generated plans hash all four
+spatial inputs (`authoring.json`, `collision.glb`, `collision.bin`, and
+`nav.bin`) so stale reviews can be detected.
+
 The CLI warns when the result is implausibly sized relative to the player capsule.
 If `maps/<name>/authoring.json` already exists, every rebuild validates and merges
 it into `meta.json`; hand-authored placements are never reset by mesh conversion.

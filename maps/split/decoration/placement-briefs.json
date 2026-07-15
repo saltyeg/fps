@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "mapName": "split",
+  "stage": "placement-review",
+  "densityRules": {
+    "quietSpawnRadiusMeters": 10,
+    "ropeExclusionPaddingMeters": 0.75,
+    "minimumRepeatSpacingMeters": 8,
+    "decorationClusterSpacingMeters": [12, 18],
+    "aimBandMetersAboveFloor": [1.1, 2.1],
+    "siteReviewRingMeters": [4, 12],
+    "surfaceEdgeClearanceMeters": 0.1
+  },
+  "zones": [
+    {
+      "id": "western-vertical",
+      "centerMeters": [-41.489, 1.237, -36.027],
+      "sourceIds": ["rope-18"]
+    },
+    {
+      "id": "central-vertical",
+      "centerMeters": [-5.547, -2.475, -42.553],
+      "sourceIds": ["rope-15", "rope-16"]
+    },
+    {
+      "id": "eastern-vertical",
+      "centerMeters": [20.515, -4.125, -16.604],
+      "sourceIds": ["rope-17"]
+    }
+  ],
+  "intents": [
+    {
+      "id": "west-faultline-landmark",
+      "assetId": "faultline-mural",
+      "target": { "kind": "zones", "zoneIds": ["western-vertical"] },
+      "preferredHeight": "high",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One western landmark beyond the rope exclusion volume, positioned above common head silhouettes."
+    },
+    {
+      "id": "central-confluence-landmark",
+      "assetId": "confluence-mural",
+      "target": { "kind": "zones", "zoneIds": ["central-vertical"] },
+      "preferredHeight": "high",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "A single central junction landmark, separated from the ropes themselves."
+    },
+    {
+      "id": "site-a-safety-threshold",
+      "assetId": "hazard-band",
+      "target": { "kind": "zones", "zoneIds": ["site-a"] },
+      "preferredHeight": "low",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "The only use of the approved long band, on a plausible low maintenance threshold near A."
+    },
+    {
+      "id": "site-a-route-sign",
+      "assetId": "site-a-wayfinding",
+      "target": { "kind": "site-review", "siteIds": ["site-a-7"] },
+      "preferredHeight": "above-eye",
+      "candidateCount": 4,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One A sign on a wall four to twelve meters outside the authored plant polygon; arrow truthfulness remains a first-person review item."
+    },
+    {
+      "id": "site-b-route-sign",
+      "assetId": "site-b-wayfinding",
+      "target": { "kind": "site-review", "siteIds": ["site-b-8"] },
+      "preferredHeight": "above-eye",
+      "candidateCount": 4,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One B sign on a wall four to twelve meters outside the authored plant polygon; arrow truthfulness remains a first-person review item."
+    },
+    {
+      "id": "east-service-access",
+      "assetId": "service-access-stencil",
+      "target": { "kind": "zones", "zoneIds": ["eastern-vertical"] },
+      "preferredHeight": "above-eye",
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "A single service label near a believable recess in the eastern vertical zone, never on the rope."
+    },
+    {
+      "id": "west-rain-streaks",
+      "assetId": "rain-streaks",
+      "target": { "kind": "zones", "zoneIds": ["western-vertical"] },
+      "preferredHeight": "high",
+      "sizeMeters": [1.2, 2.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "Low-opacity gravity-aligned runoff; an overhead ledge must be confirmed visually."
+    },
+    {
+      "id": "central-rain-streaks",
+      "assetId": "rain-streaks",
+      "target": { "kind": "zones", "zoneIds": ["central-vertical"] },
+      "preferredHeight": "high",
+      "sizeMeters": [1.2, 2.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A distinct cropped runoff group; an overhead ledge must be confirmed visually."
+    },
+    {
+      "id": "east-rain-streaks",
+      "assetId": "rain-streaks",
+      "target": { "kind": "zones", "zoneIds": ["eastern-vertical"] },
+      "preferredHeight": "high",
+      "sizeMeters": [1.2, 2.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A third non-repeating crop of the runoff source; an overhead ledge must be confirmed visually."
+    },
+    {
+      "id": "site-a-ground-grime",
+      "assetId": "ground-grime",
+      "target": { "kind": "zones", "zoneIds": ["site-a"] },
+      "preferredHeight": "low",
+      "sizeMeters": [3.5, 0.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "Floor-following grime kept below knee height near A."
+    },
+    {
+      "id": "site-b-ground-grime",
+      "assetId": "ground-grime",
+      "target": { "kind": "zones", "zoneIds": ["site-b"] },
+      "preferredHeight": "low",
+      "sizeMeters": [3.5, 0.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "Floor-following grime kept below knee height near B."
+    },
+    {
+      "id": "central-ground-grime",
+      "assetId": "ground-grime",
+      "target": { "kind": "zones", "zoneIds": ["central-vertical"] },
+      "preferredHeight": "low",
+      "sizeMeters": [3.5, 0.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A broad, differently cropped deposit in the central vertical zone."
+    },
+    {
+      "id": "west-ground-grime",
+      "assetId": "ground-grime",
+      "target": { "kind": "zones", "zoneIds": ["western-vertical"] },
+      "preferredHeight": "low",
+      "sizeMeters": [3.5, 0.8],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A smaller crop near a western floor/wall junction."
+    },
+    {
+      "id": "site-a-chipped-paint",
+      "assetId": "chipped-paint",
+      "target": { "kind": "zones", "zoneIds": ["site-a"] },
+      "preferredHeight": "mid",
+      "sizeMeters": [1, 0.7],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "One isolated chip family around believable handling height near A."
+    },
+    {
+      "id": "site-b-chipped-paint",
+      "assetId": "chipped-paint",
+      "target": { "kind": "zones", "zoneIds": ["site-b"] },
+      "preferredHeight": "mid",
+      "sizeMeters": [1, 0.7],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": true,
+      "rationale": "A different isolated chip family near B."
+    },
+    {
+      "id": "defender-spawn-chipped-paint",
+      "assetId": "chipped-paint",
+      "target": { "kind": "zones", "zoneIds": ["defender-spawn"] },
+      "preferredHeight": "low",
+      "sizeMeters": [1, 0.7],
+      "candidateCount": 3,
+      "allowQuietSpawn": true,
+      "allowRopeExclusion": true,
+      "rationale": "The only decoration allowed in the defender quiet zone: one subtle, low-contrast crop."
+    },
+    {
+      "id": "central-plaster-repair",
+      "assetId": "plaster-repair",
+      "target": { "kind": "zones", "zoneIds": ["central-vertical"] },
+      "preferredHeight": "mid",
+      "sizeMeters": [1.5, 1],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "One broad quiet-wall repair outside the rope exclusion volumes."
+    },
+    {
+      "id": "site-a-plaster-repair",
+      "assetId": "plaster-repair",
+      "target": { "kind": "zones", "zoneIds": ["site-a"] },
+      "preferredHeight": "mid",
+      "sizeMeters": [1.5, 1],
+      "candidateCount": 3,
+      "allowQuietSpawn": false,
+      "allowRopeExclusion": false,
+      "rationale": "A differently cropped repair on a broad low-information wall near A."
+    }
+  ],
+  "assetGaps": [
+    {
+      "id": "east-landmark",
+      "kind": "mural",
+      "targetZoneIds": ["eastern-vertical"],
+      "count": 1,
+      "nominalSizeMeters": [4.5, 2.4],
+      "preferredHeight": "high",
+      "brief": "A unique eastern landmark in the approved industrial-transit language, with no duplicate Faultline or Confluence silhouette."
+    },
+    {
+      "id": "defender-institutional-mark",
+      "kind": "signage",
+      "targetZoneIds": ["defender-spawn"],
+      "count": 1,
+      "nominalSizeMeters": [2.6, 0.8],
+      "preferredHeight": "above-eye",
+      "brief": "A low-contrast institutional identity panel, not directional wayfinding."
+    },
+    {
+      "id": "additional-safety-bands",
+      "kind": "surface-detail",
+      "targetZoneIds": ["site-b", "eastern-vertical"],
+      "count": 2,
+      "nominalSizeMeters": [5, 0.55],
+      "preferredHeight": "low",
+      "brief": "Two separately generated continuous bands so the approved strip is never visibly repeated."
+    },
+    {
+      "id": "service-number-variants",
+      "kind": "signage",
+      "targetZoneIds": ["central-vertical", "central-vertical", "site-b"],
+      "count": 3,
+      "nominalSizeMeters": [2.4, 1.2],
+      "preferredHeight": "above-eye",
+      "brief": "Service Access 05–07 variants with distinct secondary linework and exact typography."
+    },
+    {
+      "id": "utility-hardware-decals",
+      "kind": "surface-detail",
+      "targetZoneIds": ["site-a", "site-b", "central-vertical", "eastern-vertical"],
+      "count": 4,
+      "nominalSizeMeters": [1.4, 1.8],
+      "preferredHeight": "above-eye",
+      "brief": "Flat access hatches, vent faces, inspection panels, and conduit terminations that imply plausible wall infrastructure."
+    },
+    {
+      "id": "drainage-and-conduit-runs",
+      "kind": "surface-detail",
+      "targetZoneIds": ["western-vertical", "central-vertical"],
+      "count": 2,
+      "nominalSizeMeters": [3.5, 0.8],
+      "preferredHeight": "high",
+      "brief": "Two long, low-relief silhouettes that visually motivate runoff without marking ropes."
+    },
+    {
+      "id": "weathering-variation-pack",
+      "kind": "weathering-mask",
+      "targetZoneIds": ["site-a", "site-b", "western-vertical", "eastern-vertical"],
+      "count": 4,
+      "nominalSizeMeters": [2.5, 1.8],
+      "preferredHeight": "high",
+      "brief": "Four additional physically motivated masks: corner abrasion, splashback, fastener rust, and repaired seam."
+    }
+  ]
+}
