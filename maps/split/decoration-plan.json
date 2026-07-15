@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "mapName": "split",
+  "stage": "asset-review",
+  "artDirection": {
+    "name": "Weathered industrial transit",
+    "intent": "Use a small number of authored landmarks and plausible maintenance wear to give routes identity without adding noise to the head-height aiming band.",
+    "palette": {
+      "concrete": "#9aa29d",
+      "charcoal": "#253033",
+      "coral": "#d96b5f",
+      "teal": "#4fa99d",
+      "bone": "#d8d2bd"
+    }
+  },
+  "assets": [
+    {
+      "id": "faultline-mural",
+      "kind": "mural",
+      "file": "decoration/assets/mural-faultline.png",
+      "authoredBy": "llm-image",
+      "approval": "pending",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [5.4, 2.2],
+      "placementGuidance": "One long landmark wall above or behind a route transition; keep the coral ribbon out of common head silhouettes."
+    },
+    {
+      "id": "confluence-mural",
+      "kind": "mural",
+      "file": "decoration/assets/mural-confluence.png",
+      "authoredBy": "llm-image",
+      "approval": "pending",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [4.2, 2.8],
+      "placementGuidance": "A compact landmark at a junction or courtyard terminus; use once so the stepped arch remains distinctive."
+    },
+    {
+      "id": "site-a-wayfinding",
+      "kind": "signage",
+      "file": "decoration/assets/sign-site-a.svg",
+      "authoredBy": "llm-vector",
+      "approval": "pending",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [3.2, 1.12],
+      "placementGuidance": "Place only where the arrow can truthfully indicate the next decision toward A; mirror the route line when required."
+    },
+    {
+      "id": "site-b-wayfinding",
+      "kind": "signage",
+      "file": "decoration/assets/sign-site-b.svg",
+      "authoredBy": "llm-vector",
+      "approval": "pending",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [3.2, 1.12],
+      "placementGuidance": "Place only where the arrows can truthfully indicate the next decision toward B; teal distinguishes it from A."
+    },
+    {
+      "id": "service-access-stencil",
+      "kind": "signage",
+      "file": "decoration/assets/sign-service-access.svg",
+      "authoredBy": "llm-vector",
+      "approval": "pending",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [2.4, 1.2],
+      "placementGuidance": "Use sparingly beside a believable maintenance door, recess, or utility wall; never imply an accessible route."
+    },
+    {
+      "id": "hazard-band",
+      "kind": "surface-detail",
+      "file": "decoration/assets/sign-hazard-band.svg",
+      "authoredBy": "llm-vector",
+      "approval": "pending",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [5, 0.5],
+      "placementGuidance": "Crop into short runs at loading edges or maintenance thresholds; do not wrap corners or outline combat cover."
+    },
+    {
+      "id": "rain-streaks",
+      "kind": "weathering-mask",
+      "file": "decoration/assets/mask-rain-streaks.png",
+      "authoredBy": "llm-image",
+      "approval": "pending",
+      "colorSpace": "linear",
+      "blendMode": "multiply",
+      "nominalSizeMeters": [1.6, 3.2],
+      "placementGuidance": "Anchor below ledges, drain paths, or exposed roof lines; use low opacity and never rotate away from gravity."
+    },
+    {
+      "id": "ground-grime",
+      "kind": "weathering-mask",
+      "file": "decoration/assets/mask-ground-grime.png",
+      "authoredBy": "llm-image",
+      "approval": "pending",
+      "colorSpace": "linear",
+      "blendMode": "multiply",
+      "nominalSizeMeters": [4.5, 1.3],
+      "placementGuidance": "Lock to the local floor profile and keep most contrast below knee height."
+    },
+    {
+      "id": "chipped-paint",
+      "kind": "weathering-mask",
+      "file": "decoration/assets/mask-chipped-paint.png",
+      "authoredBy": "llm-image",
+      "approval": "pending",
+      "colorSpace": "linear",
+      "blendMode": "multiply",
+      "nominalSizeMeters": [2.4, 1.6],
+      "placementGuidance": "Select one of the four islands per placement around believable traffic and handling zones; avoid repeated silhouettes."
+    },
+    {
+      "id": "plaster-repair",
+      "kind": "surface-detail",
+      "file": "decoration/assets/mask-plaster-repair.png",
+      "authoredBy": "llm-image",
+      "approval": "pending",
+      "colorSpace": "linear",
+      "blendMode": "multiply",
+      "nominalSizeMeters": [2.4, 1.6],
+      "placementGuidance": "Tint slightly warmer and rougher than the wall; use on broad quiet walls, never as a repeated tile."
+    }
+  ],
+  "placements": []
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Site B wayfinding decal</title>
+  <desc id="desc">Weathered teal site marker with stepped transit bands.</desc>
+  <defs>
+    <mask id="wear">
+      <rect width="1600" height="560" fill="white"/>
+      <path d="M111 147h155v15H111zm52 218h83v21h-83zm241-272h112v14H404zm79 324h176v17H483zm242-201h71v12h-71zm183-118h144v19H908zm208 302h97v13h-97zm185-179h151v18h-151z" fill="black"/>
+      <path d="M286 73l21 112-18 3-23-110zm318 240l35 134-16 4-38-132zm512-227l29 117-19 5-31-116zm239 252l20 119-15 3-25-116z" fill="black"/>
+      <circle cx="380" cy="452" r="13" fill="black"/>
+      <circle cx="798" cy="137" r="10" fill="black"/>
+      <circle cx="1279" cy="377" r="12" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#wear)" fill="#4fa99d">
+    <path d="M107 120h26v318h-26zM158 83h26v394h-26zM209 145h26v257h-26z"/>
+    <path d="M287 98h375v28H287zM287 432h375v28H287z"/>
+    <text x="318" y="394" font-family="Roboto, Arial, sans-serif" font-size="300" font-weight="900" letter-spacing="-18">B</text>
+    <path d="M690 177h649v26H690zM690 356h649v26H690z"/>
+    <path d="M1258 102l230 88-230 90v-61l83-29-83-29zm0 178l230 89-230 89v-61l83-28-83-29z"/>
+    <text x="720" y="323" font-family="Roboto, Arial, sans-serif" font-size="112" font-weight="900" letter-spacing="18">SITE B</text>
+    <path d="M720 405h443v9H720zM720 431h302v9H720z" opacity="0.7"/>
+  </g>
+</svg>

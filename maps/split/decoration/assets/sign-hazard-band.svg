@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 360" role="img" aria-labelledby="title desc">
+  <title id="title">Weathered hazard band</title>
+  <desc id="desc">A restrained coral and bone safety stripe for wall bases and maintenance edges.</desc>
+  <defs>
+    <mask id="wear">
+      <rect width="1800" height="360" fill="white"/>
+      <path d="M61 89h147v16H61zm189 184h126v20H250zm201-158h83v14h-83zm172 121h172v17H623zm230-166h116v21H853zm160 184h153v14h-153zm211-139h92v18h-92zm174 142h158v20h-158z" fill="black"/>
+      <path d="M161 49l24 103-16 4-28-102zm413 175l31 96-17 5-34-98zm524-177l24 104-18 4-26-105zm441 142l31 116-18 5-34-117z" fill="black"/>
+    </mask>
+    <clipPath id="band"><rect x="38" y="58" width="1724" height="244" rx="8"/></clipPath>
+  </defs>
+  <g mask="url(#wear)" clip-path="url(#band)">
+    <rect x="38" y="58" width="1724" height="244" fill="#d8d2bd"/>
+    <g fill="#d96b5f">
+      <path d="M-40 320L136 40h132L92 320zM256 320L432 40h132L388 320zM552 320L728 40h132L684 320zM848 320l176-280h132L980 320zM1144 320l176-280h132l-176 280zM1440 320l176-280h132l-176 280zM1736 320l176-280h132l-176 280z"/>
+    </g>
+    <rect x="38" y="58" width="1724" height="18" fill="#253033"/>
+    <rect x="38" y="284" width="1724" height="18" fill="#253033"/>
+  </g>
+</svg>

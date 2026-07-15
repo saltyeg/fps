@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">Service access stencil</title>
+  <desc id="desc">Weathered bone and charcoal industrial access marking.</desc>
+  <defs>
+    <mask id="wear">
+      <rect width="1400" height="700" fill="white"/>
+      <path d="M110 125h102v21H110zm47 384h174v17H157zm248-308h72v14h-72zm96 311h122v20H501zm208-401h94v15h-94zm100 258h176v18H809zm229-193h91v14h-91zm132 327h118v22h-118z" fill="black"/>
+      <path d="M292 90l27 149-17 3-31-146zm348 361l32 137-19 4-29-139zm430-332l30 124-16 4-35-121z" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#wear)">
+    <path d="M92 88h1216v524H92z" fill="none" stroke="#d8d2bd" stroke-width="24"/>
+    <path d="M92 88h236v524H92z" fill="#253033"/>
+    <text x="130" y="473" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="338" font-weight="900">04</text>
+    <text x="386" y="290" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="118" font-weight="900" letter-spacing="18">SERVICE</text>
+    <text x="386" y="420" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="118" font-weight="900" letter-spacing="18">ACCESS</text>
+    <path d="M390 488h746v18H390z" fill="#d96b5f"/>
+    <text x="390" y="570" fill="#d8d2bd" font-family="Roboto, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="14">KEEP CLEAR</text>
+  </g>
+</svg>

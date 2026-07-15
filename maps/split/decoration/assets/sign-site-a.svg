@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Site A wayfinding decal</title>
+  <desc id="desc">Weathered coral site marker with a broken route line.</desc>
+  <defs>
+    <mask id="wear">
+      <rect width="1600" height="560" fill="white"/>
+      <path d="M98 114h74v18H98zm35 262h122v13H133zm244-210h58v17h-58zm93 155h144v14H470zm213-198h96v11h-96zm137 270h154v16H820zm245-224h69v12h-69zm181 184h128v18h-128z" fill="black"/>
+      <path d="M214 85l22 119-15 3-25-116zm339 271l31 102-20 5-28-104zm533-261l18 137-13 2-24-135zm275 126l26 119-17 4-29-117z" fill="black"/>
+      <circle cx="323" cy="442" r="12" fill="black"/>
+      <circle cx="735" cy="154" r="9" fill="black"/>
+      <circle cx="1237" cy="413" r="14" fill="black"/>
+      <circle cx="1434" cy="126" r="8" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#wear)" fill="#d96b5f">
+    <path d="M92 82h430v22H92zM92 456h430v22H92zM92 82h22v396H92z"/>
+    <circle cx="307" cy="280" r="150" fill="none" stroke="#d96b5f" stroke-width="28" stroke-dasharray="708 235" transform="rotate(-34 307 280)"/>
+    <text x="215" y="392" font-family="Roboto, Arial, sans-serif" font-size="304" font-weight="900" letter-spacing="-18">A</text>
+    <path d="M565 267h720v28H565z"/>
+    <path d="M1210 152l250 129-250 127v-74l111-53-111-55z"/>
+    <text x="592" y="239" font-family="Roboto, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="16">SITE A</text>
+    <text x="596" y="382" font-family="Roboto, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="12">EAST ROUTE</text>
+    <path d="M597 407h474v8H597zM597 431h327v8H597z" opacity="0.72"/>
+  </g>
+</svg>

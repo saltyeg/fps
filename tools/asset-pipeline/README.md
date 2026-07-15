@@ -50,6 +50,20 @@ with the official Khronos `ktx validate --gltf-basisu` command.
 The high-quality preset uses a 4096² atlas, 1024 Cycles samples, protected UV
 island margins, and UASTC quality-3 plus lossless Zstandard supercompression.
 
+LLM-authored decoration has its own earlier approval gate. The durable
+`decoration-plan.json` catalogs original mural, signage, and weathering assets;
+it must remain at `asset-review` with no placements until a human approves every
+asset. Validate the catalog and open its adjacent `decoration/review.html` board:
+
+```sh
+pnpm review:decoration -- --map-dir maps/split
+open maps/split/decoration/review.html
+```
+
+Only after that approval does the pipeline advance to wall-patch analysis and
+placement review. Decoration never changes collision or navmesh artifacts, and
+the production GLB/lightmap bake remains a separate final approval step.
+
 The CLI warns when the result is implausibly sized relative to the player capsule.
 If `maps/<name>/authoring.json` already exists, every rebuild validates and merges
 it into `meta.json`; hand-authored placements are never reset by mesh conversion.
