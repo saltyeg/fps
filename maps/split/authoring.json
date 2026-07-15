@@ -209,5 +209,38 @@
       "maximumY": -0.308
     }
   ],
-  "ropes": []
+  "ropes": [
+    {
+      "id": "rope-15",
+      "x": -7.404,
+      "z": -38.42,
+      "minimumY": -2.475,
+      "maximumY": 3.937,
+      "radius": 0.75
+    },
+    {
+      "id": "rope-16",
+      "x": -3.689,
+      "z": -46.685,
+      "minimumY": -2.475,
+      "maximumY": 3.769,
+      "radius": 0.75
+    },
+    {
+      "id": "rope-17",
+      "x": 20.515,
+      "z": -16.604,
+      "minimumY": -4.125,
+      "maximumY": 0.6,
+      "radius": 0.75
+    },
+    {
+      "id": "rope-18",
+      "x": -41.489,
+      "z": -36.027,
+      "minimumY": 1.237,
+      "maximumY": 6.131,
+      "radius": 0.75
+    }
+  ]
 }
