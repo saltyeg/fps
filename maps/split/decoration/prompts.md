@@ -4,7 +4,7 @@ These review assets were created with the built-in image-generation workflow.
 The two mural sources were generated against a flat magenta key and converted to
 alpha PNGs locally. Weathering assets were generated as linear grayscale masks
 on black. Exact-lettering assets were authored directly as SVG so their text and
-geometry remain reliable.
+geometry remain reliable; the long safety band is an image-generated raster.
 
 ## Shared art direction
 
@@ -62,3 +62,14 @@ Create a landscape grayscale surface mask on pure black containing one broad,
 hand-troweled patch made from overlapping passes and one narrow vertical patch.
 Use white cores and gray feathered edges with restrained hairline cracks and
 scraped gaps. Avoid perfect rectangles, brickwork, impacts, and exposed rebar.
+
+## Long safety band
+
+Create one continuous, isolated 10:1 industrial safety stripe rather than a
+tile. Alternate oxidized-coral and warm-bone diagonal paint between narrow
+charcoal rails. Integrate localized pigment fade, horizontal dragged abrasion,
+small irregular edge flakes, sparse hairline cracking, and a few missing-paint
+islands into the painted surface. The wear must develop uniquely from left to
+right, with no gray overlays, rectangular cutouts, repeated stamps, tile seam,
+text, hardware, lighting, perspective, or wall mockup. Render on uniform
+`#ff00ff` for local alpha extraction.

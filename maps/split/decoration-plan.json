@@ -72,13 +72,13 @@
     {
       "id": "hazard-band",
       "kind": "surface-detail",
-      "file": "decoration/assets/sign-hazard-band.svg",
-      "authoredBy": "llm-vector",
+      "file": "decoration/assets/safety-band-long.png",
+      "authoredBy": "llm-image",
       "approval": "pending",
       "colorSpace": "srgb",
       "blendMode": "alpha",
-      "nominalSizeMeters": [5, 0.5],
-      "placementGuidance": "Crop into short runs at loading edges or maintenance thresholds; do not wrap corners or outline combat cover."
+      "nominalSizeMeters": [5, 0.55],
+      "placementGuidance": "Use as one continuous authored run at a loading edge or maintenance threshold; crop only at a stripe boundary and never tile or wrap it around combat cover."
     },
     {
       "id": "rain-streaks",
