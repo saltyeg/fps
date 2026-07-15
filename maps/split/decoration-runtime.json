@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "mapName": "split",
+  "coordinateSystem": "right-handed-y-up",
+  "linearUnit": "meter",
+  "placements": [
+    {
+      "id": "west-faultline-landmark",
+      "assetId": "faultline-mural",
+      "file": "decoration/assets/mural-faultline.png",
+      "kind": "mural",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -13.819959,
+        7.65,
+        -30.239806
+      ],
+      "sizeMeters": [
+        5.4,
+        2.2
+      ],
+      "gameplayFacingNormal": [
+        -1,
+        0,
+        0
+      ],
+      "horizontalAxis": [
+        0,
+        0,
+        1
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "central-confluence-landmark",
+      "assetId": "confluence-mural",
+      "file": "decoration/assets/mural-confluence.png",
+      "kind": "mural",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -3.897748,
+        7.625,
+        -48.354536
+      ],
+      "sizeMeters": [
+        4.2,
+        2.8
+      ],
+      "gameplayFacingNormal": [
+        0.002379,
+        0.000008,
+        0.999997
+      ],
+      "horizontalAxis": [
+        0.999997,
+        0,
+        -0.002379
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        -0.000008
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "attacker-west-a-wayfinding",
+      "assetId": "site-a-wayfinding",
+      "file": "decoration/assets/sign-site-a.png",
+      "kind": "signage",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -56.997797,
+        3.1,
+        -6.084096
+      ],
+      "sizeMeters": [
+        3.2,
+        1.12
+      ],
+      "gameplayFacingNormal": [
+        1,
+        0,
+        0
+      ],
+      "horizontalAxis": [
+        0,
+        0,
+        -1
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "attacker-east-b-wayfinding",
+      "assetId": "site-b-wayfinding",
+      "file": "decoration/assets/sign-site-b.png",
+      "kind": "signage",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        8.843536,
+        3.1,
+        4.945005
+      ],
+      "sizeMeters": [
+        3.2,
+        1.12
+      ],
+      "gameplayFacingNormal": [
+        -0.999998,
+        -0.000023,
+        -0.001874
+      ],
+      "horizontalAxis": [
+        -0.001874,
+        0,
+        0.999998
+      ],
+      "verticalAxis": [
+        -0.000023,
+        1,
+        0
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "site-a-safety-threshold",
+      "assetId": "hazard-band",
+      "file": "decoration/assets/safety-band-long.png",
+      "kind": "surface-detail",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -60.171077,
+        1.525,
+        -56.607066
+      ],
+      "sizeMeters": [
+        5,
+        0.55
+      ],
+      "gameplayFacingNormal": [
+        0.000216,
+        0.000011,
+        1
+      ],
+      "horizontalAxis": [
+        1,
+        0,
+        -0.000216
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        -0.000011
+      ],
+      "opacity": 0.78
+    },
+    {
+      "id": "site-a-route-sign",
+      "assetId": "site-a-wayfinding",
+      "file": "decoration/assets/sign-site-a.png",
+      "kind": "signage",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -55.511877,
+        3.925,
+        -65.74491
+      ],
+      "sizeMeters": [
+        3.2,
+        1.12
+      ],
+      "gameplayFacingNormal": [
+        1,
+        0,
+        0
+      ],
+      "horizontalAxis": [
+        0,
+        0,
+        -1
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "site-b-route-sign",
+      "assetId": "site-b-wayfinding",
+      "file": "decoration/assets/sign-site-b.png",
+      "kind": "signage",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        29.489139,
+        0.625,
+        -66.424474
+      ],
+      "sizeMeters": [
+        3.2,
+        1.12
+      ],
+      "gameplayFacingNormal": [
+        -0.000528,
+        -0.000003,
+        1
+      ],
+      "horizontalAxis": [
+        1,
+        0,
+        0.000528
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0.000003
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "east-service-access",
+      "assetId": "service-access-stencil",
+      "file": "decoration/assets/sign-service-access.png",
+      "kind": "signage",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        17.000942,
+        -1.025,
+        -15.620596
+      ],
+      "sizeMeters": [
+        2.4,
+        1.2
+      ],
+      "gameplayFacingNormal": [
+        0.999997,
+        0,
+        0.002419
+      ],
+      "horizontalAxis": [
+        0.002419,
+        0,
+        -0.999997
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "west-rain-streaks",
+      "assetId": "rain-streaks",
+      "file": "decoration/assets/rain-streaks-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -24.923974,
+        7.6,
+        -30.407844
+      ],
+      "sizeMeters": [
+        1.2,
+        2.8
+      ],
+      "gameplayFacingNormal": [
+        0.002267,
+        0.000003,
+        -0.999997
+      ],
+      "horizontalAxis": [
+        -0.999997,
+        0,
+        -0.002267
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0.000003
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "central-rain-streaks",
+      "assetId": "rain-streaks",
+      "file": "decoration/assets/rain-streaks-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        9.47716,
+        7.6,
+        -42.508882
+      ],
+      "sizeMeters": [
+        1.2,
+        2.8
+      ],
+      "gameplayFacingNormal": [
+        -1,
+        0,
+        0
+      ],
+      "horizontalAxis": [
+        0,
+        0,
+        1
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "east-rain-streaks",
+      "assetId": "rain-streaks",
+      "file": "decoration/assets/rain-streaks-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        20.29633,
+        0.475,
+        -18.389369
+      ],
+      "sizeMeters": [
+        1.2,
+        2.8
+      ],
+      "gameplayFacingNormal": [
+        -0.002822,
+        0,
+        0.999996
+      ],
+      "horizontalAxis": [
+        0.999996,
+        0,
+        0.002822
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "site-a-ground-grime",
+      "assetId": "ground-grime",
+      "file": "decoration/assets/ground-grime-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -48.022272,
+        1.375,
+        -56.639038
+      ],
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "gameplayFacingNormal": [
+        -0.002373,
+        0,
+        0.999997
+      ],
+      "horizontalAxis": [
+        0.999997,
+        0,
+        0.002373
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "site-b-ground-grime",
+      "assetId": "ground-grime",
+      "file": "decoration/assets/ground-grime-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        38.725045,
+        -1.875,
+        -61.967359
+      ],
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "gameplayFacingNormal": [
+        -0.000346,
+        -0.000002,
+        1
+      ],
+      "horizontalAxis": [
+        1,
+        0,
+        0.000346
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0.000002
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "central-ground-grime",
+      "assetId": "ground-grime",
+      "file": "decoration/assets/ground-grime-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        11.812204,
+        3.875,
+        -60.34169
+      ],
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "gameplayFacingNormal": [
+        -1,
+        0,
+        0.000041
+      ],
+      "horizontalAxis": [
+        0.000041,
+        0,
+        1
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "west-ground-grime",
+      "assetId": "ground-grime",
+      "file": "decoration/assets/ground-grime-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -36.23743,
+        5.55,
+        -27.60622
+      ],
+      "sizeMeters": [
+        3.5,
+        0.8
+      ],
+      "gameplayFacingNormal": [
+        -0.697027,
+        -0.000039,
+        -0.717045
+      ],
+      "horizontalAxis": [
+        -0.717045,
+        0,
+        0.697027
+      ],
+      "verticalAxis": [
+        -0.000027,
+        1,
+        -0.000028
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "site-a-chipped-paint",
+      "assetId": "chipped-paint",
+      "file": "decoration/assets/chipped-paint-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -49.51,
+        3.275,
+        -54.194995
+      ],
+      "sizeMeters": [
+        1,
+        0.7
+      ],
+      "gameplayFacingNormal": [
+        -1,
+        0,
+        0
+      ],
+      "horizontalAxis": [
+        0,
+        0,
+        1
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "site-b-chipped-paint",
+      "assetId": "chipped-paint",
+      "file": "decoration/assets/chipped-paint-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        31.255728,
+        0.075,
+        -54.74029
+      ],
+      "sizeMeters": [
+        1,
+        0.7
+      ],
+      "gameplayFacingNormal": [
+        0,
+        0,
+        1
+      ],
+      "horizontalAxis": [
+        1,
+        0,
+        0
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "defender-spawn-chipped-paint",
+      "assetId": "chipped-paint",
+      "file": "decoration/assets/chipped-paint-decal.png",
+      "kind": "weathering-mask",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -22.608789,
+        2.3,
+        -76.063723
+      ],
+      "sizeMeters": [
+        1,
+        0.7
+      ],
+      "gameplayFacingNormal": [
+        1,
+        0.000001,
+        0.000061
+      ],
+      "horizontalAxis": [
+        0.000061,
+        0,
+        -1
+      ],
+      "verticalAxis": [
+        -0.000001,
+        1,
+        0
+      ],
+      "opacity": 0.35
+    },
+    {
+      "id": "central-plaster-repair",
+      "assetId": "plaster-repair",
+      "file": "decoration/assets/plaster-repair-decal.png",
+      "kind": "surface-detail",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        8.47046,
+        6,
+        -38.570694
+      ],
+      "sizeMeters": [
+        1.5,
+        1
+      ],
+      "gameplayFacingNormal": [
+        -0.89492,
+        -0.000002,
+        -0.446226
+      ],
+      "horizontalAxis": [
+        -0.446226,
+        0,
+        0.89492
+      ],
+      "verticalAxis": [
+        -0.000002,
+        1,
+        -0.000001
+      ],
+      "opacity": 0.78
+    },
+    {
+      "id": "site-a-plaster-repair",
+      "assetId": "plaster-repair",
+      "file": "decoration/assets/plaster-repair-decal.png",
+      "kind": "surface-detail",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -59.260773,
+        3.5,
+        -48.118748
+      ],
+      "sizeMeters": [
+        1.5,
+        1
+      ],
+      "gameplayFacingNormal": [
+        -0.000739,
+        0.000005,
+        -1
+      ],
+      "horizontalAxis": [
+        -1,
+        0,
+        0.000739
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        0.000005
+      ],
+      "opacity": 0.78
+    },
+    {
+      "id": "mid-horizontal-wall-decal-1",
+      "assetId": "mid-horizontal-wall-decal",
+      "file": "decoration/assets/mid-horizontal-m08.png",
+      "kind": "surface-detail",
+      "blendMode": "alpha",
+      "colorSpace": "srgb",
+      "worldCenterMeters": [
+        -8.476857,
+        4.089137,
+        -18.405939
+      ],
+      "sizeMeters": [
+        5.2,
+        0.9
+      ],
+      "gameplayFacingNormal": [
+        0.000841,
+        0.000024,
+        1
+      ],
+      "horizontalAxis": [
+        1,
+        0,
+        -0.000841
+      ],
+      "verticalAxis": [
+        0,
+        1,
+        -0.000024
+      ],
+      "opacity": 0.78
+    }
+  ]
+}

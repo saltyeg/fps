@@ -39,7 +39,7 @@
     {
       "id": "site-a-wayfinding",
       "kind": "signage",
-      "file": "decoration/assets/sign-site-a.svg",
+      "file": "decoration/assets/sign-site-a.png",
       "authoredBy": "llm-vector",
       "approval": "approved",
       "colorSpace": "srgb",
@@ -50,7 +50,7 @@
     {
       "id": "site-b-wayfinding",
       "kind": "signage",
-      "file": "decoration/assets/sign-site-b.svg",
+      "file": "decoration/assets/sign-site-b.png",
       "authoredBy": "llm-vector",
       "approval": "approved",
       "colorSpace": "srgb",
@@ -61,7 +61,7 @@
     {
       "id": "service-access-stencil",
       "kind": "signage",
-      "file": "decoration/assets/sign-service-access.svg",
+      "file": "decoration/assets/sign-service-access.png",
       "authoredBy": "llm-vector",
       "approval": "approved",
       "colorSpace": "srgb",
@@ -81,46 +81,57 @@
       "placementGuidance": "Use as one continuous authored run at a loading edge or maintenance threshold; crop only at a stripe boundary and never tile or wrap it around combat cover."
     },
     {
-      "id": "rain-streaks",
-      "kind": "weathering-mask",
-      "file": "decoration/assets/mask-rain-streaks.png",
+      "id": "mid-horizontal-wall-decal",
+      "kind": "surface-detail",
+      "file": "decoration/assets/mid-horizontal-m08.png",
       "authoredBy": "llm-image",
       "approval": "approved",
-      "colorSpace": "linear",
-      "blendMode": "multiply",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
+      "nominalSizeMeters": [5.2, 0.9],
+      "placementGuidance": "Use exactly once on the pinned long horizontal Mid wall above marker 1. Keep the M-08 strip above the aiming band and subordinate to the larger Mid identity panels."
+    },
+    {
+      "id": "rain-streaks",
+      "kind": "weathering-mask",
+      "file": "decoration/assets/rain-streaks-decal.png",
+      "authoredBy": "llm-image",
+      "approval": "approved",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
       "nominalSizeMeters": [1.6, 3.2],
       "placementGuidance": "Anchor below ledges, drain paths, or exposed roof lines; use low opacity and never rotate away from gravity."
     },
     {
       "id": "ground-grime",
       "kind": "weathering-mask",
-      "file": "decoration/assets/mask-ground-grime.png",
+      "file": "decoration/assets/ground-grime-decal.png",
       "authoredBy": "llm-image",
       "approval": "approved",
-      "colorSpace": "linear",
-      "blendMode": "multiply",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
       "nominalSizeMeters": [4.5, 1.3],
       "placementGuidance": "Lock to the local floor profile and keep most contrast below knee height."
     },
     {
       "id": "chipped-paint",
       "kind": "weathering-mask",
-      "file": "decoration/assets/mask-chipped-paint.png",
+      "file": "decoration/assets/chipped-paint-decal.png",
       "authoredBy": "llm-image",
       "approval": "approved",
-      "colorSpace": "linear",
-      "blendMode": "multiply",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
       "nominalSizeMeters": [2.4, 1.6],
       "placementGuidance": "Select one of the four islands per placement around believable traffic and handling zones; avoid repeated silhouettes."
     },
     {
       "id": "plaster-repair",
       "kind": "surface-detail",
-      "file": "decoration/assets/mask-plaster-repair.png",
+      "file": "decoration/assets/plaster-repair-decal.png",
       "authoredBy": "llm-image",
       "approval": "approved",
-      "colorSpace": "linear",
-      "blendMode": "multiply",
+      "colorSpace": "srgb",
+      "blendMode": "alpha",
       "nominalSizeMeters": [2.4, 1.6],
       "placementGuidance": "Tint slightly warmer and rougher than the wall; use on broad quiet walls, never as a repeated tile."
     }

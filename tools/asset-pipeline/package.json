@@ -8,6 +8,7 @@
     "preview-map": "tsx src/preview.ts",
     "author-map": "tsx src/author.ts",
     "plan-decoration": "tsx src/analyze-decoration.ts",
+    "build-decoration-runtime": "tsx src/build-runtime-decoration.ts",
     "review-decoration": "tsx src/review-decoration.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

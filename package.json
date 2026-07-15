@@ -13,6 +13,7 @@
     "preview:map": "pnpm --filter @fps/asset-pipeline preview-map",
     "author:map": "pnpm --filter @fps/asset-pipeline author-map",
     "plan:decoration": "pnpm --filter @fps/asset-pipeline plan-decoration",
+    "build:decoration-runtime": "pnpm --filter @fps/asset-pipeline build-decoration-runtime",
     "review:decoration": "pnpm --filter @fps/asset-pipeline review-decoration",
     "dev": "pnpm --parallel --filter @fps/server --filter @fps/client dev",
     "smoke:lan": "pnpm --filter @fps/server smoke",

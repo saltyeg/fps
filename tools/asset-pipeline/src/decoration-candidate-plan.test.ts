@@ -7,11 +7,11 @@ describe("decoration candidate plan", () => {
     const plan = await buildDecorationCandidatePlan("maps/split");
 
     expect(plan.summary).toMatchObject({
-      approvedSourceAssetCount: 10,
+      approvedSourceAssetCount: 11,
       approvedAssetPlacementCount: 20,
       plannedNewAssetCount: 24,
       totalPlannedPlacementCount: 44,
-      targetUniqueAssetCount: 34,
+      targetUniqueAssetCount: 35,
       baselineTreatedWallPatchCount: 330,
       attackerAuthoredPlacementCount: 6,
       navigationRouteCount: 20,

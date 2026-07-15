@@ -56,6 +56,9 @@ import {
 } from "./combat-feedback";
 import { InputManager } from "./input";
 import { MapEditor } from "./map-editor";
+import { parseMapDecorationManifest } from "./map-decoration-manifest";
+import { renderMapDecorations } from "./map-decoration-renderer";
+import { applyWeatheredSurfaceFinish } from "./map-surface-finish";
 import { NetworkSession } from "./net/session";
 import { predictClientStep } from "./net/prediction";
 import { WebSocketTransport } from "./net/websocket-transport";
@@ -68,6 +71,7 @@ import {
 } from "./presentation";
 import { RadarRenderer } from "./radar";
 import { createPlayerName } from "./player-name";
+import { parsePreviewPose } from "./preview-pose";
 import {
   createTracerLifetime,
   recordTracerRender,
@@ -239,13 +243,18 @@ if (requestedMap && /^[a-z0-9][a-z0-9-]*$/.test(requestedMap)) {
     if (!metadata.artifacts.deterministicCollision) {
       throw new Error("Map metadata does not name a deterministic collision artifact");
     }
-    const [heightfieldBytes, visual, collision] = await Promise.all([
+    const [heightfieldBytes, visual, collision, decorationManifestValue] = await Promise.all([
       fetch(`/${requestedMap}/${metadata.artifacts.deterministicCollision}`).then((response) => {
         if (!response.ok) throw new Error(`Map collision returned ${response.status}`);
         return response.arrayBuffer();
       }),
       SceneLoader.ImportMeshAsync("", `/${requestedMap}/`, "visual.glb", scene),
       SceneLoader.ImportMeshAsync("", `/${requestedMap}/`, "collision.glb", scene),
+      fetch(`/${requestedMap}/decoration-runtime.json`).then((response) => {
+        if (response.status === 404) return undefined;
+        if (!response.ok) throw new Error(`Map decoration returned ${response.status}`);
+        return response.json() as Promise<unknown>;
+      }),
     ]);
     const heightfield = decodeCollisionHeightfield(heightfieldBytes);
     const vector = (values: readonly [number, number, number]) => ({
@@ -268,6 +277,7 @@ if (requestedMap && /^[a-z0-9][a-z0-9-]*$/.test(requestedMap)) {
     runtimeSpawns = metadata.spawnPoints;
     runtimeAuthoring = parsedAuthoring;
     for (const mesh of arenaMeshes) mesh.setEnabled(false);
+    applyWeatheredSurfaceFinish(visual.meshes, scene);
     if (metadata.artifacts?.lightmap) {
       const lightmap = new Texture(`/${requestedMap}/${metadata.artifacts.lightmap}`, scene);
       lightmap.coordinatesIndex = 1;
@@ -277,6 +287,15 @@ if (requestedMap && /^[a-z0-9][a-z0-9-]*$/.test(requestedMap)) {
           mesh.material.useLightmapAsShadowmap = true;
         }
       }
+    }
+    if (decorationManifestValue !== undefined) {
+      const decorationManifest = parseMapDecorationManifest(decorationManifestValue);
+      if (decorationManifest.mapName !== requestedMap) {
+        throw new Error(
+          `Map decoration is for ${decorationManifest.mapName}, not ${requestedMap}`,
+        );
+      }
+      renderMapDecorations(scene, decorationManifest);
     }
     for (const mesh of collision.meshes) {
       if (mesh.getTotalVertices() === 0) continue;
@@ -580,6 +599,29 @@ if (runtimeWorld) {
     }),
   );
   simulation = { ...simulation, world: runtimeWorld, players };
+}
+const previewPose = search.get("offline") === "1"
+  ? parsePreviewPose(search.get("preview"))
+  : undefined;
+if (previewPose) {
+  const player = simulation.players[localPlayerId];
+  if (player) {
+    simulation = {
+      ...simulation,
+      players: {
+        ...simulation.players,
+        [localPlayerId]: {
+          ...player,
+          position: previewPose.position,
+          spawnPosition: previewPose.position,
+          yaw: previewPose.yaw,
+          pitch: previewPose.pitch,
+          noclip: true,
+          grounded: false,
+        },
+      },
+    };
+  }
 }
 const initialPlayer = simulation.players[localPlayerId];
 if (initialPlayer) input.setLook(initialPlayer.yaw, initialPlayer.pitch);

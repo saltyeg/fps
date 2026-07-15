@@ -71,6 +71,18 @@ pnpm plan:decoration -- --map-dir maps/split
 open maps/split/decoration/placement-review.html
 ```
 
+After approved assets have been mapped to selected wall candidates, emit the
+compact client artifact without rebuilding geometry, collision, navigation, or
+the lightmap:
+
+```sh
+pnpm build:decoration-runtime -- --map-dir maps/split
+```
+
+The generated `decoration-runtime.json` contains only validated render-plane
+transforms and map-relative asset paths; the large analysis files remain
+offline authoring inputs.
+
 The planner reads stable `collision.glb`, welds the disconnected STL triangle
 soup, preserves doorway/concavity occupancy, and rejects wall faces that do not
 border spawn-reachable `collision.bin` floor cells. Its candidate plan uses
